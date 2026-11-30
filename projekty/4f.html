@@ -11,11 +11,18 @@
   <link rel="preload" href="../assets/fonts/Aspekta-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/Aspekta-500.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="../css/style.css?v=96">
+  <link rel="stylesheet" href="../css/style.css?v=97">
+  <!-- Efekt pojawiania się treści jak na Stronie Głównej (wariant C) – klasa przed pierwszym malowaniem. Gdy main.js się nie wczyta, po 3 s treść pokazuje się bez efektu. -->
+  <script>
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+      document.documentElement.classList.add('reveal');
+      setTimeout(function () { if (!window.__revealReady) document.documentElement.classList.remove('reveal'); }, 3000);
+    }
+  </script>
 </head>
-<body>
+<body class="page-4f" data-reveal-page>
 
-  <!-- ============ NAWIGACJA ============ -->
+  <!-- ============ NAWIGACJA (30.11 – nowy design jak na SG: komponent „nav bar” 3443:7218, menu mobile na cały ekran) ============ -->
   <header class="site-header">
     <nav class="nav container" aria-label="Główna nawigacja">
       <a href="../index.html" class="nav__logo" aria-label="Strona główna">
@@ -23,16 +30,27 @@
       </a>
 
       <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Otwórz menu">
-        <img src="../assets/icons/menu.svg" alt="" width="24" height="24">
+        <img src="../assets/icons/sg/menu.svg" alt="" width="24" height="24">
       </button>
 
       <div class="nav__menu" id="nav-menu">
-        <a href="../doswiadczenie.html" class="nav__link">Doświadczenie i CV</a>
-        <a href="../rozwoj.html" class="nav__link">Rozwój i szkolenia</a>
-        <a href="../index.html#projekty" class="btn btn--cta">
-          Wybrane projekty
-          <img src="../assets/icons/arrow-up-right.svg" alt="" width="24" height="24">
-        </a>
+        <!-- tylko menu mobilne: logo i zamknięcie -->
+        <div class="nav__menu-top">
+          <img src="../assets/icons/logo.svg" alt="" width="44" height="44">
+          <button class="nav__close" type="button" data-nav-close aria-label="Zamknij menu">
+            <img src="../assets/icons/sg/close.svg" alt="" width="24" height="24">
+          </button>
+        </div>
+        <div class="nav__links">
+          <a href="../doswiadczenie.html" class="nav__link">Doświadczenie i CV<img class="nav__chevron" src="../assets/icons/sg/chevron.svg" alt="" width="24" height="24"></a>
+          <a href="../rozwoj.html" class="nav__link">Rozwój i szkolenia<img class="nav__chevron" src="../assets/icons/sg/chevron.svg" alt="" width="24" height="24"></a>
+        </div>
+        <div class="nav__cta-wrap">
+          <a href="../index.html#projekty" class="btn btn--cta nav__cta">
+            Wybrane projekty
+            <img src="../assets/icons/sg/arrow-thin.svg" alt="" width="24" height="24">
+          </a>
+        </div>
       </div>
     </nav>
   </header>
@@ -398,32 +416,42 @@
         </div>
       </div>
     </section>
-    <section class="case-footer" id="linki" aria-labelledby="footer-title">
+    <!-- ============ PRZETESTUJ ROZWIĄZANIE (30.11: web 3449:15099 – kompozycja z okręgami, mobile 3449:11694 – kafle przewijane w bok) ============ -->
+    <section class="case-footer case-footer--4f" id="linki" aria-labelledby="footer-title">
       <div class="container case-footer__inner">
         <div class="case-footer__heading">
           <p class="case-footer__eyebrow">Pobierz aplikację</p>
           <h2 id="footer-title" class="case-footer__title">Przetestuj rozwiązanie</h2>
         </div>
-        <ul class="ratings">
-          <li>
-            <a class="rating" href="https://apps.apple.com/pl/app/4f-moda-sportowa-online/id1506172866?l=pl" target="_blank" rel="noopener">
-              <span class="rating__icon"><img src="../assets/icons/4f/app-store.svg" alt="" width="24" height="22"></span>
-              <span class="rating__data">
-                <span class="rating__value">4,1</span>
-                <span class="rating__label">Ocena w App Store (436 ocen)</span>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a class="rating" href="https://play.google.com/store/apps/details?id=pl.com.fourf.ecommerce" target="_blank" rel="noopener">
-              <span class="rating__icon"><img src="../assets/icons/4f/google-play.svg" alt="" width="24" height="24"></span>
-              <span class="rating__data">
-                <span class="rating__value">4,8</span>
-                <span class="rating__label">Ocena w Google Play (6,62 tys. ocen)</span>
-              </span>
-            </a>
-          </li>
-        </ul>
+        <div class="case-footer__stage">
+          <svg class="case-footer__rings" width="630" height="480" viewBox="0 0 630 480" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="ring-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.48"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+            </defs>
+            <circle cx="315" cy="240" r="239.78" stroke="url(#ring-fade)" stroke-width="0.444"/>
+            <circle cx="315" cy="240" r="161.78" stroke="url(#ring-fade)" stroke-width="0.45"/>
+          </svg>
+          <ul class="ratings">
+            <li class="ratings__item ratings__item--apple">
+              <a class="rating" href="https://apps.apple.com/pl/app/4f-moda-sportowa-online/id1506172866?l=pl" target="_blank" rel="noopener">
+                <span class="rating__icon"><img src="../assets/icons/4f/app-store.svg" alt="" width="24" height="22"></span>
+                <span class="rating__data">
+                  <span class="rating__value">4,1</span>
+                  <span class="rating__label">Ocena w App Store (436 ocen)</span>
+                </span>
+              </a>
+            </li>
+            <li class="ratings__item ratings__item--google">
+              <a class="rating" href="https://play.google.com/store/apps/details?id=pl.com.fourf.ecommerce" target="_blank" rel="noopener">
+                <span class="rating__icon"><img src="../assets/icons/4f/google-play.svg" alt="" width="24" height="24"></span>
+                <span class="rating__data">
+                  <span class="rating__value">4,8</span>
+                  <span class="rating__label">Ocena w Google Play (6,62 tys. ocen)</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
     <!-- ============ ODKRYJ WIĘCEJ (inne projekty; na razie bez linków) ============ -->
@@ -438,20 +466,22 @@
         <ul class="more-list">
           <li class="more">
             <a class="more__link" href="ctrl.html">
-              <div class="more__media"><img src="../assets/images/projekty/ctrl-header.jpg?v=2" alt="Fiolka suplementu CTRL+ z rozlanym złotym płynem" loading="lazy"></div>
-              <p class="more__label">Product Discovery</p>
+              <div class="more__media"><img src="../assets/images/projekty/odkryj-ctrl-4f.jpg" alt="Fiolki z płynami na czarno-białym zdjęciu" width="373" height="329" loading="lazy"></div>
+              <ul class="more__tags" aria-label="Zakres"><li>Product Discovery</li><li>IDI</li><li>Wyniki</li><li>Refleksja</li></ul>
               <h3 class="more__title">Od pomysłu do...rezygnacji, jak podjąć trudną decyzję na podstawie danych</h3>
             </a>
           </li>
           <li class="more">
             <div class="more__media"><img src="../assets/images/projekty/odkryj-csr.jpg" alt="Aplikacja mobilna CSR na ekranie telefonu" loading="lazy"></div>
-            <p class="more__label">Aplikacja mobilna CSR</p>
+            <ul class="more__tags" aria-label="Zakres"><li>CSR</li><li>Grywalizacja</li><li>Warsztaty</li><li>Refleksja</li></ul>
             <h3 class="more__title">Strategiczne wykorzystanie grywalizacji w budowaniu zaangażowania użytkowników</h3>
           </li>
           <li class="more">
-            <div class="more__media more__media--placeholder"></div>
-            <p class="more__label">Placeholder</p>
-            <h3 class="more__title">Placeholder</h3>
+            <a class="more__link" href="warsztat-mvp.html">
+              <div class="more__media"><img src="../assets/images/projekty/odkryj-warsztat.jpg" alt="Logo Dom Ciepła na czerwono-pomarańczowym tle" width="373" height="329" loading="lazy"></div>
+              <ul class="more__tags more__tags--tight" aria-label="Zakres"><li>Research</li><li>Warsztat</li><li>Odpowiedzialność</li><li>Decyzje</li></ul>
+              <h3 class="more__title">Pięć godzin, które zmieniły wizję w zakres MVP</h3>
+            </a>
           </li>
         </ul>
       </div>
@@ -463,6 +493,7 @@
         <div class="pill__scroll">
           <div class="pill__head">
             <div class="pill__heading">
+              <span class="pill__time">5 min. czytania</span>
               <p class="pill__meta">Senior Product Designer · Strategia · Omnichannel · Lojalność</p>
               <h2 id="pill-title" class="pill__title">Aplikacja mobilna 4F | Od sprzedaży do ekosystemu lojalnościowego</h2>
             </div>
@@ -490,12 +521,12 @@
           </section>
         </div>
         <div class="pill__bar">
-          <button type="button" class="btn btn--cta pill__cta" data-drawer-close>Przeczytaj pełne Case Study (ok. 5 min.) <svg class="btn__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.05011 16.9498L16.9496 7.05027M11.2927 7.05027H16.9496V12.7071" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" class="btn btn--cta pill__cta" data-drawer-close>Przeczytaj pełne Case Study (5 min. czytania) <svg class="btn__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.05011 16.9498L16.9496 7.05027M11.2927 7.05027H16.9496V12.7071" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
       </div>
     </div>
   </main>
 
-  <script src="../js/main.js?v=96"></script>
+  <script src="../js/main.js?v=97"></script>
 </body>
 </html>

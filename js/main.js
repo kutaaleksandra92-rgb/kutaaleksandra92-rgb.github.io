@@ -303,19 +303,39 @@ document.querySelectorAll('[data-hero-trail]').forEach((hero) => {
   hero.addEventListener('pointerleave', () => { last = null; });
 });
 
-/* Pojawianie się treści – wariant C „Rozmycie” (24.11). Na razie tylko SG (body[data-reveal-page]).
+/* Pojawianie się treści – wariant C „Rozmycie” (24.11). SG i (od 30.11) case study 4F – body[data-reveal-page].
    html.reveal ustawia skrypt w <head> (bez prefers-reduced-motion).
    26.11: efekt w obie strony – element, który całkiem zniknie z ekranu, wraca do stanu ukrytego (bez animacji)
    i pojawia się ponownie, gdy znów wjedzie w widok (z dołu albo z góry). Elementy wchodzące razem
    pojawiają się kolejno co 0,08 s (maks. 0,6 s) w kolejności zgodnej z kierunkiem przewijania. */
 if (document.body.hasAttribute('data-reveal-page') && document.documentElement.classList.contains('reveal')) {
   window.__revealReady = true;
-  const REVEAL_TARGETS = [
+  /* 30.11: ten sam efekt na case study 4F (body.page-4f). Elementy nie mogą być zagnieżdżone ani mieć własnego transform
+     (np. przycisk „do góry”, pasek .case-nav). Na mobile karuzele przewijane w bok pojawiają się w całości
+     (pojedyncze kafle poza ekranem w poziomie pojawiałyby się dopiero przy przesuwaniu). */
+  const IS_MOBILE = window.matchMedia('(max-width: 720px)').matches;
+  const REVEAL_TARGETS = (document.body.classList.contains('page-4f') ? [
+    '.case-hero__heading', '.case-info', '.case-hero__media',
+    '.case-intro__title', '.case-intro__media', '.case-intro__action',
+    '.case-context__title', '.case-context__lead',
+    '.case-strategy__top',
+    '.case-decision__text', '.case-decision__media', '.case-decision__divider',
+    '.case-ba__top', '.ba',
+    '.case-features__top', '.feature',
+    '.case-tradeoff .case-ba__heading', '.data-tile',
+    '.case-results .case-ba__heading', '.case-results__media', '.case-results__lead',
+    '.case-reflection__photo', '.case-reflection__text',
+    '.case-footer__heading', '.case-footer__stage',
+    '.case-more__title',
+    ...(IS_MOBILE
+      ? ['.intro-facts', '.case-tiles', '.benefits', '.results', '.more-list']
+      : ['.intro-fact', '.case-tiles > li', '.benefit', '.result', '.more']),
+  ] : [
     '.hero__tags', '.hero__title',
     '.section-head__title', '.section-head__lead', '.project__media', '.project__body', '.projects__note',
     '.stack__title', '.stack__item',
     '.home-footer__tag', '.home-footer__title', '.home-footer__cta', '.home-footer__bottom',
-  ].join(',');
+  ]).join(',');
   const STAGGER = 0.08;
   const MAX_DELAY = 0.6;
   const DURATION = 1.1;

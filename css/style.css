@@ -3221,12 +3221,12 @@ h1, h2, h3,
 }
 
 /* ---------- Nawigacja (web 3426:5195) ---------- */
-.page-home .nav { gap: var(--spacing-64); padding-block: var(--spacing-24); }
-.page-home .nav__menu { gap: var(--spacing-64); }
-.page-home .nav__menu-top, .page-home .nav__chevron { display: none; }
-.page-home .nav__links { display: flex; align-items: center; gap: var(--spacing-64); }
-.page-home .nav__link { font-family: var(--font-body); font-weight: 500; font-size: var(--font-size-md); line-height: 28px; color: var(--color-text-secondary); }
-.page-home .nav__cta {
+:is(.page-home, .page-4f) .nav { gap: var(--spacing-64); padding-block: var(--spacing-24); }
+:is(.page-home, .page-4f) .nav__menu { gap: var(--spacing-64); }
+:is(.page-home, .page-4f) .nav__menu-top, :is(.page-home, .page-4f) .nav__chevron { display: none; }
+:is(.page-home, .page-4f) .nav__links { display: flex; align-items: center; gap: var(--spacing-64); }
+:is(.page-home, .page-4f) .nav__link { font-family: var(--font-body); font-weight: 500; font-size: var(--font-size-md); line-height: 28px; color: var(--color-text-secondary); }
+:is(.page-home, .page-4f) .nav__cta {
   gap: 10px;
   padding: var(--spacing-8) var(--spacing-12);
   border-radius: var(--radius-4);
@@ -3236,7 +3236,7 @@ h1, h2, h3,
   font-size: var(--font-size-sm);
   line-height: 22px;
 }
-.page-home .nav__cta img { width: 24px; height: 24px; }
+:is(.page-home, .page-4f) .nav__cta img { width: 24px; height: 24px; }
 
 /* ---------- Header (3426:5188) ---------- */
 .page-home .hero { padding-top: 107px; } /* treść wyśrodkowana jak w Figmie (środek na 437,5 px) */
@@ -3426,7 +3426,7 @@ html.has-drawer .sg-banner, html.has-nav-open .sg-banner { visibility: hidden; }
   .page-home .sg-banner__text { font-size: 20px; }
 }
 @media (max-width: 900px) {
-  .page-home .nav, .page-home .nav__menu, .page-home .nav__links { gap: 32px; }
+  :is(.page-home, .page-4f) .nav, :is(.page-home, .page-4f) .nav__menu, :is(.page-home, .page-4f) .nav__links { gap: 32px; }
   .page-home .projects__feature--4f .projects__note,
   .page-home .projects__feature--ws .projects__note { padding-bottom: 0; }
 }
@@ -3436,8 +3436,8 @@ html.has-drawer .sg-banner, html.has-nav-open .sg-banner { visibility: hidden; }
   .page-home { --sg-banner-h: 144px; }
 
   /* Nawigacja + menu na cały ekran (3445:8281) */
-  .page-home .nav.container { padding: var(--spacing-24) var(--spacing-16) var(--spacing-24) var(--spacing-24); }
-  .page-home .nav__menu {
+  :is(.page-home, .page-4f) .nav.container { padding: var(--spacing-24) var(--spacing-16) var(--spacing-24) var(--spacing-24); }
+  :is(.page-home, .page-4f) .nav__menu {
     position: fixed;
     inset: 0;
     z-index: 100;
@@ -3450,13 +3450,13 @@ html.has-drawer .sg-banner, html.has-nav-open .sg-banner { visibility: hidden; }
     background: var(--color-bg-primary);
     overflow-y: auto;
   }
-  .page-home .nav__menu.is-open { display: flex; }
-  .page-home .nav__menu-top { display: flex; align-items: center; justify-content: space-between; }
-  .page-home .nav__menu-top > img { width: 44px; height: 44px; }
-  .page-home .nav__close { display: block; width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
-  .page-home .nav__close img { width: 24px; height: 24px; }
-  .page-home .nav__links { flex: 1 0 auto; flex-direction: column; align-items: stretch; gap: var(--spacing-8); }
-  .page-home .nav__link {
+  :is(.page-home, .page-4f) .nav__menu.is-open { display: flex; }
+  :is(.page-home, .page-4f) .nav__menu-top { display: flex; align-items: center; justify-content: space-between; }
+  :is(.page-home, .page-4f) .nav__menu-top > img { width: 44px; height: 44px; }
+  :is(.page-home, .page-4f) .nav__close { display: block; width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+  :is(.page-home, .page-4f) .nav__close img { width: 24px; height: 24px; }
+  :is(.page-home, .page-4f) .nav__links { flex: 1 0 auto; flex-direction: column; align-items: stretch; gap: var(--spacing-8); }
+  :is(.page-home, .page-4f) .nav__link {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -3470,9 +3470,9 @@ html.has-drawer .sg-banner, html.has-nav-open .sg-banner { visibility: hidden; }
     text-transform: uppercase;
     color: var(--color-text-primary);
   }
-  .page-home .nav__chevron { display: block; flex: none; width: 24px; height: 24px; }
-  .page-home .nav__cta-wrap { padding-top: var(--spacing-24); border-top: 1px solid var(--color-border-subtle); }
-  .page-home .nav__cta { margin-top: 0; }
+  :is(.page-home, .page-4f) .nav__chevron { display: block; flex: none; width: 24px; height: 24px; }
+  :is(.page-home, .page-4f) .nav__cta-wrap { padding-top: var(--spacing-24); border-top: 1px solid var(--color-border-subtle); }
+  :is(.page-home, .page-4f) .nav__cta { margin-top: 0; }
   html.has-nav-open, html.has-nav-open body { overflow: hidden; }
 
   /* Header (3445:8552) */
@@ -3557,4 +3557,340 @@ html.has-drawer .sg-banner, html.has-nav-open .sg-banner { visibility: hidden; }
   .sg-banner { flex-direction: column; align-items: flex-start; gap: var(--spacing-12); padding: var(--spacing-24) var(--spacing-16); }
   .sg-banner__text,
   .page-home .sg-banner__text { flex: none; font-size: var(--font-size-md); line-height: 22px; background-image: linear-gradient(107.19deg, #f7f7f7 0.64%, #838383 92.03%); }
+}
+
+/* ==========================================================================
+   CASE STUDY 4F – nowy design (30.11; Figma „Redesign”, strona 🛍️ 4F, sekcja „Case Study 4F”:
+   web 3449:10674, mobile 3449:11456, drawer web 3449:12104 / mobile 3449:12060).
+   Wszystko zawężone do .page-4f (4f.html i 4f-w-pigulce.html) – CTRL+, HC i Warsztat bez zmian.
+   Efekty strony (slider Decyzji II, lista Decyzji III, nawigacja sekcji, drawer, przycisk „do góry”) – bez zmian.
+   Fonty: Figma „Aspekta 400/500/600/700” = --font-body z tą samą wagą (bez przesunięcia wag z --font-heading).
+   ========================================================================== */
+.page-4f {
+  --font-heading: var(--font-body);
+  --color-bg-accent: #146ef5;            /* Figma color/background/accent (na tej stronie niebieski) */
+  --color-cta-bg: #146ef5;               /* Figma color/button/cta/bg */
+  --color-accent-glow: rgba(20, 110, 245, 0.5);
+  --color-text-on-accent: #ffffff;
+  --color-surface-2: #121212;            /* Figma color/background/secondary-bg */
+  --color-line-10: rgba(255, 255, 255, 0.1); /* Figma white/10 */
+}
+.page-4f h1, .page-4f h2, .page-4f h3 { letter-spacing: -0.02em; }
+
+/* Przycisk CTA (komponent „przycisk / CTA / medium”) */
+.page-4f .btn--cta {
+  gap: 10px;
+  padding: var(--spacing-8) var(--spacing-12);
+  border-radius: var(--radius-4);
+  background: var(--color-cta-bg);
+  color: var(--color-text-primary);
+  font-weight: 500;
+  font-size: var(--font-size-sm);
+  line-height: 22px;
+}
+.page-4f .btn--cta .btn__icon { width: 24px; height: 24px; }
+
+/* ---------- Header (3449:10678 / mobile 3449:11469) ---------- */
+.page-4f .case-hero__title {
+  font-weight: 500;
+  background-image: linear-gradient(105.58deg, #f7f7f7 0.64%, #838383 92.03%);
+}
+.page-4f .case-info dt { font-family: var(--font-body); font-weight: 400; } /* w Figmie Poppins – pozostałość */
+.page-4f .case-info dd { font-weight: 500; }
+.page-4f .case-hero__media img { border-radius: 0; }
+
+/* ---------- Nawigacja sekcji (sticky nav / web, mobile: tło surface) ---------- */
+.page-4f .case-nav { background: var(--color-bg-primary); box-shadow: inset 0 -1px 0 var(--color-line-10); }
+.page-4f .case-nav__link { font-weight: 400; }
+.page-4f .case-nav__link.is-active { font-weight: 500; }
+
+/* ---------- Wprowadzenie / Dane (3449:10715) ---------- */
+.page-4f .case-intro__title { font-weight: 500; }
+.page-4f .case-intro__media img { border-radius: 0; }
+.page-4f .intro-facts { gap: 0; }
+.page-4f .intro-fact {
+  gap: var(--spacing-8);
+  padding: var(--spacing-24);
+  border-left: 0;
+  border-top: 1px solid var(--color-border-subtle);
+}
+.page-4f .intro-fact__value { font-weight: 600; }
+.page-4f .intro-fact__label { color: var(--color-text-tertiary); }
+.page-4f .case-intro__action { padding-left: var(--spacing-24); }
+@media (min-width: 901px) {
+  .page-4f .case-intro__inner { align-items: flex-end; gap: var(--spacing-48); }
+  .page-4f .case-intro__side { flex: 0 1 425px; align-self: flex-end; gap: 0; }
+}
+@media (min-width: 721px) {
+  .page-4f .case-intro__btn .btn__icon { display: none; } /* web: przycisk bez strzałki (Figma) */
+}
+
+/* ---------- Kontekst zmian (3449:14037) ---------- */
+.page-4f .case-context { background: var(--color-bg-primary); }
+.page-4f .case-context__title { font-weight: 600; }
+.page-4f .case-tiles > li { border-radius: 0; }
+.page-4f .challenge { box-shadow: inset 0 0 0 1px var(--color-border-subtle); } /* obrys wewnętrzny jak w Figmie (nie zmienia wysokości) */
+.page-4f .challenge__title { font-weight: 500; }
+
+/* ---------- Strategia (3449:10758) ---------- */
+.page-4f .case-strategy__top { max-width: 827px; }
+.page-4f .case-strategy__eyebrow { font-weight: 500; letter-spacing: -0.02em; }
+.page-4f .case-strategy__title { font-weight: 500; }
+.page-4f .decision { background: var(--color-bg-primary); box-shadow: inset 0 0 0 1px var(--color-border-subtle); }
+.page-4f .decision__title { font-weight: 500; }
+
+/* ---------- Decyzja I (3449:10791) ---------- */
+.page-4f .case-decision__eyebrow { font-weight: 500; letter-spacing: -0.02em; }
+.page-4f .case-decision__title { font-weight: 500; }
+.page-4f .case-decision__media { border-radius: 0; }
+.page-4f .case-decision__divider { background: var(--color-border-subtle); }
+.page-4f .benefit__title { font-weight: 600; }
+@media (min-width: 901px) {
+  .page-4f .case-decision__top { gap: var(--spacing-80); }
+}
+@media (min-width: 721px) {
+  .page-4f .benefit__icon { display: none; } /* web bez ikon (Figma); mobile z ikonami */
+  .page-4f .benefit { gap: 0; }
+}
+
+/* ---------- Decyzja II – przed / po (3449:10824) ---------- */
+.page-4f .case-ba__heading { font-weight: 500; }
+.page-4f .ba__box { border-radius: 0; } /* w Figmie „Przed” 0, „Po” 16 – przyjęte 0 jak obrazy (do potwierdzenia) */
+.page-4f .ba__label { font-weight: 500; letter-spacing: -0.02em; }
+.page-4f .ba__arrow { background: var(--color-button-secondary-bg); }
+.page-4f .ba__arrow--prev { color: var(--color-text-tertiary); }
+.page-4f .ba__eyebrow { font-weight: 400; } /* w Figmie Space Grotesk 13 – pozostałość */
+.page-4f .ba__title { font-weight: 500; }
+.page-4f .ba__step { background: var(--color-button-secondary-bg-2); }
+.page-4f .ba__step.is-active { background: var(--color-bg-accent); }
+
+/* ---------- Decyzja III (3449:10854) – efekt listy bez zmian ---------- */
+.page-4f #decyzja-3 .case-ba__heading { font-weight: 600; }
+.page-4f .feature { border-bottom-color: var(--color-border-subtle); }
+.page-4f .feature__label { font-weight: 500; letter-spacing: -0.02em; }
+.page-4f .feature__title { font-weight: 600; }
+.page-4f .feature__media { border-radius: 0; }
+
+/* ---------- Trade-off (3449:10877) ---------- */
+.page-4f .data-tile { background: var(--color-surface-2); }
+.page-4f .data-tile__label { font-weight: 500; letter-spacing: -0.02em; }
+.page-4f .data-tile__lead { font-weight: 500; letter-spacing: -0.02em; }
+
+/* ---------- Wyniki (3449:10885) ---------- */
+.page-4f .case-results__lead { font-weight: 500; letter-spacing: -0.02em; }
+.page-4f .case-results__media img { border-radius: 0; }
+.page-4f .results { gap: 0; }
+.page-4f .result {
+  gap: var(--spacing-8);
+  padding: var(--spacing-24);
+  border-left: 0;
+  border-top: 1px solid var(--color-border-subtle);
+}
+.page-4f .result__value,
+.page-4f .case-results--4f .result__value { font-weight: 700; }
+@media (min-width: 901px) {
+  .page-4f .case-results__content { flex: 0 1 620px; }
+}
+
+/* ---------- Refleksja (3449:10911) ---------- */
+.page-4f .case-reflection { background: var(--color-bg-primary); }
+.page-4f .case-reflection__photo { border-radius: 0; }
+.page-4f .case-reflection__eyebrow { font-weight: 500; letter-spacing: -0.02em; }
+.page-4f .case-reflection__quote { font-weight: 500; }
+
+/* ---------- Przetestuj rozwiązanie (3449:15099) – nagłówek na środku, dwa okręgi, oceny na dole kompozycji ---------- */
+.page-4f .case-footer--4f { background: var(--color-bg-primary); overflow: hidden; }
+.page-4f .case-footer--4f .case-footer__inner {
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-24);
+  padding-block: var(--spacing-40);
+}
+.page-4f .case-footer--4f .case-footer__heading {
+  flex: none;
+  width: 100%;
+  max-width: 662px;
+  align-items: center;
+  gap: var(--spacing-24);
+  text-align: center;
+}
+.page-4f .case-footer--4f .case-footer__eyebrow {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--font-size-md);
+  line-height: 28px;
+}
+.page-4f .case-footer--4f .case-footer__title {
+  font-weight: 500;
+  background-image: linear-gradient(95.91deg, #f7f7f7 0.64%, #838383 92.03%);
+}
+.page-4f .case-footer__stage { position: relative; width: 630px; max-width: 100%; height: 350px; }
+.page-4f .case-footer__rings { position: absolute; top: 0; left: 50%; width: 630px; height: 480px; max-width: none; transform: translateX(-50%); overflow: visible; pointer-events: none; }
+.page-4f .case-footer__stage .ratings { position: absolute; inset: 0; display: block; }
+.page-4f .ratings__item { position: absolute; bottom: 0; }
+.page-4f .ratings__item--google { left: 0; }
+.page-4f .ratings__item--apple { left: 362px; }
+.page-4f .case-footer__stage .rating {
+  width: auto;
+  gap: var(--spacing-16);
+  padding: var(--spacing-24);
+  border-radius: 0;
+  background: var(--color-bg-primary);
+}
+.page-4f .case-footer__stage .rating__icon { width: 40px; height: 40px; border-radius: 50%; background: var(--color-surface-2); }
+.page-4f .case-footer__stage .rating__icon img { width: 16px; height: 16px; }
+.page-4f .case-footer__stage .rating__data { gap: var(--spacing-8); }
+.page-4f .case-footer__stage .rating__value {
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.8); /* Figma text/secondary (stara wartość 80%) */
+}
+.page-4f .case-footer__stage .rating__label { max-width: none; color: var(--color-text-secondary); white-space: nowrap; }
+
+/* ---------- Odkryj więcej (3449:10939) + przycisk „do góry” (3449:10957) ---------- */
+.page-4f .case-more__title { font-weight: 500; }
+.page-4f .more__tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-4) var(--spacing-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-sm);
+  line-height: 22px;
+  color: var(--color-text-secondary);
+}
+.page-4f .more__tags > li { display: flex; align-items: center; gap: var(--spacing-16); }
+.page-4f .more__tags--tight, .page-4f .more__tags--tight > li { column-gap: var(--spacing-8); } /* 3. karta – w Figmie odstęp 8 (mieści się w jednym wierszu) */
+.page-4f .more__tags > li:not(:last-child)::after {
+  content: "";
+  flex: none;
+  width: 4px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.8); /* Figma white/80 */
+}
+.page-4f .more__title { font-weight: 600; }
+.page-4f .up-btn { top: -11px; background: var(--color-text-primary); color: var(--color-bg-primary); transform: none; } /* web: biały, 11 px nad sekcją jak w Figmie */
+
+/* ---------- Drawer / strona „Case Study w pigułce” (web 3449:12104, mobile 3449:12060) ---------- */
+.page-4f .pill__scroll { gap: 37px; } /* w Figmie bloki co 33 / 37 / 37 px (pozycje absolutne) */
+.page-4f .pill__head + * { margin-top: -4px; }
+.page-4f .pill__time {
+  align-self: flex-start;
+  padding: var(--spacing-4) var(--spacing-8);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: var(--radius-4);
+  background: rgba(255, 255, 255, 0.1);
+  font-size: var(--font-size-xs);
+  line-height: 20px;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+.page-4f .pill__title {
+  font-weight: 500;
+  background-image: linear-gradient(99.67deg, #f7f7f7 0.64%, #838383 92.03%);
+}
+.page-4f .pill__subtitle { font-weight: 500; letter-spacing: -0.02em; }
+.page-4f .pill__tile { background: var(--color-surface-2); }
+.page-4f .effect__value { font-weight: 600; }
+.page-4f .pill__bar { padding-block: 23px var(--spacing-24); border-top-color: var(--color-line-10); }
+.page-4f .pill__cta { gap: 10px; padding: var(--spacing-8) var(--spacing-24); }
+
+/* ---------- 721–1200 (bez makiety) ---------- */
+@media (max-width: 900px) {
+  .page-4f .case-intro__side { gap: 0; }
+  .page-4f .case-results__body { flex-direction: column-reverse; }
+}
+
+/* ---------- Mobile 375 (3449:11456) ---------- */
+@media (max-width: 720px) {
+  /* Header */
+  .page-4f .case-hero__title { background-image: linear-gradient(106.44deg, #f7f7f7 0.64%, #838383 92.03%); }
+  .page-4f .case-nav { background: var(--color-bg-surface); }
+
+  /* Dane */
+  .page-4f .intro-facts { gap: var(--spacing-24); }
+  .page-4f .intro-fact { gap: var(--spacing-12); padding: var(--spacing-24) 0 0; border-top-color: var(--color-line-10); }
+  .page-4f .intro-fact__label { font-size: var(--font-size-md); line-height: 28px; }
+  .page-4f .case-intro__action { padding-left: 0; }
+  .page-4f .case-intro__btn { padding: var(--spacing-8) var(--spacing-12); }
+
+  /* Kontekst – tło secondary, kafle bez obrysu r8 */
+  .page-4f .case-context { background: var(--color-surface-2); }
+  .page-4f .case-context__title { font-size: var(--font-size-lg); }
+  .page-4f .case-context__lead { font-size: var(--font-size-md); line-height: 28px; }
+  .page-4f .case-tiles > li { border-radius: var(--radius-8); }
+  .page-4f .challenge { box-shadow: none; }
+
+  /* Strategia – kafle tło secondary, bez obrysu */
+  .page-4f .decision { box-shadow: none; background: var(--color-surface-2); }
+
+  /* Decyzja I */
+  .page-4f .case-decision__eyebrow { font-size: 18px; }
+  .page-4f .case-decision__title { font-weight: 600; }
+  .page-4f .case-decision__lead { margin-top: var(--spacing-16); }
+  .page-4f .case-decision__divider { background: var(--color-line-10); }
+  .page-4f .benefit__desc { color: var(--color-text-secondary); }
+
+  /* Decyzja II */
+  .page-4f .ba__arrow { background: var(--color-surface-2); }
+  .page-4f .ba__arrow--prev { color: var(--color-text-accent); }
+  .page-4f .ba__box { border-radius: 0; }
+  .page-4f .ba__label { font-size: var(--font-size-md); }
+  .page-4f .ba__title { font-weight: 500; }
+
+  /* Decyzja III */
+  .page-4f #decyzja-3 .case-ba__heading { font-weight: 600; }
+  .page-4f .feature { border-bottom-color: var(--color-line-10); }
+  .page-4f .feature__label { font-weight: 400; letter-spacing: 0; }
+  .page-4f .feature__media { border-radius: 0; }
+
+  /* Trade-off */
+  .page-4f #trade-off .case-ba__heading { font-weight: 600; }
+  .page-4f .data-tile__lead { font-size: var(--font-size-lg); }
+
+  /* Wyniki */
+  .page-4f #wyniki .case-ba__heading { font-weight: 600; }
+  .page-4f .case-results__lead { font-weight: 400; letter-spacing: 0; }
+  .page-4f .results { gap: var(--spacing-24); }
+  .page-4f .result { gap: var(--spacing-12); padding: var(--spacing-24) 0 0; border-top-color: var(--color-line-10); }
+  .page-4f .case-results__body { flex-direction: column-reverse; }
+
+  /* Refleksja – tło secondary */
+  .page-4f .case-reflection { background: var(--color-surface-2); }
+
+  /* Przetestuj rozwiązanie – tło secondary, nagłówek z lewej, kafle 320 przewijane w bok (App Store, Google Play) */
+  .page-4f .case-footer--4f { background: var(--color-surface-2); }
+  .page-4f .case-footer--4f .case-footer__inner.container { align-items: stretch; gap: var(--spacing-24); padding: var(--spacing-32) var(--spacing-16); }
+  .page-4f .case-footer--4f .case-footer__heading { max-width: none; align-items: flex-start; gap: var(--spacing-8); text-align: left; }
+  .page-4f .case-footer--4f .case-footer__eyebrow { font-weight: 500; font-size: 18px; line-height: normal; letter-spacing: -0.02em; }
+  .page-4f .case-footer--4f .case-footer__title { font-size: var(--font-size-lg); background-image: linear-gradient(95.62deg, #f7f7f7 0.64%, #838383 92.03%); }
+  .page-4f .case-footer__stage { width: auto; max-width: none; height: auto; }
+  .page-4f .case-footer__rings { display: none; }
+  .page-4f .case-footer__stage .ratings { position: static; display: flex; }
+  .page-4f .ratings__item { position: static; }
+  .page-4f .case-footer__stage .rating {
+    width: 320px;
+    gap: var(--spacing-12);
+    padding: var(--spacing-40) var(--spacing-32);
+    border-radius: var(--radius-24);
+  }
+  .page-4f .case-footer__stage .rating__icon { width: 64px; height: 64px; border-radius: var(--radius-16); background: var(--color-button-secondary-bg); }
+  .page-4f .case-footer__stage .rating__icon img { width: 24px; height: 24px; }
+  .page-4f .case-footer__stage .rating__data { gap: var(--spacing-16); }
+  .page-4f .case-footer__stage .rating__value { font-weight: 600; font-size: var(--font-size-2xl); line-height: normal; color: var(--color-text-secondary); }
+  .page-4f .case-footer__stage .rating__label { max-width: 208px; color: var(--color-text-tertiary); white-space: normal; }
+
+  /* Odkryj więcej */
+  .page-4f .more__tags, .page-4f .more__tags > li { column-gap: var(--spacing-8); } /* mobile: karty 320 – odstęp 8, żeby tagi mieściły się w wierszu */
+  .page-4f .up-btn { top: 0; background: var(--color-bg-accent); color: var(--color-bg-primary); transform: translateY(-50%); } /* mobile: niebieski (3449:12054), położenie jak dotąd */
+
+  /* Drawer / strona w pigułce (3449:12060) */
+  .page-4f .pill__scroll { gap: var(--spacing-24); }
+  .page-4f .pill__head + * { margin-top: 0; }
+  .page-4f .pill__title { background-image: linear-gradient(99.92deg, #f7f7f7 0.64%, #838383 92.03%); }
+  .page-4f .pill__bar { padding: 23px var(--spacing-16) var(--spacing-24); }
+  .page-4f .pill__cta { width: auto; padding: var(--spacing-8) var(--spacing-24); font-size: var(--font-size-xs); line-height: 20px; }
 }
