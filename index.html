@@ -12,7 +12,7 @@
   <link rel="preload" href="assets/fonts/Aspekta-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/Aspekta-500.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="css/style.css?v=103">
+  <link rel="stylesheet" href="css/style.css?v=104">
   <!-- Efekt pojawiania się treści (wariant C, 24.11): klasa przed pierwszym malowaniem – bez mignięcia. Gdy main.js się nie wczyta, po 3 s treść pokazuje się bez efektu. -->
   <script>
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
@@ -214,14 +214,16 @@
       </ul>
     </section>
 
+    <!-- 30.11: drawer 4F w nowym designie (Figma 3449:12104) – klasa page-4f na drawerze przenosi style z case study 4F -->
     <!-- ============ DRAWERY „Case Study w pigułce” (web; klik w zdjęcie projektu – js/main.js [data-drawer-open]; na mobile zdjęcie prowadzi do pełnego case study) ============ -->
     <!-- 4F – treść z projekty/4f.html -->
-    <div class="drawer" id="pigulka-4f" role="dialog" aria-modal="true" aria-labelledby="pill-title-4f" hidden>
+    <div class="drawer page-4f" id="pigulka-4f" role="dialog" aria-modal="true" aria-labelledby="pill-title-4f" hidden>
       <div class="drawer__mask" data-drawer-close></div>
       <div class="drawer__panel pill">
         <div class="pill__scroll">
           <div class="pill__head">
             <div class="pill__heading">
+              <span class="pill__time">5 min. czytania</span>
               <p class="pill__meta">Senior Product Designer · Strategia · Omnichannel · Lojalność</p>
               <h2 id="pill-title-4f" class="pill__title">Aplikacja mobilna 4F | Od sprzedaży do ekosystemu lojalnościowego</h2>
             </div>
@@ -249,7 +251,7 @@
           </section>
         </div>
         <div class="pill__bar">
-          <a href="projekty/4f.html" class="btn btn--cta pill__cta">Przeczytaj pełne Case Study (ok. 5 min.) <svg class="btn__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.05011 16.9498L16.9496 7.05027M11.2927 7.05027H16.9496V12.7071" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a href="projekty/4f.html" class="btn btn--cta pill__cta">Przeczytaj pełne Case Study (5 min. czytania) <svg class="btn__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.05011 16.9498L16.9496 7.05027M11.2927 7.05027H16.9496V12.7071" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </div>
     </div>
@@ -394,6 +396,6 @@
     </a>
   </aside>
 
-  <script src="js/main.js?v=103"></script>
+  <script src="js/main.js?v=104"></script>
 </body>
 </html>
