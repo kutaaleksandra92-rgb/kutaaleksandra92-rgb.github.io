@@ -4102,9 +4102,7 @@ html.has-modal { overflow: hidden; }
    ========================================================================== */
 @media (hover: hover) and (min-width: 721px) {
   /* wspólny przycisk – pojawia się z lekkim powiększeniem */
-  .page-4f .case-footer__stage .rating::after,
-  .project__media::after,
-  .more__link .more__media::after {
+  .page-4f .case-footer__stage .rating::after {
     content: "";
     position: absolute;
     z-index: 2;
@@ -4117,9 +4115,7 @@ html.has-modal { overflow: hidden; }
     transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     pointer-events: none;
   }
-  .page-4f .case-footer__stage .rating:hover::after,
-  .project__media:hover::after,
-  .more__link:hover .more__media::after { opacity: 1; transform: none; }
+  .page-4f .case-footer__stage .rating:hover::after { opacity: 1; transform: none; }
 
   /* 1. Przetestuj rozwiązanie (4F): przycisk w miejscu z Figmy (175 / 19 od lewego górnego rogu kafla)
         + obrys rysowany dwiema liniami naraz – z lewego górnego rogu: górą i prawą krawędzią oraz lewą i dolną, spotykają się w prawym dolnym */
@@ -4142,9 +4138,7 @@ html.has-modal { overflow: hidden; }
   .page-4f .case-footer__stage .rating:hover .rating__line--right,
   .page-4f .case-footer__stage .rating:hover .rating__line--bottom { transition-delay: 0.3s; }
 
-  /* 3. Kafle projektów (SG) i karty „Odkryj więcej”: przycisk na środku zdjęcia + łagodny zoom zdjęcia */
-  .project__media::after,
-  .more__link .more__media::after { top: calc(50% - 40px); left: calc(50% - 40px); }
+  /* 3. Kafle projektów (SG) i karty „Odkryj więcej”: łagodny zoom zdjęcia (30.11 22:26 – Ola: bez przycisku) */
   .project__media > picture img,
   .project__media > img:not(.project__logo),
   .more__link .more__media img { transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -4156,7 +4150,7 @@ html.has-modal { overflow: hidden; }
 .rating__outline { display: none; }
 @media (hover: hover) and (min-width: 721px) { .page-4f .rating__outline { display: block; } }
 @media (prefers-reduced-motion: reduce) {
-  .page-4f .case-footer__stage .rating::after, .project__media::after, .more__link .more__media::after,
+  .page-4f .case-footer__stage .rating::after,
   .page-4f .rating__line, .project__media img, .more__media img { transition: none !important; }
 }
 
