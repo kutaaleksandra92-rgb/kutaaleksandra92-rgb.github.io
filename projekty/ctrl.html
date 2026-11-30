@@ -11,7 +11,7 @@
   <link rel="preload" href="../assets/fonts/Aspekta-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/Aspekta-500.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="../css/style.css?v=98">
+  <link rel="stylesheet" href="../css/style.css?v=99">
 </head>
 <body>
 
@@ -596,28 +596,31 @@
       </a>
       <div class="container case-more__inner">
         <h2 id="more-title" class="case-more__title">Odkryj więcej</h2>
+        <!-- 30.11: karty wg Figmy 3449:10939 – czas czytania na zdjęciu, tagi; każda strona pokazuje 3 pozostałe projekty -->
         <ul class="more-list">
           <li class="more">
-            <div class="more__media"><img src="../assets/images/projekty/odkryj-csr.jpg" alt="Aplikacja mobilna CSR na ekranie telefonu" loading="lazy"></div>
-            <p class="more__label">Aplikacja mobilna CSR</p>
-            <h3 class="more__title">Strategiczne wykorzystanie grywalizacji w budowaniu zaangażowania użytkowników</h3>
+            <a class="more__link" href="healthy-cities.html">
+              <div class="more__media"><img src="../assets/images/projekty/odkryj-csr.jpg" alt="Aplikacja Healthy Cities z licznikiem kroków na ekranie telefonu" loading="lazy"><span class="more__time">8 min. czytania</span></div>
+              <ul class="more__tags" aria-label="Zakres"><li>CSR</li><li>Grywalizacja</li><li>Warsztaty</li><li>Refleksja</li></ul>
+              <h3 class="more__title">Strategiczne wykorzystanie grywalizacji w budowaniu zaangażowania użytkowników</h3>
+            </a>
           </li>
           <li class="more">
             <a class="more__link" href="4f.html">
-              <div class="more__media">
-                <picture>
+              <div class="more__media"><picture>
                   <source media="(max-width: 720px)" srcset="../assets/images/projekty/4f-header-mobile.jpg?v=5">
                   <img src="../assets/images/projekty/4f-header.jpg?v=4" alt="Aplikacja mobilna 4F na ekranie telefonu" loading="lazy">
-                </picture>
-              </div>
-              <p class="more__label">Konwersja | Omnichannel | Lojalność</p>
+                </picture><span class="more__time">5 min. czytania</span></div>
+              <ul class="more__tags" aria-label="Zakres"><li>Redesign</li><li>Decyzje</li><li>Wyniki</li><li>Refleksja</li></ul>
               <h3 class="more__title">Aplikacja mobilna 4F. Ewolucja z kanału sprzedaży w ekosystem lojalnościowy</h3>
             </a>
           </li>
           <li class="more">
-            <div class="more__media more__media--placeholder"></div>
-            <p class="more__label">Placeholder</p>
-            <h3 class="more__title">Placeholder</h3>
+            <a class="more__link" href="warsztat-mvp.html">
+              <div class="more__media"><img src="../assets/images/projekty/odkryj-warsztat.jpg" alt="Logo Dom Ciepła na czerwono-pomarańczowym tle" width="373" height="329" loading="lazy"><span class="more__time">4 min. czytania</span></div>
+              <ul class="more__tags more__tags--tight" aria-label="Zakres"><li>Research</li><li>Warsztat</li><li>Odpowiedzialność</li><li>Decyzje</li></ul>
+              <h3 class="more__title">Pięć godzin, które zmieniły wizję w zakres MVP</h3>
+            </a>
           </li>
         </ul>
       </div>
@@ -658,6 +661,6 @@
     </div>
   </main>
 
-  <script src="../js/main.js?v=98"></script>
+  <script src="../js/main.js?v=99"></script>
 </body>
 </html>

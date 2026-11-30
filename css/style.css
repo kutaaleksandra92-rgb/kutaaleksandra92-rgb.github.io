@@ -3761,27 +3761,6 @@ html.has-drawer .sg-banner, html.has-nav-open .sg-banner { visibility: hidden; }
 
 /* ---------- Odkryj więcej (3449:10939) + przycisk „do góry” (3449:10957) ---------- */
 .page-4f .case-more__title { font-weight: 500; }
-.page-4f .more__tags {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--spacing-4) var(--spacing-16);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: var(--font-size-sm);
-  line-height: 22px;
-  color: var(--color-text-secondary);
-}
-.page-4f .more__tags > li { display: flex; align-items: center; gap: var(--spacing-16); }
-.page-4f .more__tags--tight, .page-4f .more__tags--tight > li { column-gap: var(--spacing-8); } /* 3. karta – w Figmie odstęp 8 (mieści się w jednym wierszu) */
-.page-4f .more__tags > li:not(:last-child)::after {
-  content: "";
-  flex: none;
-  width: 4px;
-  height: 4px;
-  background: rgba(255, 255, 255, 0.8); /* Figma white/80 */
-}
 .page-4f .more__title { font-weight: 600; }
 .page-4f .up-btn { top: -11px; background: var(--color-text-primary); color: var(--color-bg-primary); transform: none; } /* web: biały, 11 px nad sekcją jak w Figmie */
 
@@ -3895,7 +3874,6 @@ html.has-drawer .sg-banner, html.has-nav-open .sg-banner { visibility: hidden; }
   .page-4f .case-footer__stage .rating__label { max-width: 208px; color: var(--color-text-tertiary); white-space: normal; }
 
   /* Odkryj więcej */
-  .page-4f .more__tags, .page-4f .more__tags > li { column-gap: var(--spacing-8); } /* mobile: karty 320 – odstęp 8, żeby tagi mieściły się w wierszu */
   .page-4f .up-btn { top: 0; background: var(--color-bg-accent); color: var(--color-bg-primary); transform: translateY(-50%); } /* mobile: niebieski (3449:12054), położenie jak dotąd */
 
   /* Drawer / strona w pigułce (3449:12060) */
@@ -3904,4 +3882,53 @@ html.has-drawer .sg-banner, html.has-nav-open .sg-banner { visibility: hidden; }
   .page-4f .pill__title { background-image: linear-gradient(99.92deg, #f7f7f7 0.64%, #838383 92.03%); }
   .page-4f .pill__bar { padding: 23px var(--spacing-16) var(--spacing-24); }
   .page-4f .pill__cta { width: auto; padding: var(--spacing-8) var(--spacing-24); font-size: var(--font-size-xs); line-height: 20px; }
+}
+
+/* ==========================================================================
+   „Odkryj więcej” – karty wg Figmy (30.11; 4F 3449:10939): czas czytania na zdjęciu + tagi z kwadratami.
+   Wspólne dla 4F, CTRL+ i Warsztatu (prośba Oli: „popraw wszędzie”).
+   ========================================================================== */
+.more__media { position: relative; }
+.more__time {
+  position: absolute;
+  top: var(--spacing-24);
+  left: var(--spacing-24);
+  padding: var(--spacing-4) var(--spacing-8);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: var(--radius-4);
+  background: rgba(255, 255, 255, 0.1);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--font-size-xs);
+  line-height: 20px;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.more__tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-4) var(--spacing-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--font-size-sm);
+  line-height: 22px;
+  color: var(--color-text-secondary);
+}
+.more__tags > li { display: flex; align-items: center; gap: var(--spacing-16); }
+.more__tags > li:not(:last-child)::after {
+  content: "";
+  flex: none;
+  width: 4px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.8); /* Figma white/80 */
+}
+.more__tags--tight, .more__tags--tight > li { column-gap: var(--spacing-8); } /* karta Warsztatu – w Figmie odstęp 8 */
+@media (max-width: 720px) {
+  .more__time { top: var(--spacing-16); left: var(--spacing-16); }
+  .more__tags, .more__tags > li { column-gap: var(--spacing-8); } /* karty 320 – odstęp 8, żeby tagi mieściły się w wierszu */
 }
