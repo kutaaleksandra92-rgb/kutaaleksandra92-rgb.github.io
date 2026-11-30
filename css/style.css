@@ -3655,7 +3655,18 @@ html.has-drawer .sg-banner, html.has-nav-open .sg-banner { visibility: hidden; }
 
 /* ---------- Decyzja II – przed / po (3449:10824) ---------- */
 .page-4f .case-ba__heading { font-weight: 500; }
-.page-4f .ba__box { border-radius: 0; } /* w Figmie „Przed” 0, „Po” 16 – przyjęte 0 jak obrazy (do potwierdzenia) */
+.page-4f .ba__box { border-radius: 0; } /* 30.11: Ola – bez zaokrągleń (zdjęcia bez wypalonych rogów, tło #121212) */
+/* 30.11 (prośba Oli): karuzela – zdjęcia + opis + stepper – mieści się na jednym ekranie pod paskiem sekcji.
+   Wysokość pola = ekran − pasek 70 − odstęp 40 − opis ze stepperem ok. 132 − zapas 48; maks. 560 (Figma), min. 300.
+   Zdjęcie w całości (contain) na tle pola #121212 – przy niższym polu kompozycja się zmniejsza, nie przycina. */
+@media (min-width: 721px) {
+  .page-4f .ba__box {
+    aspect-ratio: auto;
+    height: max(300px, min(560px, calc((100vw - 2 * var(--page-gutter) - 12px) / 2 * 560 / 594), calc(100vh - 290px)));
+    height: max(300px, min(560px, calc((100vw - 2 * var(--page-gutter) - 12px) / 2 * 560 / 594), calc(100svh - 290px)));
+  }
+  .page-4f .ba__box img { object-fit: contain; }
+}
 .page-4f .ba__label { font-weight: 500; letter-spacing: -0.02em; }
 .page-4f .ba__arrow { background: var(--color-button-secondary-bg); }
 .page-4f .ba__arrow--prev { color: var(--color-text-tertiary); }
