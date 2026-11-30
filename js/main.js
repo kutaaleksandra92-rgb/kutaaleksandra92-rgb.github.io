@@ -473,3 +473,36 @@ document.querySelectorAll('[data-modal-open]').forEach((trigger) => {
   const img = media.querySelector('img');
   if (img && !img.complete) img.addEventListener('load', sync);
 })();
+
+// 30.11 22:31 (prośba Oli) – 4F „Przetestuj rozwiązanie”: przycisk ze strzałką pojawia się w miejscu kursora i płynnie
+// za nim podąża (wygładzanie w rAF); obrys kafla – czasy odcinków proporcjonalne do długości boków (--ol-h / --ol-v).
+document.querySelectorAll('.page-4f .case-footer__stage .rating').forEach((card) => {
+  const pointer = window.matchMedia('(hover: hover) and (min-width: 721px)');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const OUTLINE = 0.8; // s – cała droga każdej linii
+  const sizeOutline = () => {
+    const w = card.offsetWidth, h = card.offsetHeight;
+    if (!w || !h) return;
+    card.style.setProperty('--ol-h', `${(OUTLINE * w / (w + h)).toFixed(3)}s`);
+    card.style.setProperty('--ol-v', `${(OUTLINE * h / (w + h)).toFixed(3)}s`);
+  };
+  sizeOutline();
+  window.addEventListener('resize', sizeOutline);
+  let x = 0, y = 0, tx = 0, ty = 0, inside = false, raf = null;
+  const apply = () => { card.style.setProperty('--bx', `${x}px`); card.style.setProperty('--by', `${y}px`); };
+  const loop = () => {
+    const k = reduce.matches ? 1 : 0.18;
+    x += (tx - x) * k; y += (ty - y) * k;
+    apply();
+    raf = (inside || Math.abs(tx - x) > 0.3 || Math.abs(ty - y) > 0.3) ? requestAnimationFrame(loop) : null;
+  };
+  const target = (e) => { const r = card.getBoundingClientRect(); tx = e.clientX - r.left; ty = e.clientY - r.top; };
+  card.addEventListener('pointerenter', (e) => {
+    if (!pointer.matches) return;
+    target(e); x = tx; y = ty; apply(); // pojawia się od razu pod kursorem
+    inside = true;
+    if (!raf) raf = requestAnimationFrame(loop);
+  });
+  card.addEventListener('pointermove', (e) => { if (inside) target(e); });
+  card.addEventListener('pointerleave', () => { inside = false; });
+});
