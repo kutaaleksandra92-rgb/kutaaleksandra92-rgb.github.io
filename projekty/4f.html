@@ -11,7 +11,7 @@
   <link rel="preload" href="../assets/fonts/Aspekta-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/Aspekta-500.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="../css/style.css?v=104">
+  <link rel="stylesheet" href="../css/style.css?v=106">
   <!-- Efekt pojawiania się treści jak na Stronie Głównej (wariant C) – klasa przed pierwszym malowaniem. Gdy main.js się nie wczyta, po 3 s treść pokazuje się bez efektu. -->
   <script>
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
@@ -436,6 +436,7 @@
           <ul class="ratings">
             <li class="ratings__item ratings__item--apple">
               <a class="rating" href="https://apps.apple.com/pl/app/4f-moda-sportowa-online/id1506172866?l=pl" target="_blank" rel="noopener">
+                <span class="rating__outline" aria-hidden="true"><i class="rating__line rating__line--top"></i><i class="rating__line rating__line--right"></i><i class="rating__line rating__line--left"></i><i class="rating__line rating__line--bottom"></i></span>
                 <span class="rating__icon"><img src="../assets/icons/4f/app-store.svg" alt="" width="24" height="22"></span>
                 <span class="rating__data">
                   <span class="rating__value">4,1</span>
@@ -445,6 +446,7 @@
             </li>
             <li class="ratings__item ratings__item--google">
               <a class="rating" href="https://play.google.com/store/apps/details?id=pl.com.fourf.ecommerce" target="_blank" rel="noopener">
+                <span class="rating__outline" aria-hidden="true"><i class="rating__line rating__line--top"></i><i class="rating__line rating__line--right"></i><i class="rating__line rating__line--left"></i><i class="rating__line rating__line--bottom"></i></span>
                 <span class="rating__icon"><img src="../assets/icons/4f/google-play.svg" alt="" width="24" height="24"></span>
                 <span class="rating__data">
                   <span class="rating__value">4,8</span>
@@ -532,6 +534,6 @@
     </div>
   </main>
 
-  <script src="../js/main.js?v=104"></script>
+  <script src="../js/main.js?v=106"></script>
 </body>
 </html>

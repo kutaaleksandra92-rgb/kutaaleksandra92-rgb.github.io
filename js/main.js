@@ -441,3 +441,35 @@ document.querySelectorAll('[data-modal-open]').forEach((trigger) => {
   // kliknięcie poza obrazem (w tło dialogu) zamyka
   modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
 });
+
+// 30.11 (prośba Oli) – 4F „Wyniki”: opis nad wynikami i telefon stoją w miejscu (sticky w CSS), wszystkie wyniki
+// przewijają się pod opisem. Oba puszczają naraz, gdy ostatni wynik jest w całości widoczny tuż pod opisem – potem strona
+// przewija się dalej. Lista dostaje ujemny margines (wysokość ostatniego wyniku – wtedy puszcza opis), a wiersz
+// min-height wydłużony tak, żeby telefon trzymał się do tej samej chwili.
+(() => {
+  const body = document.querySelector('.page-4f .case-results__body');
+  if (!body) return;
+  const media = body.querySelector('.case-results__media');
+  const lead = body.querySelector('.case-results__lead');
+  const list = body.querySelector('.results');
+  const last = list && list.lastElementChild;
+  if (!media || !lead || !list || !last) return;
+  const web = window.matchMedia('(min-width: 901px)');
+  const sync = () => {
+    list.style.marginBottom = '';
+    body.style.minHeight = '';
+    if (!web.matches) return;
+    const mediaTop = parseFloat(getComputedStyle(media).top) || 0;
+    const leadTop = parseFloat(getComputedStyle(lead).top) || 0;
+    const release = leadTop + lead.offsetHeight + last.offsetHeight; // dół listy w chwili puszczenia (od góry ekranu)
+    const extra = (mediaTop + media.offsetHeight) - release;
+    const full = body.offsetHeight;
+    list.style.marginBottom = `${-last.offsetHeight}px`;
+    body.style.minHeight = `${full + Math.max(0, extra)}px`;
+  };
+  sync();
+  window.addEventListener('load', sync);
+  window.addEventListener('resize', sync);
+  const img = media.querySelector('img');
+  if (img && !img.complete) img.addEventListener('load', sync);
+})();

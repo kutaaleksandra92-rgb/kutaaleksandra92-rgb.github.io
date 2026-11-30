@@ -4095,3 +4095,87 @@ html.has-modal { overflow: hidden; }
   .site-header .nav__link, .site-header .nav__cta { transition: none; }
   .site-header .nav__cta:hover img { animation: none; }
 }
+
+/* ==========================================================================
+   Efekty hover (30.11, prośba Oli) – tylko web z myszą (hover: hover, ≥721 px); prefers-reduced-motion – bez ruchu.
+   Przycisk ze strzałką z Figmy (3476:8884): białe koło 80 px, ikona „link” 40 px czarna (assets/icons/link-arrow.svg).
+   ========================================================================== */
+@media (hover: hover) and (min-width: 721px) {
+  /* wspólny przycisk – pojawia się z lekkim powiększeniem */
+  .page-4f .case-footer__stage .rating::after,
+  .project__media::after,
+  .more__link .more__media::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #ffffff url("../assets/icons/link-arrow.svg") center / 40px 40px no-repeat;
+    opacity: 0;
+    transform: scale(0.6);
+    transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+  .page-4f .case-footer__stage .rating:hover::after,
+  .project__media:hover::after,
+  .more__link:hover .more__media::after { opacity: 1; transform: none; }
+
+  /* 1. Przetestuj rozwiązanie (4F): przycisk w miejscu z Figmy (175 / 19 od lewego górnego rogu kafla)
+        + obrys rysowany dwiema liniami naraz – z lewego górnego rogu: górą i prawą krawędzią oraz lewą i dolną, spotykają się w prawym dolnym */
+  .page-4f .case-footer__stage .rating { position: relative; }
+  .page-4f .case-footer__stage .rating::after { top: 19px; left: 175px; }
+  .page-4f .rating__outline { position: absolute; inset: 0; pointer-events: none; }
+  /* linia 1: góra → prawa krawędź; linia 2: lewa krawędź → dół; obie ruszają z lewego górnego rogu naraz (2 × 0,3 s) */
+  .page-4f .rating__line {
+    position: absolute;
+    background: var(--color-button-secondary-border); /* biały 60% */
+    transition: transform 0.3s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  .page-4f .rating__line--top { top: 0; left: 0; width: 100%; height: 1px; transform: scaleX(0); transform-origin: left; transition-delay: 0.3s; }
+  .page-4f .rating__line--left { top: 0; left: 0; width: 1px; height: 100%; transform: scaleY(0); transform-origin: top; transition-delay: 0.3s; }
+  .page-4f .rating__line--right { top: 0; right: 0; width: 1px; height: 100%; transform: scaleY(0); transform-origin: top; }
+  .page-4f .rating__line--bottom { bottom: 0; left: 0; width: 100%; height: 1px; transform: scaleX(0); transform-origin: left; }
+  .page-4f .case-footer__stage .rating:hover .rating__line { transform: none; }
+  .page-4f .case-footer__stage .rating:hover .rating__line--top,
+  .page-4f .case-footer__stage .rating:hover .rating__line--left { transition-delay: 0s; }
+  .page-4f .case-footer__stage .rating:hover .rating__line--right,
+  .page-4f .case-footer__stage .rating:hover .rating__line--bottom { transition-delay: 0.3s; }
+
+  /* 3. Kafle projektów (SG) i karty „Odkryj więcej”: przycisk na środku zdjęcia + łagodny zoom zdjęcia */
+  .project__media::after,
+  .more__link .more__media::after { top: calc(50% - 40px); left: calc(50% - 40px); }
+  .project__media > picture img,
+  .project__media > img:not(.project__logo),
+  .more__link .more__media img { transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+  .project__media:hover > picture img,
+  .project__media:hover > img:not(.project__logo),
+  .more__link:hover .more__media img { transform: scale(1.06); }
+  .more__link .more__media { overflow: hidden; }
+}
+.rating__outline { display: none; }
+@media (hover: hover) and (min-width: 721px) { .page-4f .rating__outline { display: block; } }
+@media (prefers-reduced-motion: reduce) {
+  .page-4f .case-footer__stage .rating::after, .project__media::after, .more__link .more__media::after,
+  .page-4f .rating__line, .project__media img, .more__media img { transition: none !important; }
+}
+
+/* ==========================================================================
+   2. Wyniki po wdrożeniu zmian (4F, web ≥901): opis nad wynikami i telefon zostają w miejscu,
+   lista wyników przewija się pod opisem; opis ma ciemny gradient (pełne tło → 0) – wyniki znikają pod nim.
+   Gdy lista się skończy, strona przewija się dalej (sticky w obrębie sekcji).
+   Telefon: 32 px pod paskiem sekcji (70 px). Opis i telefon puszczają naraz, gdy ostatni wynik jest w całości widoczny
+   tuż pod opisem – js/main.js ustawia liście ujemny margines dolny, a wierszowi wydłużony min-height.
+   ========================================================================== */
+@media (min-width: 901px) {
+  .page-4f .case-results__media { position: sticky; top: 102px; }
+  .page-4f .case-results__content { gap: 0; }
+  .page-4f .case-results__lead {
+    position: sticky;
+    top: 70px;
+    z-index: 1;
+    margin-top: -32px;
+    padding: 32px 0 var(--spacing-88);
+    background: linear-gradient(to bottom, var(--color-bg-primary) 0, var(--color-bg-primary) calc(100% - var(--spacing-88)), rgba(0, 0, 0, 0) 100%);
+  }
+}
