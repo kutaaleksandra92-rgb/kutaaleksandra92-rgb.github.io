@@ -380,3 +380,40 @@ if (document.body.hasAttribute('data-reveal-page') && document.documentElement.c
   }, { rootMargin: '0px', threshold: 0 });
   els.forEach((el) => { showIO.observe(el); hideIO.observe(el); });
 }
+
+/* Podgląd w modalu (30.11 – certyfikat Girls Code Fun na stronie Rozwój): [data-modal-open="id"] otwiera <dialog id>,
+   X [data-modal-close], Esc i kliknięcie w tło zamykają; blokada przewijania strony, fokus wraca na przycisk.
+   Płynne otwieranie/zamykanie: klasa .is-open (przejścia w CSS); zamknięcie dialogu po zakończeniu animacji. */
+document.querySelectorAll('[data-modal-open]').forEach((trigger) => {
+  const modal = document.getElementById(trigger.dataset.modalOpen);
+  if (!modal || typeof modal.showModal !== 'function') return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let closing = null;
+  const finish = () => {
+    clearTimeout(closing);
+    closing = null;
+    if (modal.open) modal.close();
+  };
+  const close = () => {
+    if (!modal.open || closing) return;
+    modal.classList.remove('is-open');
+    if (reduce.matches) { finish(); return; }
+    closing = setTimeout(finish, 320); // czas przejścia zamykania (0,3 s) + zapas
+  };
+  trigger.addEventListener('click', () => {
+    if (closing) finish();
+    modal.showModal();
+    document.documentElement.classList.add('has-modal');
+    void modal.offsetWidth; // start animacji od stanu zamkniętego
+    modal.classList.add('is-open');
+  });
+  modal.addEventListener('cancel', (e) => { e.preventDefault(); close(); }); // Esc – też płynnie
+  modal.addEventListener('close', () => {
+    modal.classList.remove('is-open');
+    document.documentElement.classList.remove('has-modal');
+    trigger.focus();
+  });
+  modal.querySelectorAll('[data-modal-close]').forEach((b) => b.addEventListener('click', close));
+  // kliknięcie poza obrazem (w tło dialogu) zamyka
+  modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+});

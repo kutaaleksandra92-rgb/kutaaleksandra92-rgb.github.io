@@ -3221,12 +3221,12 @@ h1, h2, h3,
 }
 
 /* ---------- Nawigacja (web 3426:5195) ---------- */
-:is(.page-home, .page-4f) .nav { gap: var(--spacing-64); padding-block: var(--spacing-24); }
-:is(.page-home, .page-4f) .nav__menu { gap: var(--spacing-64); }
-:is(.page-home, .page-4f) .nav__menu-top, :is(.page-home, .page-4f) .nav__chevron { display: none; }
-:is(.page-home, .page-4f) .nav__links { display: flex; align-items: center; gap: var(--spacing-64); }
-:is(.page-home, .page-4f) .nav__link { font-family: var(--font-body); font-weight: 500; font-size: var(--font-size-md); line-height: 28px; color: var(--color-text-secondary); }
-:is(.page-home, .page-4f) .nav__cta {
+:is(.page-home, .page-4f, .page-rozwoj) .nav { gap: var(--spacing-64); padding-block: var(--spacing-24); }
+:is(.page-home, .page-4f, .page-rozwoj) .nav__menu { gap: var(--spacing-64); }
+:is(.page-home, .page-4f, .page-rozwoj) .nav__menu-top, :is(.page-home, .page-4f, .page-rozwoj) .nav__chevron { display: none; }
+:is(.page-home, .page-4f, .page-rozwoj) .nav__links { display: flex; align-items: center; gap: var(--spacing-64); }
+:is(.page-home, .page-4f, .page-rozwoj) .nav__link { font-family: var(--font-body); font-weight: 500; font-size: var(--font-size-md); line-height: 28px; color: var(--color-text-secondary); }
+:is(.page-home, .page-4f, .page-rozwoj) .nav__cta {
   gap: 10px;
   padding: var(--spacing-8) var(--spacing-12);
   border-radius: var(--radius-4);
@@ -3236,7 +3236,7 @@ h1, h2, h3,
   font-size: var(--font-size-sm);
   line-height: 22px;
 }
-:is(.page-home, .page-4f) .nav__cta img { width: 24px; height: 24px; }
+:is(.page-home, .page-4f, .page-rozwoj) .nav__cta img { width: 24px; height: 24px; }
 
 /* ---------- Header (3426:5188) ---------- */
 .page-home .hero { padding-top: 107px; } /* treść wyśrodkowana jak w Figmie (środek na 437,5 px) */
@@ -3339,9 +3339,9 @@ h1, h2, h3,
 .stack__icon { flex: none; width: auto; height: auto; max-height: 25px; }
 
 /* ---------- Stopka (3426:5273) – tylko SG; rozwoj.html zostaje przy poprzedniej ---------- */
-.page-home .home-footer { border-top-color: rgba(255, 255, 255, 0.1); }
-.page-home .home-footer__inner { gap: var(--spacing-80); padding-block: var(--spacing-120); }
-.page-home .home-footer__tag {
+:is(.page-home, .page-rozwoj) .home-footer { border-top-color: rgba(255, 255, 255, 0.1); }
+:is(.page-home, .page-rozwoj) .home-footer__inner { gap: var(--spacing-80); padding-block: var(--spacing-120); }
+:is(.page-home, .page-rozwoj) .home-footer__tag {
   gap: 10px;
   padding: var(--spacing-8) var(--spacing-16) var(--spacing-8) var(--spacing-12);
   background: var(--color-surface-2);
@@ -3350,14 +3350,14 @@ h1, h2, h3,
   color: var(--color-text-primary);
   text-transform: uppercase;
 }
-.page-home .home-footer__dot { background: var(--color-cta-bg); }
-.page-home .home-footer__title {
+:is(.page-home, .page-rozwoj) .home-footer__dot { background: var(--color-cta-bg); }
+:is(.page-home, .page-rozwoj) .home-footer__title {
   font-family: var(--font-body);
   font-weight: 500;
   letter-spacing: -0.02em;
   background-image: linear-gradient(101.22deg, #f7f7f7 0.64%, #838383 92.03%);
 }
-.page-home .home-footer__cta {
+:is(.page-home, .page-rozwoj) .home-footer__cta {
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -3371,8 +3371,8 @@ h1, h2, h3,
   color: var(--color-text-primary);
   white-space: nowrap;
 }
-.page-home .home-footer__contact { font-family: var(--font-body); }
-.page-home .home-footer__copy { font-family: var(--font-body); color: rgba(255, 255, 255, 0.8); }
+:is(.page-home, .page-rozwoj) .home-footer__contact { font-family: var(--font-body); }
+:is(.page-home, .page-rozwoj) .home-footer__copy { font-family: var(--font-body); color: rgba(255, 255, 255, 0.8); }
 
 /* ---------- Baner „Portfolio w skrócie” (3442:2766) – przyklejony do dołu ekranu ---------- */
 .sg-banner {
@@ -3426,7 +3426,7 @@ html.has-drawer .sg-banner, html.has-nav-open .sg-banner { visibility: hidden; }
   .page-home .sg-banner__text { font-size: 20px; }
 }
 @media (max-width: 900px) {
-  :is(.page-home, .page-4f) .nav, :is(.page-home, .page-4f) .nav__menu, :is(.page-home, .page-4f) .nav__links { gap: 32px; }
+  :is(.page-home, .page-4f, .page-rozwoj) .nav, :is(.page-home, .page-4f, .page-rozwoj) .nav__menu, :is(.page-home, .page-4f, .page-rozwoj) .nav__links { gap: 32px; }
   .page-home .projects__feature--4f .projects__note,
   .page-home .projects__feature--ws .projects__note { padding-bottom: 0; }
 }
@@ -3436,8 +3436,8 @@ html.has-drawer .sg-banner, html.has-nav-open .sg-banner { visibility: hidden; }
   .page-home { --sg-banner-h: 144px; }
 
   /* Nawigacja + menu na cały ekran (3445:8281) */
-  :is(.page-home, .page-4f) .nav.container { padding: var(--spacing-24) var(--spacing-16) var(--spacing-24) var(--spacing-24); }
-  :is(.page-home, .page-4f) .nav__menu {
+  :is(.page-home, .page-4f, .page-rozwoj) .nav.container { padding: var(--spacing-24) var(--spacing-16) var(--spacing-24) var(--spacing-24); }
+  :is(.page-home, .page-4f, .page-rozwoj) .nav__menu {
     position: fixed;
     inset: 0;
     z-index: 100;
@@ -3450,13 +3450,13 @@ html.has-drawer .sg-banner, html.has-nav-open .sg-banner { visibility: hidden; }
     background: var(--color-bg-primary);
     overflow-y: auto;
   }
-  :is(.page-home, .page-4f) .nav__menu.is-open { display: flex; }
-  :is(.page-home, .page-4f) .nav__menu-top { display: flex; align-items: center; justify-content: space-between; }
-  :is(.page-home, .page-4f) .nav__menu-top > img { width: 44px; height: 44px; }
-  :is(.page-home, .page-4f) .nav__close { display: block; width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
-  :is(.page-home, .page-4f) .nav__close img { width: 24px; height: 24px; }
-  :is(.page-home, .page-4f) .nav__links { flex: 1 0 auto; flex-direction: column; align-items: stretch; gap: var(--spacing-8); }
-  :is(.page-home, .page-4f) .nav__link {
+  :is(.page-home, .page-4f, .page-rozwoj) .nav__menu.is-open { display: flex; }
+  :is(.page-home, .page-4f, .page-rozwoj) .nav__menu-top { display: flex; align-items: center; justify-content: space-between; }
+  :is(.page-home, .page-4f, .page-rozwoj) .nav__menu-top > img { width: 44px; height: 44px; }
+  :is(.page-home, .page-4f, .page-rozwoj) .nav__close { display: block; width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+  :is(.page-home, .page-4f, .page-rozwoj) .nav__close img { width: 24px; height: 24px; }
+  :is(.page-home, .page-4f, .page-rozwoj) .nav__links { flex: 1 0 auto; flex-direction: column; align-items: stretch; gap: var(--spacing-8); }
+  :is(.page-home, .page-4f, .page-rozwoj) .nav__link {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -3470,9 +3470,9 @@ html.has-drawer .sg-banner, html.has-nav-open .sg-banner { visibility: hidden; }
     text-transform: uppercase;
     color: var(--color-text-primary);
   }
-  :is(.page-home, .page-4f) .nav__chevron { display: block; flex: none; width: 24px; height: 24px; }
-  :is(.page-home, .page-4f) .nav__cta-wrap { padding-top: var(--spacing-24); border-top: 1px solid var(--color-border-subtle); }
-  :is(.page-home, .page-4f) .nav__cta { margin-top: 0; }
+  :is(.page-home, .page-4f, .page-rozwoj) .nav__chevron { display: block; flex: none; width: 24px; height: 24px; }
+  :is(.page-home, .page-4f, .page-rozwoj) .nav__cta-wrap { padding-top: var(--spacing-24); border-top: 1px solid var(--color-border-subtle); }
+  :is(.page-home, .page-4f, .page-rozwoj) .nav__cta { margin-top: 0; }
   html.has-nav-open, html.has-nav-open body { overflow: hidden; }
 
   /* Header (3445:8552) */
@@ -3548,10 +3548,10 @@ html.has-drawer .sg-banner, html.has-nav-open .sg-banner { visibility: hidden; }
   .stack__icon { width: auto; height: 16px; }
 
   /* Stopka (3445:9717) */
-  .page-home .home-footer__inner.container { gap: var(--spacing-48); padding: var(--spacing-32) var(--spacing-16); }
-  .page-home .home-footer__main { gap: var(--spacing-40); }
-  .page-home .home-footer__title { font-size: var(--font-size-lg); background-image: linear-gradient(101.32deg, #f7f7f7 0.64%, #838383 92.03%); }
-  .page-home .home-footer__bottom { flex-direction: column; gap: var(--spacing-16); text-align: center; }
+  :is(.page-home, .page-rozwoj) .home-footer__inner.container { gap: var(--spacing-48); padding: var(--spacing-32) var(--spacing-16); }
+  :is(.page-home, .page-rozwoj) .home-footer__main { gap: var(--spacing-40); }
+  :is(.page-home, .page-rozwoj) .home-footer__title { font-size: var(--font-size-lg); background-image: linear-gradient(101.32deg, #f7f7f7 0.64%, #838383 92.03%); }
+  :is(.page-home, .page-rozwoj) .home-footer__bottom { flex-direction: column; gap: var(--spacing-16); text-align: center; }
 
   /* Baner (3445:10039) */
   .sg-banner { flex-direction: column; align-items: flex-start; gap: var(--spacing-12); padding: var(--spacing-24) var(--spacing-16); }
@@ -3931,4 +3931,142 @@ html.has-drawer .sg-banner, html.has-nav-open .sg-banner { visibility: hidden; }
 @media (max-width: 720px) {
   .more__time { top: var(--spacing-16); left: var(--spacing-16); }
   .more__tags, .more__tags > li { column-gap: var(--spacing-8); } /* karty 320 – odstęp 8, żeby tagi mieściły się w wierszu */
+}
+
+/* ==========================================================================
+   Wersja językowa w nawigacji głównej (30.11; Figma nav bar na stronie Rozwój 3324:12346) – wszystkie strony z nawigacją.
+   Na razie tylko informacja „PL” (bez przełączania – Ola powie, co dalej). Mobile: brak makiety – obok hamburgera.
+   ========================================================================== */
+.nav__lang {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: var(--font-size-md);
+  line-height: 28px;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+.nav__lang img { width: 24px; height: 24px; }
+@media (max-width: 720px) {
+  .nav { gap: var(--spacing-24); }
+  .nav__lang { order: 1; }
+  .nav__toggle { order: 2; }
+}
+
+/* ==========================================================================
+   ROZWÓJ I SZKOLENIA – nowy design (30.11; Figma web 3324:12344). Zawężone do .page-rozwoj.
+   Mobile: makieta 3324:12422 to stara wersja – układ mobilny dopasowany przez Claude (wzorce SG / 4F mobile).
+   Fonty: Aspekta z wagami jak w Figmie (bez przesunięcia wag z --font-heading); Space Grotesk w makiecie – pozostałość.
+   ========================================================================== */
+.page-rozwoj {
+  --font-heading: var(--font-body);
+  --color-cta-bg: #146ef5;
+  --color-surface-2: #121212;
+}
+.page-rozwoj .btn--cta {
+  gap: 10px;
+  padding: var(--spacing-8) var(--spacing-12);
+  border-radius: var(--radius-4);
+  background: var(--color-cta-bg);
+  color: var(--color-text-primary);
+  font-weight: 500;
+  font-size: var(--font-size-sm);
+  line-height: 22px;
+}
+
+/* Header (3324:12347) */
+.page-rozwoj .page-hero__eyebrow { font-weight: 400; }
+.page-rozwoj .page-hero__title {
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  background-image: linear-gradient(99.99deg, #f7f7f7 0.64%, #838383 92.03%);
+}
+.page-rozwoj .case-hero__media img { border-radius: 0; }
+
+/* Szkolenia (3324:13304) */
+.page-rozwoj .courses { background: var(--color-bg-primary); }
+.page-rozwoj .course__media { border-radius: 0; }
+.page-rozwoj .course__tags { color: var(--color-text-secondary); }
+.page-rozwoj .course__dot { background: rgba(255, 255, 255, 0.8); transform: rotate(45deg); } /* romb jak w Figmie (white/80) */
+.page-rozwoj .course__title { font-weight: 500; letter-spacing: -0.02em; }
+.page-rozwoj .course__desc { font-weight: 400; font-size: var(--font-size-md); line-height: 28px; } /* 30.11: Figma po zmianie fontu – Aspekta 400 16/28 secondary */
+/* Przycisk „Certyfikat” – komponent przycisk / tertiary / medium */
+.page-rozwoj .course__btn {
+  gap: var(--spacing-8);
+  padding: calc(var(--spacing-8) - 1px) calc(var(--spacing-12) - 1px);
+  border: 1px solid var(--color-button-secondary-border);
+  border-radius: var(--radius-4);
+  background: none;
+  font-weight: 400;
+  font-size: var(--font-size-sm);
+  line-height: 22px;
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+.page-rozwoj .course__btn img { width: 24px; height: 24px; }
+
+/* Podgląd certyfikatu – modal (<dialog>): tło 80% czerni, certyfikat na środku, X nad obrazem; Esc i kliknięcie w tło zamykają */
+.cert-modal {
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-primary);
+  overflow: visible;
+}
+.cert-modal::backdrop { background: rgba(0, 0, 0, 0.8); opacity: 0; transition: opacity 0.4s ease; }
+/* 30.11 (prośba Oli): płynne otwieranie – tło jak maska drawera (0,4 s), certyfikat pojawia się z lekkim powiększeniem
+   (0,96 → 1, 0,65 s, krzywa drawera); zamykanie szybsze (0,3 s). Bez animacji przy prefers-reduced-motion. */
+.cert-modal { opacity: 0; transform: scale(0.96); transition: opacity 0.3s ease, transform 0.3s ease; }
+.cert-modal.is-open { opacity: 1; transform: none; transition: opacity 0.4s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
+.cert-modal.is-open::backdrop { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .cert-modal, .cert-modal.is-open, .cert-modal::backdrop { transition: none; }
+}
+.cert-modal__img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(1200px, calc(100vw - 2 * var(--page-gutter)));
+  max-height: calc(100vh - 160px);
+  max-height: calc(100dvh - 160px);
+}
+.cert-modal__close {
+  position: absolute;
+  bottom: calc(100% + var(--spacing-16));
+  right: 0;
+  display: block;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+.cert-modal__close svg { display: block; width: 100%; height: 100%; }
+html.has-modal { overflow: hidden; }
+
+/* Mobile 375 – bez makiety nowego designu */
+@media (max-width: 720px) {
+  .page-rozwoj .page-hero__eyebrow { font-size: var(--font-size-sm); line-height: 22px; }
+  .page-rozwoj .page-hero__title { background-image: linear-gradient(111.48deg, #f7f7f7 0.64%, #838383 92.03%); }
+  .page-rozwoj .page-hero .case-hero__media.container { padding-inline: var(--spacing-16); }
+  .page-rozwoj .page-hero .case-hero__media picture { aspect-ratio: auto; height: 248px; }
+  .page-rozwoj .page-hero .case-hero__media img { object-position: center; }
+  .page-rozwoj .courses__list.container { gap: var(--spacing-48); padding: var(--spacing-32) var(--spacing-16) var(--spacing-56); }
+  .page-rozwoj .course { row-gap: var(--spacing-16); }
+  .page-rozwoj .course__tags { column-gap: var(--spacing-8); }
+  .page-rozwoj .course__caption { gap: var(--spacing-8); }
+  .page-rozwoj .course__title { font-weight: 600; font-size: 18px; }
+  .page-rozwoj .course__info { gap: var(--spacing-16); }
+  .page-rozwoj .course__desc { font-weight: 400; font-size: var(--font-size-sm); line-height: 22px; letter-spacing: 0; }
+  .cert-modal__img { max-width: calc(100vw - 32px); max-height: calc(100dvh - 120px); }
+  .cert-modal__close { width: 24px; height: 24px; bottom: calc(100% + var(--spacing-12)); }
 }

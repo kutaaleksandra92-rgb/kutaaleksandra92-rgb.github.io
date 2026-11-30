@@ -11,7 +11,7 @@
   <link rel="preload" href="../assets/fonts/Aspekta-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/Aspekta-500.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="../css/style.css?v=99">
+  <link rel="stylesheet" href="../css/style.css?v=101">
   <!-- Efekt pojawiania się treści jak na Stronie Głównej (wariant C) – klasa przed pierwszym malowaniem. Gdy main.js się nie wczyta, po 3 s treść pokazuje się bez efektu. -->
   <script>
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
@@ -52,6 +52,8 @@
           </a>
         </div>
       </div>
+      <!-- Wersja językowa (30.11, Figma nav bar 3324:12346) – na razie tylko informacja, przełączanie później -->
+      <p class="nav__lang"><img src="../assets/icons/sg/world.svg" alt="Wersja językowa:" width="24" height="24">PL</p>
     </nav>
   </header>
 
@@ -530,6 +532,6 @@
     </div>
   </main>
 
-  <script src="../js/main.js?v=99"></script>
+  <script src="../js/main.js?v=101"></script>
 </body>
 </html>

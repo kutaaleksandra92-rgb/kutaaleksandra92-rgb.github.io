@@ -11,11 +11,11 @@
   <link rel="preload" href="assets/fonts/Aspekta-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/Aspekta-500.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="css/style.css?v=99">
+  <link rel="stylesheet" href="css/style.css?v=101">
 </head>
-<body>
+<body class="page-rozwoj">
 
-  <!-- ============ NAWIGACJA ============ -->
+  <!-- ============ NAWIGACJA (30.11 – nowy design jak na SG: komponent „nav bar” 3443:7218 + wersja językowa; menu mobile na cały ekran) ============ -->
   <header class="site-header">
     <nav class="nav container" aria-label="Główna nawigacja">
       <a href="index.html" class="nav__logo" aria-label="Strona główna">
@@ -23,17 +23,30 @@
       </a>
 
       <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Otwórz menu">
-        <img src="assets/icons/menu.svg" alt="" width="24" height="24">
+        <img src="assets/icons/sg/menu.svg" alt="" width="24" height="24">
       </button>
 
       <div class="nav__menu" id="nav-menu">
-        <a href="doswiadczenie.html" class="nav__link">Doświadczenie i CV</a>
-        <a href="rozwoj.html" class="nav__link" aria-current="page">Rozwój i szkolenia</a>
-        <a href="index.html#projekty" class="btn btn--cta">
-          Wybrane projekty
-          <img src="assets/icons/arrow-up-right.svg" alt="" width="24" height="24">
-        </a>
+        <!-- tylko menu mobilne: logo i zamknięcie -->
+        <div class="nav__menu-top">
+          <img src="assets/icons/logo.svg" alt="" width="44" height="44">
+          <button class="nav__close" type="button" data-nav-close aria-label="Zamknij menu">
+            <img src="assets/icons/sg/close.svg" alt="" width="24" height="24">
+          </button>
+        </div>
+        <div class="nav__links">
+          <a href="doswiadczenie.html" class="nav__link">Doświadczenie i CV<img class="nav__chevron" src="assets/icons/sg/chevron.svg" alt="" width="24" height="24"></a>
+          <a href="rozwoj.html" class="nav__link" aria-current="page">Rozwój i szkolenia<img class="nav__chevron" src="assets/icons/sg/chevron.svg" alt="" width="24" height="24"></a>
+        </div>
+        <div class="nav__cta-wrap">
+          <a href="index.html#projekty" class="btn btn--cta nav__cta">
+            Wybrane projekty
+            <img src="assets/icons/sg/arrow-thin.svg" alt="" width="24" height="24">
+          </a>
+        </div>
       </div>
+      <!-- Wersja językowa (30.11, Figma nav bar 3324:12346) – na razie tylko informacja, przełączanie później -->
+      <p class="nav__lang"><img src="assets/icons/sg/world.svg" alt="Wersja językowa:" width="24" height="24">PL</p>
     </nav>
   </header>
 
@@ -51,7 +64,7 @@
       </div>
     </section>
 
-    <!-- ============ SZKOLENIA (makieta web 3324:13304; mobile – brak makiety, wersja tymczasowa) ============ -->
+    <!-- ============ SZKOLENIA (makieta web 3324:13304, 30.11 nowy design; mobile – brak makiety nowego designu, wersja dopasowana przez Claude) ============ -->
     <section class="courses" aria-label="Szkolenia, warsztaty i mentoring">
       <ul class="container courses__list">
         <li class="course">
@@ -70,8 +83,7 @@
           </div>
           <div class="course__info">
             <p class="course__desc">Półroczne szkolenie rozwijające kompetencje menadżerskie i umiejętności zarządzania zespołem</p>
-            <!-- link do pliku – do uzupełnienia -->
-            <a class="btn btn--outline course__btn" role="link" aria-disabled="true">Certyfikat <img src="assets/icons/chevron-right.svg" alt="" width="24" height="24"></a>
+
           </div>
         </li>
         <li class="course course--reverse">
@@ -88,8 +100,7 @@
           </div>
           <div class="course__info">
             <p class="course__desc">Dwudniowe szkolenie prowadzone przez Igę Mościchowską, poświęcone projektowaniu i facylitacji warsztatów.</p>
-            <!-- link do pliku – do uzupełnienia -->
-            <a class="btn btn--outline course__btn" role="link" aria-disabled="true">Certyfikat <img src="assets/icons/chevron-right.svg" alt="" width="24" height="24"></a>
+
           </div>
         </li>
         <li class="course">
@@ -111,7 +122,7 @@
           </div>
         </li>
         <li class="course course--reverse">
-          <div class="course__media"><img src="assets/images/rozwoj/rozwoj-4-girls-code-fun.jpg" alt="Uczestnicy warsztatów przy stole" width="758" height="392" loading="lazy"></div>
+          <div class="course__media"><img src="assets/images/rozwoj/rozwoj-4-girls-code-fun.jpg?v=2" alt="Logo Girls Code Fun na ciemnym tle" width="758" height="392" loading="lazy"></div>
           <div class="course__caption">
             <ul class="course__tags" aria-label="Obszary">
               <li>Upraszczanie złożonych tematów</li>
@@ -124,8 +135,9 @@
           </div>
           <div class="course__info">
             <p class="course__desc">6 miesięcy mentoringu dwóch uczennic w obszarze IT i UX, łączącego wiedzę teoretyczną z ćwiczeniami praktycznymi.</p>
-            <!-- link do pliku – do uzupełnienia -->
-            <a class="btn btn--outline course__btn" role="link" aria-disabled="true">Certyfikat <img src="assets/icons/chevron-right.svg" alt="" width="24" height="24"></a>
+
+            <!-- 30.11: podgląd certyfikatu w modalu (js/main.js [data-modal-open]) -->
+            <button type="button" class="btn course__btn" data-modal-open="cert-gcf" aria-haspopup="dialog">Certyfikat <img src="assets/icons/chevron-right.svg" alt="" width="24" height="24"></button>
           </div>
         </li>
         <li class="course">
@@ -163,7 +175,7 @@
           </div>
         </li>
         <li class="course">
-          <div class="course__media course__media--placeholder"><span class="course__placeholder">Placeholder</span></div>
+          <div class="course__media"><img src="assets/images/rozwoj/rozwoj-7-ux-pro.jpg" alt="Plansze z procesem UX Design przypięte do ściany" width="758" height="392" loading="lazy"></div>
           <div class="course__caption">
             <ul class="course__tags" aria-label="Obszary">
               <li>Research</li>
@@ -178,22 +190,28 @@
           </div>
           <div class="course__info">
             <p class="course__desc">Trzydniowe warsztaty UX prowadzone przez Elżbietę Krutyszę, zakończone koncepcją redesignu strony Teatru Starego, opartą na potrzebach użytkowników i współpracy z przedstawicielką instytucji.</p>
-            <!-- link do pliku – do uzupełnienia -->
-            <a class="btn btn--outline course__btn" role="link" aria-disabled="true">Zaświadczenie <img src="assets/icons/chevron-right.svg" alt="" width="24" height="24"></a>
+
           </div>
         </li>
       </ul>
     </section>
   </main>
 
+  <!-- ============ PODGLĄD CERTYFIKATU (modal; Figma 3459:4340) ============ -->
+  <dialog class="cert-modal" id="cert-gcf" aria-label="Certyfikat mentorki – Girls Code Fun">
+    <button type="button" class="cert-modal__close" data-modal-close aria-label="Zamknij podgląd"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M30 10L10 30M10 10L30 30" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <img class="cert-modal__img" src="assets/images/rozwoj/certyfikat-girls-code-fun.jpg" alt="Certyfikat mentorki dla Aleksandry Kuty – projekt #Dziewczyny rządzą w PYTHONIE!, Girls Code Fun, Warszawa, styczeń 2024" width="1488" height="1051" loading="lazy">
+  </dialog>
+
   <footer class="home-footer">
     <div class="container home-footer__inner">
       <p class="home-footer__tag"><span class="home-footer__dot" aria-hidden="true"></span>Senior Product Designer</p>
       <div class="home-footer__main">
-        <p class="home-footer__title">Dziękuję za poświęcony czas i&nbsp;zapraszam do kontaktu</p>
-        <a href="https://www.linkedin.com/in/aleksandrakuta92" class="btn btn--cta home-footer__cta" target="_blank" rel="noopener">
+        <p class="home-footer__title">Dziękuję za poświęcony czas i zapraszam do kontaktu</p>
+        <a href="https://www.linkedin.com/in/aleksandrakuta92" class="home-footer__cta" target="_blank" rel="noopener">
+          <img src="assets/icons/sg/linkedin.svg" alt="" width="20" height="20">
           Odezwij się na Linkedin
-          <img src="assets/icons/arrow-up-right-dark.svg" alt="" width="24" height="24">
+          <img src="assets/icons/sg/arrow.svg" alt="" width="24" height="24">
         </a>
       </div>
       <div class="home-footer__bottom">
@@ -204,6 +222,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=99"></script>
+  <script src="js/main.js?v=101"></script>
 </body>
 </html>
