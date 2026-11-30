@@ -3936,8 +3936,9 @@ html.has-drawer .sg-banner, html.has-nav-open .sg-banner { visibility: hidden; }
 }
 
 /* ==========================================================================
-   Wersja językowa w nawigacji głównej (30.11; Figma nav bar na stronie Rozwój 3324:12346) – wszystkie strony z nawigacją.
-   Na razie tylko informacja „PL” (bez przełączania – Ola powie, co dalej). Mobile: brak makiety – obok hamburgera.
+   Wersja językowa w nawigacji głównej (30.11; Figma nav bar 3324:12346 / 3426:5186) – wszystkie strony z nawigacją.
+   Przycisk otwiera wybór języka (.lang-modal niżej). Etykieta domyślnie white/60, na hover primary jak linki; ikona biała.
+   Mobile: brak makiety – obok hamburgera.
    ========================================================================== */
 .nav__lang {
   flex: none;
@@ -3945,14 +3946,149 @@ html.has-drawer .sg-banner, html.has-nav-open .sg-banner { visibility: hidden; }
   align-items: center;
   gap: var(--spacing-8);
   margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
   font-family: var(--font-body);
   font-weight: 500;
   font-size: var(--font-size-md);
   line-height: 28px;
-  color: var(--color-text-primary);
+  color: var(--color-text-secondary);
   white-space: nowrap;
+  cursor: pointer;
 }
 .nav__lang img { width: 24px; height: 24px; }
+@media (hover: hover) {
+  .site-header .nav__lang { transition: color 0.2s ease; }
+  .site-header .nav__lang:hover { color: var(--color-text-primary); }
+}
+
+/* Zmiana języka – komponent „zmień język” (Figma 3483:9389), ten sam na webie i mobile.
+   Web: modal na środku, maska jak przy certyfikacie (czerń 80%, fade 0,4 s), panel z lekkim powiększeniem 0,96 → 1.
+   Mobile ≤720: drawer wysuwany z dołu (0,55 s, krzywa drawera), opcje i przycisk dojeżdżają kolejno; zamykanie zsuwa w dół. */
+.lang-modal {
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-primary);
+  overflow: visible;
+  opacity: 0;
+  transform: scale(0.96);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.lang-modal::backdrop { background: rgba(0, 0, 0, 0.8); opacity: 0; transition: opacity 0.4s ease; }
+.lang-modal.is-open { opacity: 1; transform: none; transition: opacity 0.4s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
+.lang-modal.is-open::backdrop { opacity: 1; }
+.lang-modal__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-40);
+  width: 375px;
+  max-width: 100vw;
+  margin: 0;
+  padding: var(--spacing-24) var(--spacing-16) var(--spacing-24) var(--spacing-24);
+  background: #000;
+  box-shadow: inset 0 0 0 1px var(--color-border-nav); /* obrys white/12 jak dividery – panel #000 inaczej ginie na masce (brak w Figmie, do decyzji Oli) */
+  font-family: var(--font-body);
+}
+.lang-modal__head { display: flex; align-items: center; gap: var(--spacing-16); }
+.lang-modal__title {
+  flex: 1 0 0;
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--font-size-md);
+  line-height: 24px;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.lang-modal__close {
+  flex: none;
+  display: block;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+.lang-modal__close svg { display: block; }
+.lang-modal__options {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-24);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.lang-modal__legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.lang-modal__option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+  font-weight: 600;
+  font-size: var(--font-size-md);
+  line-height: 24px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.lang-modal__option input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.lang-modal__box { flex: none; display: block; border-radius: 4px; }
+.lang-modal__check { opacity: 0; transition: opacity 0.2s ease; }
+.lang-modal__option input:checked + .lang-modal__box .lang-modal__check { opacity: 1; }
+.lang-modal__option input:focus-visible + .lang-modal__box { outline: 2px solid var(--color-cta-bg); outline-offset: 2px; }
+.lang-modal__submit {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: var(--spacing-8) var(--spacing-12);
+  border: 0;
+  border-radius: var(--radius-4);
+  background: var(--color-cta-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: var(--font-size-sm);
+  line-height: 22px;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .lang-modal__submit { transition: background-color 0.2s ease; }
+  .lang-modal__submit:hover { background-color: #3584f7; }
+}
+@media (max-width: 720px) {
+  .lang-modal {
+    width: 100%;
+    margin: auto 0 0;
+    opacity: 1;
+    transform: translateY(100%);
+    transition: transform 0.4s cubic-bezier(0.55, 0, 0.75, 0.2);
+  }
+  .lang-modal.is-open { opacity: 1; transform: none; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+  .lang-modal__panel { width: 100%; box-shadow: inset 0 1px 0 var(--color-border-nav); padding-bottom: calc(var(--spacing-24) + env(safe-area-inset-bottom, 0px)); }
+  .lang-modal__options, .lang-modal__submit { opacity: 0; transform: translateY(16px); transition: opacity 0.2s ease, transform 0.2s ease; }
+  .lang-modal.is-open .lang-modal__options,
+  .lang-modal.is-open .lang-modal__submit { opacity: 1; transform: none; transition: opacity 0.4s ease 0.15s, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.15s; }
+  .lang-modal.is-open .lang-modal__submit { transition-delay: 0.22s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lang-modal, .lang-modal.is-open, .lang-modal::backdrop,
+  .lang-modal__options, .lang-modal__submit, .lang-modal.is-open .lang-modal__options, .lang-modal.is-open .lang-modal__submit { transition: none; }
+}
 @media (max-width: 720px) {
   .nav { gap: var(--spacing-24); }
   .nav__lang { order: 1; }
@@ -4092,7 +4228,7 @@ html.has-modal { overflow: hidden; }
   100% { transform: none; opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .site-header .nav__link, .site-header .nav__cta { transition: none; }
+  .site-header .nav__link, .site-header .nav__cta, .site-header .nav__lang { transition: none; }
   .site-header .nav__cta:hover img { animation: none; }
 }
 

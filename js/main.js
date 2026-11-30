@@ -1,6 +1,7 @@
 // Menu mobilne – otwieranie / zamykanie
 // 26.11: na Stronie Głównej menu mobilne na cały ekran (Figma 3445:8281) – własny przycisk zamknięcia [data-nav-close],
 // blokada przewijania strony, Esc zamyka, fokus wraca na przycisk menu.
+const IS_EN = document.documentElement.lang === 'en'; // 30.11 – wersja angielska w /en/
 const toggle = document.querySelector('.nav__toggle');
 const menu = document.getElementById('nav-menu');
 
@@ -8,7 +9,7 @@ if (toggle && menu) {
   const closeBtn = menu.querySelector('[data-nav-close]');
   const setOpen = (open) => {
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Zamknij menu' : 'Otwórz menu');
+    toggle.setAttribute('aria-label', open ? (IS_EN ? 'Close menu' : 'Zamknij menu') : (IS_EN ? 'Open menu' : 'Otwórz menu'));
     menu.classList.toggle('is-open', open);
     if (closeBtn) {
       document.documentElement.classList.toggle('has-nav-open', open);
@@ -506,3 +507,51 @@ document.querySelectorAll('.page-4f .case-footer__stage .rating').forEach((card)
   card.addEventListener('pointermove', (e) => { if (inside) target(e); });
   card.addEventListener('pointerleave', () => { inside = false; });
 });
+
+/* Zmiana języka (30.11, Figma 3483:9389): przycisk PL/EN w nawigacji [data-lang-open] otwiera <dialog id="lang-dialog">.
+   Web – modal (jak certyfikat), mobile – drawer z dołu (przejścia w CSS). X, Esc i kliknięcie w maskę zamykają.
+   „Zatwierdź” – gdy wybrany inny język niż bieżący, przejście na odpowiednik strony (data-href-pl / data-href-en). */
+(() => {
+  const dlg = document.getElementById('lang-dialog');
+  const opener = document.querySelector('[data-lang-open]');
+  if (!dlg || !opener || typeof dlg.showModal !== 'function') return;
+  const current = dlg.dataset.langCurrent;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const mobile = window.matchMedia('(max-width: 720px)');
+  let closing = null;
+  const finish = () => {
+    clearTimeout(closing);
+    closing = null;
+    if (dlg.open) dlg.close();
+  };
+  const close = () => {
+    if (!dlg.open || closing) return;
+    dlg.classList.remove('is-open');
+    if (reduce.matches) { finish(); return; }
+    closing = setTimeout(finish, mobile.matches ? 420 : 320); // czas zamykania (0,4 s drawer / 0,3 s modal) + zapas
+  };
+  opener.addEventListener('click', () => {
+    if (closing) finish();
+    const cur = dlg.querySelector(`input[name="lang"][value="${current}"]`);
+    if (cur) cur.checked = true; // zawsze zaczynamy od bieżącego języka
+    dlg.showModal();
+    document.documentElement.classList.add('has-modal');
+    void dlg.offsetWidth;
+    dlg.classList.add('is-open');
+  });
+  dlg.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
+  dlg.addEventListener('close', () => {
+    dlg.classList.remove('is-open');
+    document.documentElement.classList.remove('has-modal');
+    opener.focus();
+  });
+  dlg.querySelectorAll('[data-lang-close]').forEach((b) => b.addEventListener('click', close));
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
+  dlg.querySelector('form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const chosen = (dlg.querySelector('input[name="lang"]:checked') || {}).value;
+    const href = chosen && chosen !== current ? dlg.dataset['href' + chosen.charAt(0).toUpperCase() + chosen.slice(1)] : null;
+    if (href) { window.location.href = href + window.location.hash; return; }
+    close();
+  });
+})();

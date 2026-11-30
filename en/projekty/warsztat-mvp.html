@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Strategic workshop – Aleksandra Kuta</title>
+  <meta name="description" content="Five hours that turned a vision into an MVP scope – a discovery &amp; define workshop case study.">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <!-- Fonty Aspekta hostowane lokalnie (24.11) – 400 tekst, 500 nagłówki -->
+  <link rel="preload" href="../../assets/fonts/Aspekta-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/Aspekta-500.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="../../css/style.css?v=109">
+  <!-- ROBOCZE (24.11): oznaczenia miejsc do uzupełnienia + podgląd efektów ładowania. Przed publikacją usunąć ten plik i robocze.js -->
+  <link rel="stylesheet" href="../../css/robocze.css?v=2">
+</head>
+<body>
+
+  <!-- ============ NAWIGACJA (30.11 – nowa nawigacja główna jak na SG: komponent „nav bar” 3443:7218 + wersja językowa) ============ -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a href="../index.html" class="nav__logo" aria-label="Home page">
+        <img src="../../assets/icons/logo.svg" alt="" width="44" height="44">
+      </a>
+
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+        <img src="../../assets/icons/sg/menu.svg" alt="" width="24" height="24">
+      </button>
+
+      <div class="nav__menu" id="nav-menu">
+        <!-- tylko menu mobilne: logo i zamknięcie -->
+        <div class="nav__menu-top">
+          <img src="../../assets/icons/logo.svg" alt="" width="44" height="44">
+          <button class="nav__close" type="button" data-nav-close aria-label="Close menu">
+            <img src="../../assets/icons/sg/close.svg" alt="" width="24" height="24">
+          </button>
+        </div>
+        <div class="nav__links">
+          <a href="../doswiadczenie.html" class="nav__link">Experience &amp; CV<img class="nav__chevron" src="../../assets/icons/sg/chevron.svg" alt="" width="24" height="24"></a>
+          <a href="../rozwoj.html" class="nav__link">Growth &amp; training<img class="nav__chevron" src="../../assets/icons/sg/chevron.svg" alt="" width="24" height="24"></a>
+        </div>
+        <div class="nav__cta-wrap">
+          <a href="../index.html#projekty" class="btn btn--cta nav__cta">
+            Selected projects
+            <img src="../../assets/icons/sg/arrow-thin.svg" alt="" width="24" height="24">
+          </a>
+        </div>
+      </div>
+      <button class="nav__lang" type="button" data-lang-open aria-haspopup="dialog" aria-controls="lang-dialog"><img src="../../assets/icons/sg/world.svg" alt="Language version:" width="24" height="24">EN</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ HEADER (24.11 – brak makiety; układ jak CTRL+ – bez logo, case study anonimowe) ============ -->
+    <section class="case-hero case-hero--ws" aria-labelledby="case-title">
+      <div class="case-hero__content container">
+        <div class="case-hero__heading">
+          <h1 id="case-title" class="case-hero__title">
+            Five hours that turned a vision into an MVP scope
+          </h1>
+        </div>
+
+        <dl class="case-info">
+          <div class="case-info__item">
+            <dt>My role</dt>
+            <dd>Designing and facilitating the workshop</dd>
+          </div>
+          <div class="case-info__item">
+            <dt>Timeline</dt>
+            <dd>09.2026</dd>
+          </div>
+          <div class="case-info__item">
+            <dt>Area</dt>
+            <dd>Discovery &amp; Define</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="case-hero__media container">
+        <!-- DO UZUPEŁNIENIA: zdjęcie headera – podmienić blok na <picture> jak w ctrl.html (ws-header.jpg 2400×1088 / ws-header-mobile.jpg 1029×744) -->
+        <div class="todo-media todo-media--hero" data-todo="Header photo">
+          <p class="todo-media__label">To be added · header photo</p>
+          <p class="todo-media__desc">Workshop photo (people at a board) or a collage: a fragment of the blueprint, sticky notes, 2–3 slides. Client logo and name covered.</p>
+          <p class="todo-media__size">web 1200 × 544 (export 2400 × 1088) · mobile 343 × 248 (1029 × 744)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NAWIGACJA CASE STUDY (sticky; logika w js/main.js) ============ -->
+    <nav class="case-nav" aria-label="Case study sections">
+      <div class="case-nav__bar">
+        <ul class="case-nav__list">
+          <li><a href="#wprowadzenie" class="case-nav__link" data-label="Introduction">Introduction</a></li>
+          <li><a href="#kontekst" class="case-nav__link" data-label="Context" data-sections="kontekst badania">Context</a></li>
+          <li><a href="#podejscie" class="case-nav__link" data-label="Approach">Approach</a></li>
+          <li><a href="#przebieg" class="case-nav__link" data-label="Process">Process</a></li>
+          <li><a href="#decyzje" class="case-nav__link" data-label="Decisions" data-sections="spor decyzje">Decisions</a></li>
+          <li><a href="#wynik" class="case-nav__link" data-label="Outcome">Outcome</a></li>
+          <li><a href="#refleksja" class="case-nav__link" data-label="Reflection">Reflection</a></li>
+          <li><a href="#odkryj-wiecej" class="case-nav__link" data-label="Discover more">Discover more</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- ============ WPROWADZENIE – układ .case-intro jak CTRL+ ============ -->
+    <section class="case-intro" id="wprowadzenie" aria-labelledby="intro-title">
+      <div class="container case-intro__inner">
+        <div class="case-intro__main">
+          <h2 id="intro-title" class="case-intro__title"><span class="case-intro__muted">The client had research, a brand and a vision, but </span>no scope<span class="case-intro__muted">, so there was no estimate and no start of work</span></h2>
+          <!-- DO UZUPEŁNIENIA: grafika 319 × 201 (jak kapsuła w CTRL+) -->
+          <div class="case-intro__media todo-media" style="--todo-ar: 319 / 201" data-todo="Introduction graphic">
+            <p class="todo-media__label">To be added</p>
+            <p class="todo-media__desc">Graphic / object like the capsule in CTRL+</p>
+            <p class="todo-media__size">319 × 201 · mobile 343 × 343</p>
+          </div>
+        </div>
+        <div class="case-intro__side">
+          <ul class="intro-facts">
+            <li class="intro-fact"><span class="intro-fact__value">5 h</span><span class="intro-fact__label">Discovery &amp; define workshop</span></li>
+            <li class="intro-fact"><span class="intro-fact__value">11</span><span class="intro-fact__label">People from two companies at one table</span></li>
+            <li class="intro-fact"><span class="intro-fact__value">135</span><span class="intro-fact__label">Requirements in the specification based on workshop agreements</span></li>
+            <li class="intro-fact"><span class="intro-fact__value">&lt; 11 wks</span><span class="intro-fact__label">To the first working version of the service</span></li>
+          </ul>
+          <div class="case-intro__action">
+            <!-- web: otwiera drawer (js/main.js [data-drawer-open]); mobile: osobna strona -->
+            <a href="warsztat-mvp-w-pigulce.html" class="btn btn--cta case-intro__btn" data-drawer-open="pigulka" aria-haspopup="dialog">Case study in a nutshell <svg class="btn__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.05011 16.9498L16.9496 7.05027M11.2927 7.05027H16.9496V12.7071" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ KONTEKST – układ .case-business jak CTRL+ ============ -->
+    <section class="case-business" id="kontekst" aria-labelledby="business-title">
+      <div class="container case-business__inner">
+        <div class="case-business__top">
+          <!-- DO UZUPEŁNIENIA: zdjęcie 516 × 478 -->
+          <div class="case-business__media todo-media" data-todo="Context photo">
+            <p class="todo-media__label">To be added</p>
+            <p class="todo-media__desc">Photo / illustration: a single-family house, boiler room, modernisation (no client brand)</p>
+            <p class="todo-media__size">516 × 478 · mobile 343 × 318</p>
+          </div>
+          <div class="case-business__text">
+            <div class="case-business__heading">
+              <p class="case-business__eyebrow">Context</p>
+              <h2 id="business-title" class="case-business__title">Everything ready except the scope</h2>
+            </div>
+            <p class="case-business__lead">The client brings regional heating companies together into a nationwide brand for modernising boiler rooms in single-family homes. It is entering a market put off by aggressive door-to-door sales. It had research, a brand in progress and a long list of ambitions.</p>
+            <p class="case-business__goal"><strong>Workshop question:</strong> what do we build in the first version, for whom, and who is responsible for what?</p>
+          </div>
+        </div>
+        <div class="case-business__idea">
+          <h3 class="case-business__subtitle">List of ambitions at the start</h3>
+          <ol class="idea-steps">
+            <li class="idea-step"><span class="idea-step__num">01</span><span class="idea-step__title">Configurator</span></li>
+            <li class="idea-step"><span class="idea-step__num">02</span><span class="idea-step__title">Transparent price</span></li>
+            <li class="idea-step"><span class="idea-step__num">03</span><span class="idea-step__title">SLA under one hour</span></li>
+            <li class="idea-step"><span class="idea-step__num">04</span><span class="idea-step__title">Installer network</span></li>
+            <li class="idea-step"><span class="idea-step__num">05</span><span class="idea-step__title">Partner programme</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BADANIA – układ .case-verdict jak CTRL+ (kafle bez ikon, liczba jako tytuł) ============ -->
+    <section class="case-verdict case-verdict--ws" id="badania" aria-labelledby="research-title">
+      <div class="container case-verdict__inner">
+        <div class="case-verdict__heading">
+          <p class="case-verdict__eyebrow">Client research</p>
+          <h2 id="research-title" class="case-verdict__title">The research said something different from the list of ambitions</h2>
+          <p class="case-verdict__lead">Customers weren’t looking for technology, but for a way not to make a mistake</p>
+        </div>
+        <ul class="verdict-list">
+          <li class="verdict-tile verdict-tile--accent">
+            <h3 class="verdict-tile__title verdict-tile__title--stat">52,9%</h3>
+            <p class="verdict-tile__desc">of customers feared a bad decision the most</p>
+          </li>
+          <li class="verdict-tile">
+            <h3 class="verdict-tile__title verdict-tile__title--stat">64,7%</h3>
+            <p class="verdict-tile__desc">dropped out after learning the final price</p>
+          </li>
+          <li class="verdict-tile">
+            <h3 class="verdict-tile__title">Installers</h3>
+            <p class="verdict-tile__desc">didn’t want more leads, just fewer random conversations</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ PODEJŚCIE – układ .case-directions jak Strategia HC (3 kolumny zamiast 4) ============ -->
+    <section class="case-directions case-directions--ws" id="podejscie" aria-labelledby="approach-title">
+      <div class="container case-directions__inner">
+        <div class="case-directions__top">
+          <div class="case-directions__heading">
+            <p class="case-decision__eyebrow">Approach</p>
+            <h2 id="approach-title" class="case-directions__title">Every hour ends with a decision</h2>
+          </div>
+          <p class="case-directions__lead">We didn’t start from a blank board. Before the workshop I analysed the client’s research, defined personas, prepared an initial customer journey and a Service Blueprint template. The team got a hypothesis to improve, not a blank page.</p>
+        </div>
+        <ol class="directions">
+          <li class="direction">
+            <div class="direction__head">
+              <span class="direction__num">01</span>
+              <span class="direction__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg></span>
+            </div>
+            <div class="direction__text">
+              <h3 class="direction__title">Benchmarks pinned to fears, not to aesthetics</h3>
+              <p class="direction__desc">We presented every market example through a research insight, e.g. “the customer is afraid the portal will push the most expensive solution on them”. We talked about trust, not taste.</p>
+            </div>
+          </li>
+          <li class="direction">
+            <div class="direction__head">
+              <span class="direction__num">02</span>
+              <span class="direction__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 15h18M9 4v16M15 4v16"/></svg></span>
+            </div>
+            <div class="direction__text">
+              <h3 class="direction__title">A Service Blueprint instead of a feature list</h3>
+              <p class="direction__desc">This product is a service with an expert, a CRM and an installer behind it. The question “who will handle this?” was the fastest way to separate the MVP from wishes.</p>
+            </div>
+          </li>
+          <li class="direction">
+            <div class="direction__head">
+              <span class="direction__num">03</span>
+              <span class="direction__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/></svg></span>
+            </div>
+            <div class="direction__text">
+              <h3 class="direction__title">Delivery team at the table</h3>
+              <p class="direction__desc">Backend, frontend and QA took part in the strategy, so we checked feasibility while making decisions, not a week later during the estimate.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ PRZEBIEG – układ .case-stages jak Etapy prac CTRL+ ============ -->
+    <section class="case-stages" id="przebieg" aria-labelledby="stages-title">
+      <div class="container case-stages__inner">
+        <h2 id="stages-title" class="case-stages__title">Two loops, one rhythm</h2>
+        <p class="case-stages__sub">Inspiration → mapping → decision</p>
+        <!-- DO UZUPEŁNIENIA: diagram agendy lub zdjęcie tablicy z sortowania kart -->
+        <div class="case-stages__media todo-media" data-todo="Agenda diagram / card-sorting board">
+          <p class="todo-media__label">To be added</p>
+          <p class="todo-media__desc">Agenda diagram (two loops, three decisions) redrawn in the site’s style, or a photo of the card-sorting board</p>
+          <p class="todo-media__size">516 × 478 · mobile square 343</p>
+        </div>
+        <ol class="stage-list">
+          <li class="stage">
+            <h3 class="stage__title">Loop 1: configurator</h3>
+            <p class="stage__desc">The heart of the product. Benchmarks pinned to fears from the research, mapping the journey on the Service Blueprint and deciding what the configurator does in the first version.</p>
+          </li>
+          <li class="stage">
+            <h3 class="stage__title">Loop 2: portal</h3>
+            <p class="stage__desc">Everything around the configurator. The same rhythm, and in the mapping part <strong class="stage__strong">card sorting</strong>, which produced the portal architecture.</p>
+          </li>
+          <li class="stage">
+            <h3 class="stage__title">Who, what and by when? <span class="stage__accent">No agreement without an owner</span></h3>
+            <p class="stage__desc">The last 20 minutes: every decision got an owner and a deadline before it left the room.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ NAJTRUDNIEJSZY MOMENT – układ .case-outcome jak Wynik CTRL+ ============ -->
+    <section class="case-outcome case-outcome--ws" id="spor" aria-labelledby="conflict-title">
+      <div class="container case-outcome__inner">
+        <div class="case-outcome__heading">
+          <p class="case-outcome__eyebrow">The hardest moment: price</p>
+          <h2 id="conflict-title" class="case-outcome__title">Transparency, without revealing price components</h2>
+        </div>
+        <p class="case-outcome__text">The owners wanted to be transparent but didn’t want to reveal the components of the installation price. Instead of choosing between these values, we negotiated a compromise: the site shows the price of the device including installation, and the price of the device alone is available on request by phone. The customer gets honest information and the company protects its pricing policy.</p>
+      </div>
+    </section>
+
+    <!-- ============ KLUCZOWE DECYZJE – układ .case-limits jak Ograniczenia CTRL+ (+ „było” przekreślone, pasek „Po MVP”) ============ -->
+    <section class="case-limits case-limits--ws" id="decyzje" aria-labelledby="decisions-title">
+      <div class="container case-limits__inner">
+        <div class="case-limits__side">
+          <div class="case-limits__heading">
+            <p class="case-limits__eyebrow">Key decisions</p>
+            <h2 id="decisions-title" class="case-limits__title">From ambitions to scope</h2>
+          </div>
+          <div class="post-mvp">
+            <h3 class="post-mvp__title">Deliberately after the MVP</h3>
+            <ul class="post-mvp__list">
+              <li class="post-mvp__item">Grant finder</li>
+              <li class="post-mvp__item">AI assistant</li>
+              <li class="post-mvp__item">QR codes on devices</li>
+              <li class="post-mvp__item">Heat maps</li>
+            </ul>
+            <p class="post-mvp__note">“Not yet” was as important an outcome as the feature list.</p>
+          </div>
+        </div>
+        <ol class="limits">
+          <li class="limit">
+            <span class="limit__num">01</span>
+            <div class="limit__text">
+              <p class="limit__was"><span class="limit__was-label">Was:</span> <s>A platform with a configurator</s></p>
+              <h3 class="limit__title">A process operator: selection, expert, installation and service under one responsibility</h3>
+              <p class="limit__desc">The customer fears an intermediary who will leave them with a random contractor.</p>
+            </div>
+          </li>
+          <li class="limit">
+            <span class="limit__num">02</span>
+            <div class="limit__text">
+              <p class="limit__was"><span class="limit__was-label">Was:</span> <s>Transparent price</s></p>
+              <h3 class="limit__title">Price ranges for the device with installation and a transparent scope</h3>
+              <p class="limit__desc">Packages alone didn’t answer the question “what do I get?”.</p>
+            </div>
+          </li>
+          <li class="limit">
+            <span class="limit__num">03</span>
+            <div class="limit__text">
+              <p class="limit__was"><span class="limit__was-label">Was:</span> <s>Full catalogue</s></p>
+              <h3 class="limit__title">At most 3 options, one recommended, with pros and limitations</h3>
+              <p class="limit__desc">Decision paralysis and the fear of being “pushed”.</p>
+            </div>
+          </li>
+          <li class="limit">
+            <span class="limit__num">04</span>
+            <div class="limit__text">
+              <p class="limit__was"><span class="limit__was-label">Was:</span> <s>A form at the start</s></p>
+              <h3 class="limit__title">A result without an e-mail, contact details only when requesting a call</h3>
+              <p class="limit__desc">A form too early lowers trust.</p>
+            </div>
+          </li>
+          <li class="limit">
+            <span class="limit__num">05</span>
+            <div class="limit__text">
+              <p class="limit__was"><span class="limit__was-label">Was:</span> <s>SLA under one hour</s></p>
+              <h3 class="limit__title">Contact within 24 h with a choice of call time</h3>
+              <p class="limit__desc">The network can’t deliver within an hour – better to promise less and keep it.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ WYNIK – układ .case-verdict jak Decyzja CTRL+ + rząd 3 artefaktów ============ -->
+    <section class="case-verdict case-verdict--ws case-verdict--ws-result" id="wynik" aria-labelledby="result-title">
+      <div class="container case-verdict__inner">
+        <div class="case-verdict__heading">
+          <p class="case-verdict__eyebrow">Outcome</p>
+          <h2 id="result-title" class="case-verdict__title">A scope that could be estimated and built</h2>
+          <p class="case-verdict__lead">We left the workshop with one product definition and three artefacts</p>
+        </div>
+        <ul class="artifacts">
+          <li class="artifact">
+            <!-- DO UZUPEŁNIENIA: uproszczony Service Blueprint -->
+            <div class="artifact__media todo-media" data-todo="Artefact: Service Blueprint">
+              <p class="todo-media__label">To be added</p>
+              <p class="todo-media__desc">Simplified diagram: 7 phases × 4 layers, decisions highlighted</p>
+            </div>
+            <h3 class="artifact__title">A Service Blueprint in 7 phases</h3>
+            <p class="artifact__desc">From building type to service, with the back office mapped out</p>
+          </li>
+          <li class="artifact">
+            <div class="artifact__media todo-media" data-todo="Artefact: portal architecture">
+              <p class="todo-media__label">To be added</p>
+              <p class="todo-media__desc">Map of the 7 pillars as a navigation tree</p>
+            </div>
+            <h3 class="artifact__title">Portal architecture in 7 pillars</h3>
+            <p class="artifact__desc">The result of card sorting in the second loop</p>
+          </li>
+          <li class="artifact">
+            <div class="artifact__media todo-media" data-todo="Artefact: responsibility matrix">
+              <p class="todo-media__label">To be added</p>
+              <p class="todo-media__desc">Matrix / specification cover with blurred text</p>
+            </div>
+            <h3 class="artifact__title">Responsibility matrix</h3>
+            <p class="artifact__desc">Who, what and by when, with deadlines</p>
+          </li>
+        </ul>
+        <ul class="verdict-list">
+          <li class="verdict-tile verdict-tile--accent">
+            <h3 class="verdict-tile__title">A specification from the workshop, not from the brief</h3>
+            <p class="verdict-tile__desc">A document with 135 requirements formalises the workshop agreements. Only the issues the workshop didn’t resolve remained open.</p>
+          </li>
+          <li class="verdict-tile">
+            <h3 class="verdict-tile__title">A quick start</h3>
+            <p class="verdict-tile__desc">Less than 11 weeks later, the team was reviewing the first working version of the service. The project is still in progress.</p>
+          </li>
+          <li class="verdict-tile">
+            <h3 class="verdict-tile__title">A shared language</h3>
+            <p class="verdict-tile__desc">Names from the workshop, e.g. “reversed configuration”, made it into the specification and onto the screens.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ REFLEKSJA – wspólny układ z 4F / CTRL+ ============ -->
+    <section class="case-reflection case-reflection--ctrl" id="refleksja" aria-labelledby="reflection-title">
+      <div class="container case-reflection__inner">
+        <img class="case-reflection__photo" src="../../assets/images/aleksandra-kuta.jpg?v=3" alt="Aleksandra Kuta" width="120" height="120" loading="lazy">
+        <div class="case-reflection__text">
+          <h2 id="reflection-title" class="case-reflection__eyebrow">Reflection</h2>
+          <blockquote class="case-reflection__quote"><span class="case-reflection__muted">“A client who knows what they want usually knows what they want in the end. </span>The designer’s role is to help choose what we test first”</blockquote>
+          <!-- DO UZUPEŁNIENIA: potwierdzić „co zrobiłabym inaczej” – po potwierdzeniu usunąć klasę todo-text i atrybut data-todo -->
+          <p class="case-reflection__note todo-text" data-todo="Reflection – to be confirmed">The blueprint shifted the conversation from “what features do we want” to “who will handle this” and was the most effective filter of the whole day. Today I would plan a separate, shorter workshop on the device selection logic right away and set baseline KPI values during the workshop itself.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ODKRYJ WIĘCEJ – wspólny układ z 4F / CTRL+ ============ -->
+    <section class="case-more" id="odkryj-wiecej" aria-labelledby="more-title">
+      <a href="#top" class="up-btn" data-scroll-top aria-label="I think I’ve gone too far, let’s go back! Scroll to the top of the page">
+        <img class="up-btn__ring" src="../../assets/icons/4f/up-ring.svg" alt="" width="108" height="108">
+        <svg class="up-btn__arrow" width="42" height="42" viewBox="0 0 42 42" fill="none" aria-hidden="true"><path d="M20.8635 8.69336V33.0343M10.4316 19.1252L20.8635 8.69336L31.2953 19.1252" stroke="currentColor" stroke-width="3.47727" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <div class="container case-more__inner">
+        <h2 id="more-title" class="case-more__title">Discover more</h2>
+        <!-- 30.11: karty wg Figmy 3449:10939 – czas czytania na zdjęciu, tagi; każda strona pokazuje 3 pozostałe projekty -->
+        <ul class="more-list">
+          <li class="more">
+            <a class="more__link" href="ctrl.html">
+              <div class="more__media"><img src="../../assets/images/projekty/odkryj-ctrl-4f.jpg" alt="Vials with liquids in a black-and-white photo" width="373" height="329" loading="lazy"><span class="more__time">5 min read</span></div>
+              <ul class="more__tags" aria-label="Scope"><li>Product Discovery</li><li>IDI</li><li>Results</li><li>Reflection</li></ul>
+              <h3 class="more__title">From idea to... withdrawal: how to make a difficult decision based on data</h3>
+            </a>
+          </li>
+          <li class="more">
+            <a class="more__link" href="4f.html">
+              <div class="more__media"><picture>
+                  <source media="(max-width: 720px)" srcset="../../assets/images/projekty/4f-header-mobile.jpg?v=6">
+                  <img src="../../assets/images/projekty/4f-header.jpg?v=4" alt="4F mobile app on a phone screen" loading="lazy">
+                </picture><span class="more__time">5 min read</span></div>
+              <ul class="more__tags" aria-label="Scope"><li>Redesign</li><li>Decisions</li><li>Results</li><li>Reflection</li></ul>
+              <h3 class="more__title">4F mobile app. Evolving from a sales channel into a loyalty ecosystem</h3>
+            </a>
+          </li>
+          <li class="more">
+            <a class="more__link" href="healthy-cities.html">
+              <div class="more__media"><img src="../../assets/images/projekty/odkryj-csr.jpg" alt="Healthy Cities app with a step counter on a phone screen" loading="lazy"><span class="more__time">8 min read</span></div>
+              <ul class="more__tags" aria-label="Scope"><li>CSR</li><li>Gamification</li><li>Workshops</li><li>Reflection</li></ul>
+              <h3 class="more__title">Strategic use of gamification in building user engagement</h3>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ DRAWER „Case Study w pigułce” – tylko web; na mobile osobna strona warsztat-mvp-w-pigulce.html ============ -->
+    <div class="drawer" id="pigulka" role="dialog" aria-modal="true" aria-labelledby="pill-title" hidden>
+      <div class="drawer__mask" data-drawer-close></div>
+      <div class="drawer__panel pill">
+        <div class="pill__scroll">
+          <div class="pill__head">
+            <div class="pill__heading">
+              <p class="pill__meta">Facilitation · Discovery &amp; Define · 5 h · 11 people</p>
+              <h2 id="pill-title" class="pill__title">Strategic workshop | From vision to MVP scope</h2>
+            </div>
+            <button type="button" class="pill__close" data-drawer-close aria-label="Close and return to the case study"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M30 10L10 30M10 10L30 30" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+          <section class="pill__block" aria-labelledby="pill-challenge">
+            <h3 id="pill-challenge" class="pill__subtitle">Problem</h3>
+            <p class="pill__text">The client had research, a brand and a vision, but no scope. Without it, there was no estimate and no start of work.</p>
+          </section>
+          <section class="pill__tile" aria-labelledby="pill-findings">
+            <h3 id="pill-findings" class="pill__subtitle">What I did</h3>
+            <ol class="findings">
+              <li class="finding"><h4 class="finding__title">Benchmarks pinned to fears</h4><p class="finding__desc">Market examples presented through research insights rather than aesthetics.</p></li>
+              <li class="finding"><h4 class="finding__title">A Service Blueprint instead of a feature list</h4><p class="finding__desc">The question “who will handle this?” separated the MVP from wishes.</p></li>
+              <li class="finding"><h4 class="finding__title">Delivery team at the table</h4><p class="finding__desc">Backend, frontend and QA checked feasibility while decisions were being made.</p></li>
+            </ol>
+          </section>
+          <section class="pill__effects" aria-labelledby="pill-effects">
+            <h3 id="pill-effects" class="pill__subtitle pill__subtitle--decision">Outcome</h3>
+            <ul class="effects">
+              <li class="effect"><span class="effect__value">135</span><span class="effect__label">Requirements in the specification based on workshop agreements</span></li>
+              <li class="effect"><span class="effect__value">7 phases</span><span class="effect__label">of the Service Blueprint and 7 portal pillars</span></li>
+              <li class="effect"><span class="effect__value">&lt; 11 wks</span><span class="effect__label">To the first working version</span></li>
+            </ul>
+          </section>
+        </div>
+        <div class="pill__bar">
+          <button type="button" class="btn btn--cta pill__cta" data-drawer-close>Read the full case study (approx. 4 min) <svg class="btn__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.05011 16.9498L16.9496 7.05027M11.2927 7.05027H16.9496V12.7071" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Zmiana języka (30.11, Figma 3483:9389 „zmień język”): web – modal na masce jak certyfikat Girls Code Fun,
+       mobile (≤720) – drawer wysuwany z dołu. „Zatwierdź” przy innym języku przechodzi na odpowiednik strony. -->
+  <dialog class="lang-modal" id="lang-dialog" aria-labelledby="lang-title" data-lang-current="en" data-href-pl="../../projekty/warsztat-mvp.html" data-href-en="warsztat-mvp.html">
+    <form class="lang-modal__panel" method="dialog">
+      <div class="lang-modal__head">
+        <h2 class="lang-modal__title" id="lang-title">Change language</h2>
+        <button class="lang-modal__close" type="button" data-lang-close aria-label="Close">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <fieldset class="lang-modal__options">
+        <legend class="lang-modal__legend">Choose language</legend>
+        <label class="lang-modal__option"><input type="radio" name="lang" value="pl"><svg class="lang-modal__box" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H19C19.5304 3 20.0391 3.21071 20.4142 3.58579C20.7893 3.96086 21 4.46957 21 5V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="lang-modal__check" d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>PL</label>
+        <label class="lang-modal__option"><input type="radio" name="lang" value="en" checked><svg class="lang-modal__box" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H19C19.5304 3 20.0391 3.21071 20.4142 3.58579C20.7893 3.96086 21 4.46957 21 5V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="lang-modal__check" d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>EN</label>
+      </fieldset>
+      <button class="lang-modal__submit" type="submit">Confirm</button>
+    </form>
+  </dialog>
+
+  <script src="../../js/main.js?v=109"></script>
+  <!-- ROBOCZE: podgląd efektów ładowania + lista miejsc do uzupełnienia -->
+  <script src="../../js/robocze.js?v=1"></script>
+</body>
+</html>

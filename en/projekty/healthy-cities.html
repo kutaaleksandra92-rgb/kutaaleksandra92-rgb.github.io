@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Healthy Cities – Aleksandra Kuta</title>
+  <meta name="description" content="Healthy Cities – how to turn user activity into 15,000 planted trees.">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <!-- Fonty Aspekta hostowane lokalnie (24.11) – 400 tekst, 500 nagłówki -->
+  <link rel="preload" href="../../assets/fonts/Aspekta-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/Aspekta-500.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="../../css/style.css?v=109">
+</head>
+<body>
+
+  <!-- ============ NAWIGACJA (30.11 – nowa nawigacja główna jak na SG: komponent „nav bar” 3443:7218 + wersja językowa) ============ -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a href="../index.html" class="nav__logo" aria-label="Home page">
+        <img src="../../assets/icons/logo.svg" alt="" width="44" height="44">
+      </a>
+
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+        <img src="../../assets/icons/sg/menu.svg" alt="" width="24" height="24">
+      </button>
+
+      <div class="nav__menu" id="nav-menu">
+        <!-- tylko menu mobilne: logo i zamknięcie -->
+        <div class="nav__menu-top">
+          <img src="../../assets/icons/logo.svg" alt="" width="44" height="44">
+          <button class="nav__close" type="button" data-nav-close aria-label="Close menu">
+            <img src="../../assets/icons/sg/close.svg" alt="" width="24" height="24">
+          </button>
+        </div>
+        <div class="nav__links">
+          <a href="../doswiadczenie.html" class="nav__link">Experience &amp; CV<img class="nav__chevron" src="../../assets/icons/sg/chevron.svg" alt="" width="24" height="24"></a>
+          <a href="../rozwoj.html" class="nav__link">Growth &amp; training<img class="nav__chevron" src="../../assets/icons/sg/chevron.svg" alt="" width="24" height="24"></a>
+        </div>
+        <div class="nav__cta-wrap">
+          <a href="../index.html#projekty" class="btn btn--cta nav__cta">
+            Selected projects
+            <img src="../../assets/icons/sg/arrow-thin.svg" alt="" width="24" height="24">
+          </a>
+        </div>
+      </div>
+      <button class="nav__lang" type="button" data-lang-open aria-haspopup="dialog" aria-controls="lang-dialog"><img src="../../assets/icons/sg/world.svg" alt="Language version:" width="24" height="24">EN</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ HEADER (web 3334:6468, mobile 3334:5895) ============ -->
+    <section class="case-hero case-hero--hc" aria-labelledby="case-title">
+      <div class="case-hero__content container">
+        <div class="case-hero__heading">
+          <div class="case-hero__logo case-hero__logo--hc">
+            <img src="../../assets/icons/hc/logo-luxmed.svg" alt="LUX MED" width="107" height="32">
+          </div>
+
+          <h1 id="case-title" class="case-hero__title">
+            Healthy Cities – how to turn user activity into 15,000 planted trees
+          </h1>
+        </div>
+
+        <dl class="case-info">
+          <div class="case-info__item">
+            <dt>My role</dt>
+            <dd>UX/UI Designer</dd>
+          </div>
+          <div class="case-info__item">
+            <dt>Timeline</dt>
+            <dd>2024</dd>
+          </div>
+          <div class="case-info__item">
+            <dt>Area</dt>
+            <dd>Research, Gamification, CSR</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="case-hero__media container">
+        <picture>
+          <source media="(max-width: 720px)" srcset="../../assets/images/projekty/hc-header-mobile.jpg">
+          <img src="../../assets/images/projekty/hc-header.jpg" alt="Healthy Cities app with a step counter on a phone screen and the Mobile Trends Award 2024 badge" width="1200" height="544">
+        </picture>
+      </div>
+    </section>
+    <!-- ============ NAWIGACJA CASE STUDY (sticky; logika w js/main.js) – linki tylko do gotowych sekcji ============ -->
+    <nav class="case-nav" aria-label="Case study sections">
+      <div class="case-nav__bar">
+        <ul class="case-nav__list">
+          <li><a href="#wprowadzenie" class="case-nav__link" data-label="Introduction">Introduction</a></li>
+          <li><a href="#kontekst" class="case-nav__link" data-label="Context">Context</a></li>
+          <li><a href="#research" class="case-nav__link" data-label="Research">Research</a></li>
+          <li><a href="#strategia" class="case-nav__link" data-label="Strategy">Strategy</a></li>
+        </ul>
+      </div>
+    </nav>
+    <!-- ============ WPROWADZENIE (web 3334:6606) – układ .case-intro jak 4F ============ -->
+    <section class="case-intro case-intro--hc" id="wprowadzenie" aria-labelledby="intro-title">
+      <div class="container case-intro__inner">
+        <div class="case-intro__main">
+          <h2 id="intro-title" class="case-intro__title"><span class="case-intro__muted">The new app was meant to engage users, but </span>data synchronisation issues affected<span class="case-intro__muted"> their experience</span></h2>
+          <div class="case-intro__media">
+            <img src="../../assets/images/projekty/hc-wprowadzenie.jpg?v=5" alt="Grey pin" width="400" height="400" loading="lazy">
+          </div>
+        </div>
+        <div class="case-intro__side">
+          <ul class="intro-facts">
+            <li class="intro-fact"><span class="intro-fact__value">15 286</span><span class="intro-fact__label">Challenge participants</span></li>
+            <li class="intro-fact"><span class="intro-fact__value">1.5M km</span><span class="intro-fact__label">Distance covered</span></li>
+            <li class="intro-fact"><span class="intro-fact__value">1.9B</span><span class="intro-fact__label">Steps taken</span></li>
+            <li class="intro-fact"><span class="intro-fact__value">15 286</span><span class="intro-fact__label">Trees planted</span></li>
+          </ul>
+          <div class="case-intro__action">
+            <!-- „Case Study w pigułce” – drawer czeka na treść (makieta 3362:3462 to jeszcze kopia z CTRL+) -->
+            <a class="btn btn--cta case-intro__btn" role="link" aria-disabled="true">Case study in a nutshell <svg class="btn__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.05011 16.9498L16.9496 7.05027M11.2927 7.05027H16.9496V12.7071" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ============ KONTEKST (web 3353:7119) – układ .case-decision jak 4F ============ -->
+    <section class="case-decision case-decision--hc" id="kontekst" aria-labelledby="context-title">
+      <div class="container case-decision__inner">
+        <div class="case-decision__top">
+          <div class="case-decision__text">
+            <p class="case-decision__eyebrow">Context</p>
+            <h2 id="context-title" class="case-decision__title">The previous version of the app did not provide reliable activity tracking and did not meet participants’ needs</h2>
+            <p class="case-decision__lead">We identified 3 areas that needed change</p>
+          </div>
+          <div class="case-decision__media">
+            <img src="../../assets/images/projekty/hc-kontekst.jpg?v=3" alt="Green target" width="516" height="478" loading="lazy">
+          </div>
+        </div>
+        <hr class="case-decision__divider">
+        <ul class="benefits">
+          <li class="benefit">
+            <img class="benefit__icon" src="../../assets/icons/hc/dane.svg" alt="" width="24" height="24">
+            <div class="benefit__text">
+              <h3 class="benefit__title">Unreliable data</h3>
+              <p class="benefit__desc">Step counting errors, discrepancies in reports and incomplete participant data.</p>
+            </div>
+          </li>
+          <li class="benefit">
+            <img class="benefit__icon" src="../../assets/icons/hc/uzytkownik.svg" alt="" width="24" height="24">
+            <div class="benefit__text">
+              <h3 class="benefit__title">Limited user experience</h3>
+              <p class="benefit__desc">A long onboarding, limited functionality and no way to log additional activities.</p>
+            </div>
+          </li>
+          <li class="benefit">
+            <img class="benefit__icon" src="../../assets/icons/hc/wsparcie.svg" alt="" width="24" height="24">
+            <div class="benefit__text">
+              <h3 class="benefit__title">Insufficient support</h3>
+              <p class="benefit__desc">Slow handling of requests and limited ability to manage group members.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <!-- ============ RESEARCH (web 3372:5094 / hover 3372:5161; mobile – brak makiety) – lista, zdjęcie po najechaniu ============ -->
+    <section class="case-needs" id="research" aria-labelledby="research-title">
+      <div class="container case-needs__inner">
+        <div class="case-needs__top">
+          <p class="case-decision__eyebrow">Research</p>
+          <h2 id="research-title" class="case-needs__title">Users needed more control over their activity and participation in the challenge</h2>
+        </div>
+        <ul class="needs">
+          <li class="need">
+            <div class="need__media"><img src="../../assets/images/projekty/hc-research-1.jpg" alt="Padlock on a laptop keyboard" width="200" height="200" loading="lazy"></div>
+            <div class="need__text">
+              <p class="need__label">Simple sign-up</p>
+              <h3 class="need__title">Quick login with different methods</h3>
+            </div>
+          </li>
+          <li class="need">
+            <div class="need__media"><img src="../../assets/images/projekty/hc-research-2.jpg" alt="People on a pedestrian crossing from above" width="200" height="200" loading="lazy"></div>
+            <div class="need__text">
+              <p class="need__label">Flexible groups</p>
+              <h3 class="need__title">Representing a city and a company at the same time</h3>
+            </div>
+          </li>
+          <li class="need">
+            <div class="need__media"><img src="../../assets/images/projekty/hc-research-3.jpg" alt="Blue cubes with one grey" width="200" height="200" loading="lazy"></div>
+            <div class="need__text">
+              <p class="need__label">Reliable data</p>
+              <h3 class="need__title">Accurate step sync and additional activities</h3>
+            </div>
+          </li>
+          <li class="need">
+            <div class="need__media"><img src="../../assets/images/projekty/hc-research-4.jpg" alt="Headset next to a laptop" width="200" height="200" loading="lazy"></div>
+            <div class="need__text">
+              <p class="need__label">Support</p>
+              <h3 class="need__title">Quick help and participant management</h3>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <!-- ============ STRATEGIA (web 3380:3358; mobile – brak makiety) – 4 kierunki, hover wg przykładu z Figma Make ============ -->
+    <section class="case-directions" id="strategia" aria-labelledby="strategy-title">
+      <div class="container case-directions__inner">
+        <div class="case-directions__top">
+          <div class="case-directions__heading">
+            <p class="case-decision__eyebrow">Strategy</p>
+            <h2 id="strategy-title" class="case-directions__title">From problems to experiences</h2>
+          </div>
+          <p class="case-directions__lead">Four directions that turn complex challenges into a consistent, useful and engaging user experience.</p>
+        </div>
+        <ol class="directions">
+          <li class="direction">
+            <div class="direction__head">
+              <span class="direction__num">01</span>
+              <span class="direction__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Z"/><path d="M4.5 21c.7-3.2 3.5-5.5 7.5-5.5s6.8 2.3 7.5 5.5"/><path d="M18.5 5.5h4M20.5 3.5v4"/></svg></span>
+            </div>
+            <div class="direction__text">
+              <h3 class="direction__title">Simpler onboarding</h3>
+              <p class="direction__desc">Faster sign-up and intuitive profile setup.</p>
+            </div>
+          </li>
+          <li class="direction">
+            <div class="direction__head">
+              <span class="direction__num">02</span>
+              <span class="direction__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="9" r="3.25"/><circle cx="17" cy="8" r="2.5"/><path d="M2.5 20c.5-3.5 2.5-6 5.5-6s5 2.5 5.5 6"/><path d="M14.5 13c.7-.5 1.5-.8 2.5-.8 2.5 0 4.2 2 4.5 4.8"/></svg></span>
+            </div>
+            <div class="direction__text">
+              <h3 class="direction__title">Flexible participation</h3>
+              <p class="direction__desc">The option to join two groups at once.</p>
+            </div>
+          </li>
+          <li class="direction">
+            <div class="direction__head">
+              <span class="direction__num">03</span>
+              <span class="direction__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="2.5" width="13" height="19" rx="3"/><path d="M9 6h6M9 18h6"/><path d="m8.5 13 2-2 2 2 3-3"/></svg></span>
+            </div>
+            <div class="direction__text">
+              <h3 class="direction__title">Data reliability</h3>
+              <p class="direction__desc">Integrations with activity-tracking devices and apps.</p>
+            </div>
+          </li>
+          <li class="direction">
+            <div class="direction__head">
+              <span class="direction__num">04</span>
+              <span class="direction__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H4.5v2.5c0 2.2 1.5 4 3.5 4.5M16 4h3.5v2.5c0 2.2-1.5 4-3.5 4.5"/><path d="M8 3.5h8v4.2c0 3-1.8 5.3-4 5.3s-4-2.3-4-5.3V3.5Z"/><path d="M12 13v4M8.5 21h7M9.5 17h5v4"/></svg></span>
+            </div>
+            <div class="direction__text">
+              <h3 class="direction__title">Long-term engagement</h3>
+              <p class="direction__desc">Gamification, leaderboards and social features.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <!-- Zmiana języka (30.11, Figma 3483:9389 „zmień język”): web – modal na masce jak certyfikat Girls Code Fun,
+       mobile (≤720) – drawer wysuwany z dołu. „Zatwierdź” przy innym języku przechodzi na odpowiednik strony. -->
+  <dialog class="lang-modal" id="lang-dialog" aria-labelledby="lang-title" data-lang-current="en" data-href-pl="../../projekty/healthy-cities.html" data-href-en="healthy-cities.html">
+    <form class="lang-modal__panel" method="dialog">
+      <div class="lang-modal__head">
+        <h2 class="lang-modal__title" id="lang-title">Change language</h2>
+        <button class="lang-modal__close" type="button" data-lang-close aria-label="Close">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <fieldset class="lang-modal__options">
+        <legend class="lang-modal__legend">Choose language</legend>
+        <label class="lang-modal__option"><input type="radio" name="lang" value="pl"><svg class="lang-modal__box" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H19C19.5304 3 20.0391 3.21071 20.4142 3.58579C20.7893 3.96086 21 4.46957 21 5V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="lang-modal__check" d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>PL</label>
+        <label class="lang-modal__option"><input type="radio" name="lang" value="en" checked><svg class="lang-modal__box" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H19C19.5304 3 20.0391 3.21071 20.4142 3.58579C20.7893 3.96086 21 4.46957 21 5V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="lang-modal__check" d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>EN</label>
+      </fieldset>
+      <button class="lang-modal__submit" type="submit">Confirm</button>
+    </form>
+  </dialog>
+
+  <script src="../../js/main.js?v=109"></script>
+</body>
+</html>

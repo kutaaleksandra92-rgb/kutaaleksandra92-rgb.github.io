@@ -12,7 +12,7 @@
   <link rel="preload" href="assets/fonts/Aspekta-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/Aspekta-500.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="css/style.css?v=108">
+  <link rel="stylesheet" href="css/style.css?v=109">
   <!-- Efekt pojawiania się treści (wariant C, 24.11): klasa przed pierwszym malowaniem – bez mignięcia. Gdy main.js się nie wczyta, po 3 s treść pokazuje się bez efektu. -->
   <script>
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
@@ -53,8 +53,7 @@
           </a>
         </div>
       </div>
-      <!-- Wersja językowa (30.11, Figma nav bar 3324:12346) – na razie tylko informacja, przełączanie później -->
-      <p class="nav__lang"><img src="assets/icons/sg/world.svg" alt="Wersja językowa:" width="24" height="24">PL</p>
+      <button class="nav__lang" type="button" data-lang-open aria-haspopup="dialog" aria-controls="lang-dialog"><img src="assets/icons/sg/world.svg" alt="Wersja językowa:" width="24" height="24">PL</button>
     </nav>
   </header>
 
@@ -396,6 +395,25 @@
     </a>
   </aside>
 
-  <script src="js/main.js?v=108"></script>
+  <!-- Zmiana języka (30.11, Figma 3483:9389 „zmień język”): web – modal na masce jak certyfikat Girls Code Fun,
+       mobile (≤720) – drawer wysuwany z dołu. „Zatwierdź” przy innym języku przechodzi na odpowiednik strony. -->
+  <dialog class="lang-modal" id="lang-dialog" aria-labelledby="lang-title" data-lang-current="pl" data-href-pl="index.html" data-href-en="en/index.html">
+    <form class="lang-modal__panel" method="dialog">
+      <div class="lang-modal__head">
+        <h2 class="lang-modal__title" id="lang-title">Zmień język</h2>
+        <button class="lang-modal__close" type="button" data-lang-close aria-label="Zamknij">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <fieldset class="lang-modal__options">
+        <legend class="lang-modal__legend">Wybierz język</legend>
+        <label class="lang-modal__option"><input type="radio" name="lang" value="pl" checked><svg class="lang-modal__box" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H19C19.5304 3 20.0391 3.21071 20.4142 3.58579C20.7893 3.96086 21 4.46957 21 5V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="lang-modal__check" d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>PL</label>
+        <label class="lang-modal__option"><input type="radio" name="lang" value="en"><svg class="lang-modal__box" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H19C19.5304 3 20.0391 3.21071 20.4142 3.58579C20.7893 3.96086 21 4.46957 21 5V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="lang-modal__check" d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>EN</label>
+      </fieldset>
+      <button class="lang-modal__submit" type="submit">Zatwierdź</button>
+    </form>
+  </dialog>
+
+  <script src="js/main.js?v=109"></script>
 </body>
 </html>

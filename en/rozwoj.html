@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Growth &amp; training – Aleksandra Kuta</title>
+  <meta name="description" content="Developing design, research and leadership skills through training, workshops and mentoring programmes.">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <!-- Fonty Aspekta hostowane lokalnie (24.11) – 400 tekst, 500 nagłówki -->
+  <link rel="preload" href="../assets/fonts/Aspekta-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/Aspekta-500.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="../css/style.css?v=109">
+  <!-- Efekt pojawiania się treści jak na Stronie Głównej (wariant C) – klasa przed pierwszym malowaniem. Gdy main.js się nie wczyta, po 3 s treść pokazuje się bez efektu. -->
+  <script>
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+      document.documentElement.classList.add('reveal');
+      setTimeout(function () { if (!window.__revealReady) document.documentElement.classList.remove('reveal'); }, 3000);
+    }
+  </script>
+</head>
+<body class="page-rozwoj" data-reveal-page>
+
+  <!-- ============ NAWIGACJA (30.11 – nowy design jak na SG: komponent „nav bar” 3443:7218 + wersja językowa; menu mobile na cały ekran) ============ -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a href="index.html" class="nav__logo" aria-label="Home page">
+        <img src="../assets/icons/logo.svg" alt="" width="44" height="44">
+      </a>
+
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+        <img src="../assets/icons/sg/menu.svg" alt="" width="24" height="24">
+      </button>
+
+      <div class="nav__menu" id="nav-menu">
+        <!-- tylko menu mobilne: logo i zamknięcie -->
+        <div class="nav__menu-top">
+          <img src="../assets/icons/logo.svg" alt="" width="44" height="44">
+          <button class="nav__close" type="button" data-nav-close aria-label="Close menu">
+            <img src="../assets/icons/sg/close.svg" alt="" width="24" height="24">
+          </button>
+        </div>
+        <div class="nav__links">
+          <a href="doswiadczenie.html" class="nav__link">Experience &amp; CV<img class="nav__chevron" src="../assets/icons/sg/chevron.svg" alt="" width="24" height="24"></a>
+          <a href="rozwoj.html" class="nav__link" aria-current="page">Growth &amp; training<img class="nav__chevron" src="../assets/icons/sg/chevron.svg" alt="" width="24" height="24"></a>
+        </div>
+        <div class="nav__cta-wrap">
+          <a href="index.html#projekty" class="btn btn--cta nav__cta">
+            Selected projects
+            <img src="../assets/icons/sg/arrow-thin.svg" alt="" width="24" height="24">
+          </a>
+        </div>
+      </div>
+      <button class="nav__lang" type="button" data-lang-open aria-haspopup="dialog" aria-controls="lang-dialog"><img src="../assets/icons/sg/world.svg" alt="Language version:" width="24" height="24">EN</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ HEADER (makieta web 3324:12347) ============ -->
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="container page-hero__content">
+        <p class="page-hero__eyebrow">Growth &amp; training</p>
+        <h1 id="page-title" class="page-hero__title">Developing design, research and leadership skills through training, workshops and mentoring programmes</h1>
+      </div>
+      <div class="case-hero__media container">
+        <picture>
+          <img src="../assets/images/rozwoj/rozwoj-header.jpg?v=2" alt="Aleksandra Kuta running a workshop next to a presentation screen" width="1200" height="544">
+        </picture>
+      </div>
+    </section>
+
+    <!-- ============ SZKOLENIA (makieta web 3324:13304, 30.11 nowy design; mobile – brak makiety nowego designu, wersja dopasowana przez Claude) ============ -->
+    <section class="courses" aria-label="Training, workshops and mentoring">
+      <ul class="container courses__list">
+        <li class="course">
+          <div class="course__media"><img src="../assets/images/rozwoj/rozwoj-1-akademia-lidera.jpg" alt="Red pawns – Positive Leader Academy graphic" width="758" height="392" loading="lazy"></div>
+          <div class="course__caption">
+            <ul class="course__tags" aria-label="Areas">
+              <li>GROW</li>
+              <li class="course__dot" aria-hidden="true"></li>
+              <li>FSO</li>
+              <li class="course__dot" aria-hidden="true"></li>
+              <li>Mentoring</li>
+              <li class="course__dot" aria-hidden="true"></li>
+              <li>Team development</li>
+            </ul>
+            <h2 class="course__title">Positive Leader Academy</h2>
+          </div>
+          <div class="course__info">
+            <p class="course__desc">A six-month programme developing managerial skills and team management capabilities</p>
+
+          </div>
+        </li>
+        <li class="course course--reverse">
+          <div class="course__media"><img src="../assets/images/rozwoj/rozwoj-2-facylitacja.jpg" alt="Workshop planning and facilitation training participants working with sticky notes" width="758" height="392" loading="lazy"></div>
+          <div class="course__caption">
+            <ul class="course__tags" aria-label="Areas">
+              <li>Workshop design</li>
+              <li class="course__dot" aria-hidden="true"></li>
+              <li>Facilitation</li>
+              <li class="course__dot" aria-hidden="true"></li>
+              <li>Group dynamics</li>
+            </ul>
+            <h2 class="course__title">Workshop planning and facilitation</h2>
+          </div>
+          <div class="course__info">
+            <p class="course__desc">A two-day training led by Iga Mościchowska, dedicated to designing and facilitating workshops.</p>
+
+          </div>
+        </li>
+        <li class="course">
+          <div class="course__media"><img src="../assets/images/rozwoj/rozwoj-3-akademia-ul.jpg" alt="Aleksandra Kuta helping a training participant at a laptop" width="758" height="392" loading="lazy"></div>
+          <div class="course__caption">
+            <ul class="course__tags" aria-label="Areas">
+              <li>Communication</li>
+              <li class="course__dot" aria-hidden="true"></li>
+              <li>Mentoring</li>
+              <li class="course__dot" aria-hidden="true"></li>
+              <li>Supporting independence</li>
+              <li class="course__dot" aria-hidden="true"></li>
+              <li>Simplifying complex topics</li>
+            </ul>
+            <h2 class="course__title">University of Lodz Competence Academy</h2>
+          </div>
+          <div class="course__info">
+            <p class="course__desc">Training in UX fundamentals and working in Figma, organised by the University of Lodz Careers Office for graduates.</p>
+          </div>
+        </li>
+        <li class="course course--reverse">
+          <div class="course__media"><img src="../assets/images/rozwoj/rozwoj-4-girls-code-fun.jpg?v=2" alt="Girls Code Fun logo on a dark background" width="758" height="392" loading="lazy"></div>
+          <div class="course__caption">
+            <ul class="course__tags" aria-label="Areas">
+              <li>Simplifying complex topics</li>
+              <li class="course__dot" aria-hidden="true"></li>
+              <li>Mentoring</li>
+              <li class="course__dot" aria-hidden="true"></li>
+              <li>Support &amp; communication</li>
+            </ul>
+            <h2 class="course__title">Girls Code Fun mentoring</h2>
+          </div>
+          <div class="course__info">
+            <p class="course__desc">Six months of mentoring two students in IT and UX, combining theory with hands-on exercises.</p>
+
+            <!-- 30.11: podgląd certyfikatu w modalu (js/main.js [data-modal-open]) -->
+            <button type="button" class="btn course__btn" data-modal-open="cert-gcf" aria-haspopup="dialog">Certificate <img src="../assets/icons/chevron-right.svg" alt="" width="24" height="24"></button>
+          </div>
+        </li>
+        <li class="course">
+          <div class="course__media"><img src="../assets/images/rozwoj/rozwoj-5-konferencja.jpg" alt="Design Thinking workshop participants at a conference" width="758" height="392" loading="lazy"></div>
+          <div class="course__caption">
+            <ul class="course__tags" aria-label="Areas">
+              <li>Design Thinking</li>
+              <li class="course__dot" aria-hidden="true"></li>
+              <li>Research</li>
+              <li class="course__dot" aria-hidden="true"></li>
+              <li>Insights</li>
+              <li class="course__dot" aria-hidden="true"></li>
+              <li>Workshops</li>
+            </ul>
+            <h2 class="course__title">Design a conference for designers</h2>
+          </div>
+          <div class="course__info">
+            <p class="course__desc">A one-day Design Thinking workshop focused on uncovering the needs of conference attendees.</p>
+          </div>
+        </li>
+        <li class="course course--reverse">
+          <div class="course__media"><img src="../assets/images/rozwoj/rozwoj-6-google.jpg" alt="Wall with the Google logo in an office" width="758" height="392" loading="lazy"></div>
+          <div class="course__caption">
+            <ul class="course__tags" aria-label="Areas">
+              <li>User perspective</li>
+              <li class="course__dot" aria-hidden="true"></li>
+              <li>Business goals</li>
+              <li class="course__dot" aria-hidden="true"></li>
+              <li>Collaboration</li>
+            </ul>
+            <h2 class="course__title">Design Thinking workshops</h2>
+          </div>
+          <div class="course__info">
+            <p class="course__desc">A one-day training with the Google team on applying Design Thinking in practice.</p>
+          </div>
+        </li>
+        <li class="course">
+          <div class="course__media"><img src="../assets/images/rozwoj/rozwoj-7-ux-pro.jpg" alt="UX Design process boards pinned to a wall" width="758" height="392" loading="lazy"></div>
+          <div class="course__caption">
+            <ul class="course__tags" aria-label="Areas">
+              <li>Research</li>
+              <li class="course__dot" aria-hidden="true"></li>
+              <li>Insights</li>
+              <li class="course__dot" aria-hidden="true"></li>
+              <li>Business goals</li>
+              <li class="course__dot" aria-hidden="true"></li>
+              <li>Stakeholder collaboration</li>
+            </ul>
+            <h2 class="course__title">User Experience Pro</h2>
+          </div>
+          <div class="course__info">
+            <p class="course__desc">A three-day UX workshop led by Elżbieta Krutysz, concluded with a redesign concept for the Teatr Stary website, based on user needs and collaboration with a representative of the institution.</p>
+
+          </div>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- ============ PODGLĄD CERTYFIKATU (modal; Figma 3459:4340) ============ -->
+  <dialog class="cert-modal" id="cert-gcf" aria-label="Mentor certificate – Girls Code Fun">
+    <button type="button" class="cert-modal__close" data-modal-close aria-label="Close preview"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M30 10L10 30M10 10L30 30" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <img class="cert-modal__img" src="../assets/images/rozwoj/certyfikat-girls-code-fun.jpg" alt="Mentor certificate for Aleksandra Kuta – #Dziewczyny rządzą w PYTHONIE! project, Girls Code Fun, Warsaw, January 2024" width="1488" height="1051" loading="lazy">
+  </dialog>
+
+  <footer class="home-footer">
+    <div class="container home-footer__inner">
+      <p class="home-footer__tag"><span class="home-footer__dot" aria-hidden="true"></span>Senior Product Designer</p>
+      <div class="home-footer__main">
+        <p class="home-footer__title">Thank you for your time – feel free to get in touch</p>
+        <a href="https://www.linkedin.com/in/aleksandrakuta92" class="home-footer__cta" target="_blank" rel="noopener">
+          <img src="../assets/icons/sg/linkedin.svg" alt="" width="20" height="20">
+          Get in touch on LinkedIn
+          <img src="../assets/icons/sg/arrow.svg" alt="" width="24" height="24">
+        </a>
+      </div>
+      <div class="home-footer__bottom">
+        <a class="home-footer__contact" href="mailto:kuta.aleksandra92@gmail.com">kuta.aleksandra92@gmail.com</a>
+        <p class="home-footer__copy">© 2026 Aleksandra Kuta</p>
+        <a class="home-footer__contact home-footer__contact--end" href="tel:+48535831500">PL: +48 535 831 500</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Zmiana języka (30.11, Figma 3483:9389 „zmień język”): web – modal na masce jak certyfikat Girls Code Fun,
+       mobile (≤720) – drawer wysuwany z dołu. „Zatwierdź” przy innym języku przechodzi na odpowiednik strony. -->
+  <dialog class="lang-modal" id="lang-dialog" aria-labelledby="lang-title" data-lang-current="en" data-href-pl="../rozwoj.html" data-href-en="rozwoj.html">
+    <form class="lang-modal__panel" method="dialog">
+      <div class="lang-modal__head">
+        <h2 class="lang-modal__title" id="lang-title">Change language</h2>
+        <button class="lang-modal__close" type="button" data-lang-close aria-label="Close">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <fieldset class="lang-modal__options">
+        <legend class="lang-modal__legend">Choose language</legend>
+        <label class="lang-modal__option"><input type="radio" name="lang" value="pl"><svg class="lang-modal__box" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H19C19.5304 3 20.0391 3.21071 20.4142 3.58579C20.7893 3.96086 21 4.46957 21 5V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="lang-modal__check" d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>PL</label>
+        <label class="lang-modal__option"><input type="radio" name="lang" value="en" checked><svg class="lang-modal__box" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H19C19.5304 3 20.0391 3.21071 20.4142 3.58579C20.7893 3.96086 21 4.46957 21 5V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="lang-modal__check" d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>EN</label>
+      </fieldset>
+      <button class="lang-modal__submit" type="submit">Confirm</button>
+    </form>
+  </dialog>
+
+  <script src="../js/main.js?v=109"></script>
+</body>
+</html>

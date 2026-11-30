@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4F mobile app – Aleksandra Kuta</title>
+  <meta name="description" content="4F mobile app. Evolving from a sales channel into a loyalty ecosystem.">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <!-- Fonty Aspekta hostowane lokalnie (24.11) – 400 tekst, 500 nagłówki -->
+  <link rel="preload" href="../../assets/fonts/Aspekta-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/Aspekta-500.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="../../css/style.css?v=109">
+  <!-- Efekt pojawiania się treści jak na Stronie Głównej (wariant C) – klasa przed pierwszym malowaniem. Gdy main.js się nie wczyta, po 3 s treść pokazuje się bez efektu. -->
+  <script>
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+      document.documentElement.classList.add('reveal');
+      setTimeout(function () { if (!window.__revealReady) document.documentElement.classList.remove('reveal'); }, 3000);
+    }
+  </script>
+</head>
+<body class="page-4f" data-reveal-page>
+
+  <!-- ============ NAWIGACJA (30.11 – nowy design jak na SG: komponent „nav bar” 3443:7218, menu mobile na cały ekran) ============ -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a href="../index.html" class="nav__logo" aria-label="Home page">
+        <img src="../../assets/icons/logo.svg" alt="" width="44" height="44">
+      </a>
+
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+        <img src="../../assets/icons/sg/menu.svg" alt="" width="24" height="24">
+      </button>
+
+      <div class="nav__menu" id="nav-menu">
+        <!-- tylko menu mobilne: logo i zamknięcie -->
+        <div class="nav__menu-top">
+          <img src="../../assets/icons/logo.svg" alt="" width="44" height="44">
+          <button class="nav__close" type="button" data-nav-close aria-label="Close menu">
+            <img src="../../assets/icons/sg/close.svg" alt="" width="24" height="24">
+          </button>
+        </div>
+        <div class="nav__links">
+          <a href="../doswiadczenie.html" class="nav__link">Experience &amp; CV<img class="nav__chevron" src="../../assets/icons/sg/chevron.svg" alt="" width="24" height="24"></a>
+          <a href="../rozwoj.html" class="nav__link">Growth &amp; training<img class="nav__chevron" src="../../assets/icons/sg/chevron.svg" alt="" width="24" height="24"></a>
+        </div>
+        <div class="nav__cta-wrap">
+          <a href="../index.html#projekty" class="btn btn--cta nav__cta">
+            Selected projects
+            <img src="../../assets/icons/sg/arrow-thin.svg" alt="" width="24" height="24">
+          </a>
+        </div>
+      </div>
+      <button class="nav__lang" type="button" data-lang-open aria-haspopup="dialog" aria-controls="lang-dialog"><img src="../../assets/icons/sg/world.svg" alt="Language version:" width="24" height="24">EN</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ HEADER CASE STUDY ============ -->
+    <section class="case-hero case-hero--4f" aria-labelledby="case-title">
+      <div class="case-hero__content container">
+        <div class="case-hero__heading">
+          <div class="case-hero__logo">
+            <img src="../../assets/icons/logo-4f.svg" alt="4F" width="40" height="40">
+          </div>
+
+          <h1 id="case-title" class="case-hero__title">
+            4F mobile app. Evolving from a sales channel into a loyalty ecosystem
+          </h1>
+        </div>
+
+        <dl class="case-info">
+          <div class="case-info__item">
+            <dt>My role</dt>
+            <dd>Senior Product Designer</dd>
+          </div>
+          <div class="case-info__item">
+            <dt>Timeline</dt>
+            <dd>2025-26</dd>
+          </div>
+          <div class="case-info__item">
+            <dt>Area</dt>
+            <dd>Conversion | Omnichannel | Loyalty</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="case-hero__media container">
+        <picture>
+          <source media="(max-width: 720px)" srcset="../../assets/images/projekty/4f-header-mobile.jpg?v=6">
+          <img src="../../assets/images/projekty/4f-header.jpg?v=4" alt="4F mobile app on a phone screen" width="1200" height="544">
+        </picture>
+      </div>
+    </section>
+    <!-- ============ NAWIGACJA CASE STUDY (sticky; logika w js/main.js) ============ -->
+    <nav class="case-nav" aria-label="Case study sections">
+      <div class="case-nav__bar">
+        <ul class="case-nav__list">
+          <li><a href="#kluczowe-fakty" class="case-nav__link" data-label="Data">Data</a></li>
+          <li><a href="#kontekst" class="case-nav__link" data-label="Context">Context</a></li>
+          <li><a href="#strategia" class="case-nav__link" data-label="Strategy">Strategy</a></li>
+          <li><a href="#decyzja-1" class="case-nav__link" data-label="Decisions" data-sections="decyzja-1 decyzja-2 decyzja-3">Decisions</a></li>
+          <li><a href="#trade-off" class="case-nav__link" data-label="Trade-off">Trade-off</a></li>
+          <li><a href="#wyniki" class="case-nav__link" data-label="Results">Results</a></li>
+          <li><a href="#refleksja" class="case-nav__link" data-label="Reflection">Reflection</a></li>
+          <li><a href="#linki" class="case-nav__link" data-label="Try the solution">Try the solution</a></li>
+          <li><a href="#odkryj-wiecej" class="case-nav__link" data-label="Discover more">Discover more</a></li>
+        </ul>
+      </div>
+    </nav>
+    <!-- ============ KLUCZOWE FAKTY ============ -->
+    <!-- ============ DANE / WPROWADZENIE (04.11: web 3314:9631, mobile 3314:10570) – układ jak CTRL+ (.case-intro) ============ -->
+    <section class="case-intro case-intro--4f" id="kluczowe-fakty" aria-labelledby="facts-title">
+      <div class="container case-intro__inner">
+        <div class="case-intro__main">
+          <h2 id="facts-title" class="case-intro__title"><span class="case-intro__muted">The mobile app generated sales, but</span> did not build a long-term relationship with the customer</h2>
+          <picture class="case-intro__media">
+            <source media="(max-width: 720px)" srcset="../../assets/images/projekty/4f-wprowadzenie-mobile.jpg?v=2">
+            <img src="../../assets/images/projekty/4f-wprowadzenie.jpg?v=2" alt="White 4F sneaker" width="400" height="400" loading="lazy">
+          </picture>
+        </div>
+        <div class="case-intro__side">
+          <ul class="intro-facts">
+            <li class="intro-fact"><span class="intro-fact__value">87%</span><span class="intro-fact__label">Cart abandonment in the app</span></li>
+            <li class="intro-fact"><span class="intro-fact__value">15%</span><span class="intro-fact__label">Of customers scanned their loyalty card in stores</span></li>
+            <li class="intro-fact"><span class="intro-fact__value">5%</span><span class="intro-fact__label">Fixed discount for logged-in users (a passive loyalty programme)</span></li>
+          </ul>
+          <div class="case-intro__action">
+            <!-- web: otwiera drawer (js/main.js [data-drawer-open]); mobile: osobna strona -->
+            <a href="4f-w-pigulce.html" class="btn btn--cta case-intro__btn" data-drawer-open="pigulka" aria-haspopup="dialog">Case study in a nutshell <svg class="btn__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.05011 16.9498L16.9496 7.05027M11.2927 7.05027H16.9496V12.7071" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ============ KONTEKST ZMIAN ============ -->
+    <section class="case-context" id="kontekst" aria-labelledby="context-title">
+      <div class="container case-context__inner">
+        <div class="case-context__top">
+          <h2 id="context-title" class="case-context__title">Context</h2>
+          <p class="case-context__lead">The data pointed to a clear goal: most transactions still took place in brick-and-mortar stores, but customers did not use the mobile app there.</p>
+        </div>
+        <ul class="case-tiles">
+            <li class="challenge">
+              <div class="challenge__head">
+                <div class="challenge__text">
+                  <p class="challenge__label">Challenge</p>
+                  <h3 class="challenge__title">Complicated checkout</h3>
+                </div>
+                <span class="challenge__num">01</span>
+              </div>
+              <p class="challenge__desc">4 steps, no native BLIK or digital wallets</p>
+            </li>
+            <li class="challenge">
+              <div class="challenge__head">
+                <div class="challenge__text">
+                  <p class="challenge__label">Challenge</p>
+                  <h3 class="challenge__title">No motivation</h3>
+                </div>
+                <span class="challenge__num">02</span>
+              </div>
+              <p class="challenge__desc">Customers saw no reason to come back regularly</p>
+            </li>
+            <li class="challenge">
+              <div class="challenge__head">
+                <div class="challenge__text">
+                  <p class="challenge__label">Challenge</p>
+                  <h3 class="challenge__title">SEO over mobile</h3>
+                </div>
+                <span class="challenge__num">03</span>
+              </div>
+              <p class="challenge__desc">Product content optimised for web search engines instead of the app.</p>
+            </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ STRATEGIA ============ -->
+    <section class="case-strategy" id="strategia" aria-labelledby="strategy-title">
+      <div class="container case-strategy__inner">
+        <div class="case-strategy__top">
+          <p class="case-strategy__eyebrow">Strategy</p>
+          <h2 id="strategy-title" class="case-strategy__title">3 key decisions that turned the app into a <span class="case-strategy__accent">loyalty ecosystem</span></h2>
+        </div>
+        <ul class="case-tiles">
+            <li class="decision">
+              <span class="decision__icon"><img src="../../assets/icons/4f/program.svg" alt="" width="24" height="24"></span>
+              <h3 class="decision__title">4F Team loyalty programme</h3>
+              <p class="decision__desc">A multi-tier programme with real benefits</p>
+            </li>
+            <li class="decision">
+              <span class="decision__icon"><img src="../../assets/icons/4f/koszyk.svg" alt="" width="24" height="24"></span>
+              <h3 class="decision__title">Reducing cart friction</h3>
+              <p class="decision__desc">Fewer steps (from 4 to 2), BLIK and popular wallets upfront</p>
+            </li>
+            <li class="decision">
+              <span class="decision__icon"><img src="../../assets/icons/4f/konto.svg" alt="" width="24" height="24"></span>
+              <h3 class="decision__title">Account as the engagement hub</h3>
+              <p class="decision__desc">Content, events, gamification and integration with stores (omnichannel growth)</p>
+            </li>
+        </ul>
+      </div>
+    </section>
+    <!-- ============ DECYZJA I ============ -->
+    <section class="case-decision" id="decyzja-1" aria-labelledby="decision-1-title">
+      <div class="container case-decision__inner">
+        <div class="case-decision__top">
+          <div class="case-decision__text">
+            <p class="case-decision__eyebrow">Decision I</p>
+            <h2 id="decision-1-title" class="case-decision__title">Launching the 4F Team loyalty programme</h2>
+            <p class="case-decision__lead">A multi-tier programme (Bronze, Silver, Gold, Elite) with points collection, cashback towards future purchases and integration with stores.</p>
+          </div>
+          <div class="case-decision__media">
+            <img src="../../assets/images/projekty/4f-decyzja-1.jpg?v=2" alt="4F app with the 4F Team programme on a phone screen in a pocket" width="516" height="478" loading="lazy">
+          </div>
+        </div>
+        <hr class="case-decision__divider">
+        <ul class="benefits">
+          <li class="benefit">
+            <img class="benefit__icon" src="../../assets/icons/4f/lokalizacja.svg" alt="" width="24" height="24">
+            <div class="benefit__text">
+              <h3 class="benefit__title">Omnichannel in practice</h3>
+              <p class="benefit__desc">In-store offer tailored to geolocation, free in-store pickup, receipt registration</p>
+            </div>
+          </li>
+          <li class="benefit">
+            <img class="benefit__icon" src="../../assets/icons/4f/korzysci.svg" alt="" width="24" height="24">
+            <div class="benefit__text">
+              <h3 class="benefit__title">Real benefits</h3>
+              <p class="benefit__desc">Points for purchases, tiers, cashback towards future purchases</p>
+            </div>
+          </li>
+          <li class="benefit">
+            <img class="benefit__icon" src="../../assets/icons/4f/wzrost.svg" alt="" width="24" height="24">
+            <div class="benefit__text">
+              <h3 class="benefit__title">Higher engagement</h3>
+              <p class="benefit__desc">The user account as the hub of the relationship with the brand</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <!-- ============ DECYZJA II (przed / po – slider) ============ -->
+    <section class="case-ba" id="decyzja-2" aria-labelledby="decision-2-title">
+      <div class="container case-ba__inner">
+        <div class="case-ba__top">
+          <p class="case-decision__eyebrow">Decision II</p>
+          <h2 id="decision-2-title" class="case-ba__heading">Checkout reduced from 4 to 2 steps</h2>
+        </div>
+        <div class="ba" data-ba-slider aria-live="polite">
+          <div class="ba__slide" data-slide>
+            <div class="ba__images">
+              <figure class="ba__box">
+                <img src="../../assets/images/projekty/4f-decyzja-2-1-przed.jpg?v=3" alt="4F app before the change – shorter process and less time to find and choose a pickup point" width="594" height="560" loading="lazy">
+                <figcaption class="ba__label">Before</figcaption>
+                <button type="button" class="ba__arrow ba__arrow--prev" data-prev aria-label="Previous change"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6L9 12L15 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              </figure>
+              <figure class="ba__box">
+                <img src="../../assets/images/projekty/4f-decyzja-2-1-po.jpg?v=3" alt="4F app after the change – shorter process and less time to find and choose a pickup point" width="594" height="560" loading="lazy">
+                <figcaption class="ba__label">After</figcaption>
+                <button type="button" class="ba__arrow ba__arrow--next" data-next aria-label="Next change"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              </figure>
+            </div>
+            <div class="ba__content">
+              <div class="ba__text">
+                <p class="ba__eyebrow">Optimisation</p>
+                <h3 class="ba__title">Shorter process and less time to find and choose a pickup point</h3>
+                <p class="ba__desc">Geolocation automatically suggests a favourite pickup point instead of manual search.</p>
+              </div>
+              <div class="ba__stepper" aria-label="Change 1 of 3"><span class="ba__step is-active"></span><span class="ba__step"></span><span class="ba__step"></span></div>
+            </div>
+          </div>
+          <div class="ba__slide" data-slide hidden>
+            <div class="ba__images">
+              <figure class="ba__box">
+                <img src="../../assets/images/projekty/4f-decyzja-2-2-przed.jpg?v=3" alt="4F app before the change – BLIK and digital wallets upfront" width="594" height="560" loading="lazy">
+                <figcaption class="ba__label">Before</figcaption>
+                <button type="button" class="ba__arrow ba__arrow--prev" data-prev aria-label="Previous change"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6L9 12L15 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              </figure>
+              <figure class="ba__box">
+                <img src="../../assets/images/projekty/4f-decyzja-2-2-po.jpg?v=3" alt="4F app after the change – BLIK and digital wallets upfront" width="594" height="560" loading="lazy">
+                <figcaption class="ba__label">After</figcaption>
+                <button type="button" class="ba__arrow ba__arrow--next" data-next aria-label="Next change"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              </figure>
+            </div>
+            <div class="ba__content">
+              <div class="ba__text">
+                <p class="ba__eyebrow">Optimisation</p>
+                <h3 class="ba__title">BLIK and digital wallets upfront</h3>
+                <p class="ba__desc">Payment options reduced to the most popular ones</p>
+              </div>
+              <div class="ba__stepper" aria-label="Change 2 of 3"><span class="ba__step"></span><span class="ba__step is-active"></span><span class="ba__step"></span></div>
+            </div>
+          </div>
+          <div class="ba__slide" data-slide hidden>
+            <div class="ba__images">
+              <figure class="ba__box">
+                <img src="../../assets/images/projekty/4f-decyzja-2-3-przed.jpg?v=3" alt="4F app before the change – ability to pay for the cart after a failed payment" width="594" height="560" loading="lazy">
+                <figcaption class="ba__label">Before</figcaption>
+                <button type="button" class="ba__arrow ba__arrow--prev" data-prev aria-label="Previous change"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6L9 12L15 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              </figure>
+              <figure class="ba__box">
+                <img src="../../assets/images/projekty/4f-decyzja-2-3-po.jpg?v=3" alt="4F app after the change – ability to pay for the cart after a failed payment" width="594" height="560" loading="lazy">
+                <figcaption class="ba__label">After</figcaption>
+                <button type="button" class="ba__arrow ba__arrow--next" data-next aria-label="Next change"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              </figure>
+            </div>
+            <div class="ba__content">
+              <div class="ba__text">
+                <p class="ba__eyebrow">Implementation</p>
+                <h3 class="ba__title">Ability to pay for the cart after a failed payment</h3>
+                <p class="ba__desc">Design of native ways out of payment errors (recovery flow).</p>
+              </div>
+              <div class="ba__stepper" aria-label="Change 3 of 3"><span class="ba__step"></span><span class="ba__step"></span><span class="ba__step is-active"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ============ DECYZJA III (lista z grafiką pokazywaną po najechaniu) ============ -->
+    <section class="case-features" id="decyzja-3" aria-labelledby="decision-3-title">
+      <div class="container case-features__inner">
+        <div class="case-features__top">
+          <p class="case-decision__eyebrow">Decision III</p>
+          <h2 id="decision-3-title" class="case-ba__heading">Account as the engagement hub</h2>
+        </div>
+        <ul class="features">
+          <li class="feature">
+            <div class="feature__media"><img src="../../assets/images/projekty/4f-decyzja-3-kalendarz.jpg?v=2" alt="Sports events calendar in the 4F app" width="200" height="200" loading="lazy"></div>
+            <div class="feature__text">
+              <p class="feature__label">Brand DNA showcased in the app</p>
+              <h3 class="feature__title">A sports events calendar <span class="feature__muted">combined with special campaigns</span></h3>
+            </div>
+          </li>
+          <li class="feature">
+            <div class="feature__media"><img src="../../assets/images/projekty/4f-decyzja-3-awatar.svg" alt="4F avatar on the loyalty card" width="200" height="200" loading="lazy"></div>
+            <div class="feature__text">
+              <p class="feature__label">A foundation for gamification</p>
+              <h3 class="feature__title">Loyalty card personalisation<span class="feature__muted"> and the option to add an avatar</span></h3>
+            </div>
+          </li>
+          <li class="feature">
+            <div class="feature__media"><img src="../../assets/images/projekty/4f-decyzja-3-gra.jpg?v=3" alt="Ski Jumping Contest game in the 4F app" width="200" height="200" loading="lazy"></div>
+            <div class="feature__text">
+              <p class="feature__label">Supporting engagement</p>
+              <h3 class="feature__title"><span class="feature__muted">Dedicated</span> in-app games<span class="feature__muted"> (e.g. the Ski Jumping Contest game converting scores into programme points).</span></h3>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <!-- ============ TRADE-OFF ============ -->
+    <section class="case-tradeoff" id="trade-off" aria-labelledby="tradeoff-title">
+      <div class="container case-tradeoff__inner">
+        <h2 id="tradeoff-title" class="case-ba__heading">Trade-off</h2>
+        <div class="tradeoff">
+          <div class="data-tile data-tile--main">
+            <div class="data-tile__head">
+              <p class="data-tile__label data-tile__label--accent">Trade-off</p>
+              <img src="../../assets/icons/4f/box.svg" alt="" width="24" height="24">
+            </div>
+            <p class="data-tile__lead">We put the PO’s business goals ahead of the customer support team’s priority. The help centre moved lower in the account structure so that key features could be shown first.</p>
+          </div>
+          <div class="data-tile data-tile--side">
+            <div class="data-tile__head">
+              <p class="data-tile__label">How did I solve it?</p>
+              <img src="../../assets/icons/4f/zarowka.svg" alt="" width="24" height="24">
+            </div>
+            <p class="data-tile__text">To minimise the inconvenience, I added contextual explanations in key areas of the app and moved the support centre to the home screen.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ============ WYNIKI ============ -->
+    <section class="case-results case-results--4f" id="wyniki" aria-labelledby="results-title">
+      <div class="container case-results__inner">
+        <h2 id="results-title" class="case-ba__heading">Results after the changes</h2>
+        <div class="case-results__body">
+          <div class="case-results__media">
+            <img src="../../assets/images/projekty/4f-wyniki.jpg?v=2" alt="4F Team programme screen in the 4F app" width="524" height="781" loading="lazy">
+          </div>
+          <div class="case-results__content">
+            <p class="case-results__lead">Results were tracked from the launch of the 4F Team programme (April 2025) until the end of the year.</p>
+            <ul class="results">
+              <li class="result">
+                <span class="result__value">+50%</span>
+                <p class="result__desc"><strong>Sales revenue</strong> in the mobile app since the start of the year (compared to the previous year)</p>
+              </li>
+              <li class="result">
+                <span class="result__value">NPS 9.37/10</span>
+                <p class="result__desc">From a sample of <strong>32k responses</strong> after the changes</p>
+              </li>
+              <li class="result">
+                <span class="result__value">1 047 565</span>
+                <p class="result__desc"><strong>New 4F Team members</strong> since launch – 70% made a purchase within 2 weeks of joining and 1/3 came back for more purchases in the app</p>
+              </li>
+              <li class="result">
+                <span class="result__value">365M</span>
+                <p class="result__desc"><strong>Points earned</strong> in the 4F Team programme</p>
+              </li>
+              <li class="result">
+                <span class="result__value">5.3M</span>
+                <p class="result__desc"><strong>Discount coupons generated</strong> for 4F Team members</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ============ REFLEKSJA ============ -->
+    <section class="case-reflection case-reflection--4f" id="refleksja" aria-labelledby="reflection-title">
+      <div class="container case-reflection__inner">
+        <img class="case-reflection__photo" src="../../assets/images/aleksandra-kuta.jpg?v=3" alt="Aleksandra Kuta" width="120" height="120" loading="lazy">
+        <div class="case-reflection__text">
+          <h2 id="reflection-title" class="case-reflection__eyebrow">Reflection</h2>
+          <blockquote class="case-reflection__quote"><span class="case-reflection__muted">“The key was</span> reconciling conflicting interests and consciously managing design debt. <span class="case-reflection__muted">Not every discussion needs to be won,</span> it’s better to find a flexible alternative.”</blockquote>
+        </div>
+      </div>
+    </section>
+    <!-- ============ PRZETESTUJ ROZWIĄZANIE (30.11: web 3449:15099 – kompozycja z okręgami, mobile 3449:11694 – kafle przewijane w bok) ============ -->
+    <section class="case-footer case-footer--4f" id="linki" aria-labelledby="footer-title">
+      <div class="container case-footer__inner">
+        <div class="case-footer__heading">
+          <p class="case-footer__eyebrow">Download the app</p>
+          <h2 id="footer-title" class="case-footer__title">Try the solution</h2>
+        </div>
+        <div class="case-footer__stage">
+          <svg class="case-footer__rings" width="630" height="480" viewBox="0 0 630 480" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="ring-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.48"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+            </defs>
+            <circle cx="315" cy="240" r="239.78" stroke="url(#ring-fade)" stroke-width="0.444"/>
+            <circle cx="315" cy="240" r="161.78" stroke="url(#ring-fade)" stroke-width="0.45"/>
+          </svg>
+          <ul class="ratings">
+            <li class="ratings__item ratings__item--apple">
+              <a class="rating" href="https://apps.apple.com/pl/app/4f-moda-sportowa-online/id1506172866?l=pl" target="_blank" rel="noopener">
+                <span class="rating__outline" aria-hidden="true"><i class="rating__line rating__line--top"></i><i class="rating__line rating__line--right"></i><i class="rating__line rating__line--left"></i><i class="rating__line rating__line--bottom"></i></span>
+                <span class="rating__icon"><img src="../../assets/icons/4f/app-store.svg" alt="" width="24" height="22"></span>
+                <span class="rating__data">
+                  <span class="rating__value">4,1</span>
+                  <span class="rating__label">App Store rating (436 ratings)</span>
+                </span>
+              </a>
+            </li>
+            <li class="ratings__item ratings__item--google">
+              <a class="rating" href="https://play.google.com/store/apps/details?id=pl.com.fourf.ecommerce" target="_blank" rel="noopener">
+                <span class="rating__outline" aria-hidden="true"><i class="rating__line rating__line--top"></i><i class="rating__line rating__line--right"></i><i class="rating__line rating__line--left"></i><i class="rating__line rating__line--bottom"></i></span>
+                <span class="rating__icon"><img src="../../assets/icons/4f/google-play.svg" alt="" width="24" height="24"></span>
+                <span class="rating__data">
+                  <span class="rating__value">4,8</span>
+                  <span class="rating__label">Google Play rating (6.62k ratings)</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <!-- ============ ODKRYJ WIĘCEJ (inne projekty; na razie bez linków) ============ -->
+    <section class="case-more" id="odkryj-wiecej" aria-labelledby="more-title">
+      <!-- Przycisk „do góry”: wyśrodkowany na górnej krawędzi sekcji; napis po okręgu się obraca, strzałka lekko podskakuje (js/main.js – płynny powrót na górę) -->
+      <a href="#top" class="up-btn" data-scroll-top aria-label="I think I’ve gone too far, let’s go back! Scroll to the top of the page">
+        <img class="up-btn__ring" src="../../assets/icons/4f/up-ring.svg" alt="" width="108" height="108">
+        <svg class="up-btn__arrow" width="42" height="42" viewBox="0 0 42 42" fill="none" aria-hidden="true"><path d="M20.8635 8.69336V33.0343M10.4316 19.1252L20.8635 8.69336L31.2953 19.1252" stroke="currentColor" stroke-width="3.47727" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <div class="container case-more__inner">
+        <h2 id="more-title" class="case-more__title">Discover more</h2>
+        <!-- 30.11: karty wg Figmy 3449:10939 – czas czytania na zdjęciu, tagi; każda strona pokazuje 3 pozostałe projekty -->
+        <ul class="more-list">
+          <li class="more">
+            <a class="more__link" href="ctrl.html">
+              <div class="more__media"><img src="../../assets/images/projekty/odkryj-ctrl-4f.jpg" alt="Vials with liquids in a black-and-white photo" width="373" height="329" loading="lazy"><span class="more__time">5 min read</span></div>
+              <ul class="more__tags" aria-label="Scope"><li>Product Discovery</li><li>IDI</li><li>Results</li><li>Reflection</li></ul>
+              <h3 class="more__title">From idea to... withdrawal: how to make a difficult decision based on data</h3>
+            </a>
+          </li>
+          <li class="more">
+            <a class="more__link" href="healthy-cities.html">
+              <div class="more__media"><img src="../../assets/images/projekty/odkryj-csr.jpg" alt="Healthy Cities app with a step counter on a phone screen" loading="lazy"><span class="more__time">8 min read</span></div>
+              <ul class="more__tags" aria-label="Scope"><li>CSR</li><li>Gamification</li><li>Workshops</li><li>Reflection</li></ul>
+              <h3 class="more__title">Strategic use of gamification in building user engagement</h3>
+            </a>
+          </li>
+          <li class="more">
+            <a class="more__link" href="warsztat-mvp.html">
+              <div class="more__media"><img src="../../assets/images/projekty/odkryj-warsztat.jpg" alt="Dom Ciepła logo on a red-orange background" width="373" height="329" loading="lazy"><span class="more__time">4 min read</span></div>
+              <ul class="more__tags more__tags--tight" aria-label="Scope"><li>Research</li><li>Workshop</li><li>Ownership</li><li>Decisions</li></ul>
+              <h3 class="more__title">Five hours that turned a vision into an MVP scope</h3>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <!-- ============ DRAWER „Case Study w pigułce” (web 3317:10635) – tylko web; na mobile osobna strona 4f-w-pigulce.html (3317:10602) ============ -->
+    <div class="drawer" id="pigulka" role="dialog" aria-modal="true" aria-labelledby="pill-title" hidden>
+      <div class="drawer__mask" data-drawer-close></div>
+      <div class="drawer__panel pill">
+        <div class="pill__scroll">
+          <div class="pill__head">
+            <div class="pill__heading">
+              <span class="pill__time">5 min read</span>
+              <p class="pill__meta">Senior Product Designer · Strategy · Omnichannel · Loyalty</p>
+              <h2 id="pill-title" class="pill__title">4F mobile app | From sales to a loyalty ecosystem</h2>
+            </div>
+            <button type="button" class="pill__close" data-drawer-close aria-label="Close and return to the case study"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M30 10L10 30M10 10L30 30" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+          <section class="pill__block" aria-labelledby="pill-challenge">
+            <h3 id="pill-challenge" class="pill__subtitle">Business challenge</h3>
+            <p class="pill__text">The app was selling, but it did not build long-term relationships with customers. An 87% cart abandonment rate and untapped loyalty potential in stores</p>
+          </section>
+          <section class="pill__tile" aria-labelledby="pill-findings">
+            <h3 id="pill-findings" class="pill__subtitle">3 key decisions</h3>
+            <ol class="findings">
+              <li class="finding"><h4 class="finding__title">4F TEAM</h4><p class="finding__desc">A loyalty programme based on points and benefits</p></li>
+              <li class="finding"><h4 class="finding__title">Checkout shortened from 4 to 2 steps</h4><p class="finding__desc">Fewer steps, BLIK upfront together with digital wallets</p></li>
+              <li class="finding"><h4 class="finding__title">Account as the relationship hub</h4><p class="finding__desc">Personalisation, gamification and omnichannel</p></li>
+            </ol>
+          </section>
+          <section class="pill__effects" aria-labelledby="pill-effects">
+            <h3 id="pill-effects" class="pill__subtitle pill__subtitle--decision">Business impact</h3>
+            <ul class="effects">
+              <li class="effect"><span class="effect__value">+50%</span><span class="effect__label">Year-on-year in-app sales revenue</span></li>
+              <li class="effect"><span class="effect__value">1.05M</span><span class="effect__label">New 4F TEAM members</span></li>
+              <li class="effect"><span class="effect__value">9,37/10</span><span class="effect__label">Based on 32k responses</span></li>
+            </ul>
+          </section>
+        </div>
+        <div class="pill__bar">
+          <button type="button" class="btn btn--cta pill__cta" data-drawer-close>Read the full case study (5 min read) <svg class="btn__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.05011 16.9498L16.9496 7.05027M11.2927 7.05027H16.9496V12.7071" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Zmiana języka (30.11, Figma 3483:9389 „zmień język”): web – modal na masce jak certyfikat Girls Code Fun,
+       mobile (≤720) – drawer wysuwany z dołu. „Zatwierdź” przy innym języku przechodzi na odpowiednik strony. -->
+  <dialog class="lang-modal" id="lang-dialog" aria-labelledby="lang-title" data-lang-current="en" data-href-pl="../../projekty/4f.html" data-href-en="4f.html">
+    <form class="lang-modal__panel" method="dialog">
+      <div class="lang-modal__head">
+        <h2 class="lang-modal__title" id="lang-title">Change language</h2>
+        <button class="lang-modal__close" type="button" data-lang-close aria-label="Close">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <fieldset class="lang-modal__options">
+        <legend class="lang-modal__legend">Choose language</legend>
+        <label class="lang-modal__option"><input type="radio" name="lang" value="pl"><svg class="lang-modal__box" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H19C19.5304 3 20.0391 3.21071 20.4142 3.58579C20.7893 3.96086 21 4.46957 21 5V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="lang-modal__check" d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>PL</label>
+        <label class="lang-modal__option"><input type="radio" name="lang" value="en" checked><svg class="lang-modal__box" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H19C19.5304 3 20.0391 3.21071 20.4142 3.58579C20.7893 3.96086 21 4.46957 21 5V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="lang-modal__check" d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>EN</label>
+      </fieldset>
+      <button class="lang-modal__submit" type="submit">Confirm</button>
+    </form>
+  </dialog>
+
+  <script src="../../js/main.js?v=109"></script>
+</body>
+</html>

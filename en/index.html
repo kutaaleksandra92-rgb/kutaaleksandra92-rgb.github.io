@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aleksandra Kuta – Senior Product Designer</title>
+  <meta name="description" content="Portfolio of Aleksandra Kuta – Senior Product Designer and Team Leader. 10+ years of experience, 50+ projects.">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+
+  <!-- Fonty Aspekta hostowane lokalnie (24.11) – 400 tekst, 500 nagłówki -->
+  <link rel="preload" href="../assets/fonts/Aspekta-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/Aspekta-500.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="../css/style.css?v=109">
+  <!-- Efekt pojawiania się treści (wariant C, 24.11): klasa przed pierwszym malowaniem – bez mignięcia. Gdy main.js się nie wczyta, po 3 s treść pokazuje się bez efektu. -->
+  <script>
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+      document.documentElement.classList.add('reveal');
+      setTimeout(function () { if (!window.__revealReady) document.documentElement.classList.remove('reveal'); }, 3000);
+    }
+  </script>
+</head>
+<body class="page-home" data-reveal-page>
+
+  <!-- ============ NAWIGACJA (26.11 – web 3426:5195, mobile 3445:7811, menu mobile 3445:8281) ============ -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a href="index.html" class="nav__logo" aria-label="Home page">
+        <img src="../assets/icons/logo.svg" alt="" width="44" height="44">
+      </a>
+
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+        <img src="../assets/icons/sg/menu.svg" alt="" width="24" height="24">
+      </button>
+
+      <div class="nav__menu" id="nav-menu">
+        <!-- tylko menu mobilne: logo i zamknięcie -->
+        <div class="nav__menu-top">
+          <img src="../assets/icons/logo.svg" alt="" width="44" height="44">
+          <button class="nav__close" type="button" data-nav-close aria-label="Close menu">
+            <img src="../assets/icons/sg/close.svg" alt="" width="24" height="24">
+          </button>
+        </div>
+        <div class="nav__links">
+          <a href="doswiadczenie.html" class="nav__link">Experience &amp; CV<img class="nav__chevron" src="../assets/icons/sg/chevron.svg" alt="" width="24" height="24"></a>
+          <a href="rozwoj.html" class="nav__link">Growth &amp; training<img class="nav__chevron" src="../assets/icons/sg/chevron.svg" alt="" width="24" height="24"></a>
+        </div>
+        <div class="nav__cta-wrap">
+          <a href="#projekty" class="btn btn--cta nav__cta">
+            Selected projects
+            <img src="../assets/icons/sg/arrow-thin.svg" alt="" width="24" height="24">
+          </a>
+        </div>
+      </div>
+      <button class="nav__lang" type="button" data-lang-open aria-haspopup="dialog" aria-controls="lang-dialog"><img src="../assets/icons/sg/world.svg" alt="Language version:" width="24" height="24">EN</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ HEADER / HERO ============ -->
+    <section class="hero" aria-labelledby="hero-title"
+      data-hero-trail="assets/images/hero/hero-4f.jpg?v=3 assets/images/hero/hero-ctrl.jpg?v=2 assets/images/hero/hero-hc.jpg?v=2 assets/images/hero/hero-esa.jpg?v=2 assets/images/hero/hero-warsztat.jpg">
+      <!-- Miniatury projektów podążające za kursorem (tylko web z myszą) – lista obrazów w data-hero-trail -->
+      <div class="hero__trail" aria-hidden="true"></div>
+      <div class="hero__content container">
+        <ul class="hero__tags" aria-label="In short">
+          <li>10+ years of experience</li>
+          <li>50+ projects</li>
+          <li>Mentoring &amp; Leadership</li>
+          <li>B2B collaboration</li>
+        </ul>
+
+        <h1 id="hero-title" class="hero__title">
+          I make decisions that shape the growth of digital products and the&nbsp;user experience
+        </h1>
+      </div>
+    </section>
+
+    <!-- ============ WYBRANE PROJEKTY (26.11 – web 3426:5206, mobile 3445:8928…9077) ============ -->
+    <section class="projects" id="projekty" aria-labelledby="projects-title">
+      <div class="container projects__inner">
+        <div class="section-head">
+          <h2 id="projects-title" class="section-head__title">Selected projects</h2>
+          <p class="section-head__lead">Projects where I was responsible for the design process, decisions or the user experience</p>
+        </div>
+
+        <!-- Projekt 1: 4F (duży kafel + tekst z prawej; mobile: tytuł, tekst, zdjęcie) -->
+        <div class="projects__feature projects__feature--4f">
+          <div class="project project--featured">
+            <a href="projekty/4f.html" class="project__media" aria-label="4F mobile app – case study in a nutshell" data-drawer-open="pigulka-4f" aria-haspopup="dialog">
+              <picture>
+                <source media="(max-width: 720px)" srcset="../assets/images/projekty/projekt-4f-mobile.jpg">
+                <img src="../assets/images/projekty/projekt-4f.jpg?v=2" alt="4F mobile app on a phone screen" width="758" height="392" loading="lazy">
+              </picture>
+              <img class="project__logo" src="../assets/icons/logo-4f-kafel.svg" alt="" width="64" height="64">
+              <span class="project__time">5 min read</span>
+            </a>
+            <div class="project__body">
+              <ul class="meta" aria-label="Scope">
+                <li>Redesign</li>
+                <li>Decisions</li>
+                <li>Results</li>
+                <li>Reflection</li>
+              </ul>
+              <h3 class="project__title">4F mobile app. Evolving from a sales channel into a loyalty ecosystem</h3>
+            </div>
+          </div>
+          <p class="projects__note"><span class="projects__note-muted">The mobile app generated sales, but</span> did not build a long-term relationship with the customer</p>
+        </div>
+
+        <div class="projects__row">
+          <!-- Projekt 2: CTRL+ -->
+          <div class="project project--small">
+            <a href="projekty/ctrl.html" class="project__media" aria-label="CTRL+ – case study in a nutshell" data-drawer-open="pigulka-ctrl" aria-haspopup="dialog">
+              <picture>
+                <source media="(max-width: 720px)" srcset="../assets/images/projekty/projekt-ctrl-mobile.jpg">
+                <img src="../assets/images/projekty/projekt-ctrl.jpg?v=3" alt="Glass vials with liquid in a black-and-white photo" width="435" height="329" loading="lazy">
+              </picture>
+              <span class="project__time">5 min read</span>
+            </a>
+            <div class="project__body">
+              <ul class="meta" aria-label="Scope">
+                <li>Product Discovery</li>
+                <li>IDI</li>
+                <li>Results</li>
+                <li>Reflection</li>
+              </ul>
+              <h3 class="project__title">From idea to... withdrawal: how to make a difficult decision based on data</h3>
+            </div>
+          </div>
+
+          <!-- Projekt 3: Healthy Cities (Mobile Trends Awards) -->
+          <div class="project project--large">
+            <a href="projekty/healthy-cities.html" class="project__media" aria-label="Healthy Cities – case study in a nutshell" data-drawer-open="pigulka-hc" aria-haspopup="dialog">
+              <picture>
+                <source media="(max-width: 720px)" srcset="../assets/images/projekty/projekt-mta-mobile.jpg">
+                <img src="../assets/images/projekty/projekt-mta.jpg?v=3" alt="LUX MED app screen with a step challenge" width="685" height="392" loading="lazy">
+              </picture>
+              <span class="project__time">8 min read</span>
+            </a>
+            <div class="project__body">
+              <ul class="meta" aria-label="Scope">
+                <li>CSR</li>
+                <li>Gamification</li>
+                <li>Workshops</li>
+                <li>Reflection</li>
+              </ul>
+              <h3 class="project__title">Mobile Trends Awards 2025 for the strategic use of gamification in building user engagement</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Projekt 4: Warsztat strategiczny -->
+        <div class="projects__feature projects__feature--ws">
+          <div class="project project--featured">
+            <a href="projekty/warsztat-mvp.html" class="project__media" aria-label="Strategic workshop – case study in a nutshell" data-drawer-open="pigulka-ws" aria-haspopup="dialog">
+              <picture>
+                <source media="(max-width: 720px)" srcset="../assets/images/projekty/projekt-warsztat-mobile.jpg">
+                <img src="../assets/images/projekty/projekt-warsztat.jpg" alt="Dom Ciepła logo on a red-orange background" width="758" height="392" loading="lazy">
+              </picture>
+              <span class="project__time">4 min read</span>
+            </a>
+            <div class="project__body">
+              <ul class="meta" aria-label="Scope">
+                <li>Research</li>
+                <li>Workshop</li>
+                <li>Ownership</li>
+                <li>Decisions</li>
+              </ul>
+              <h3 class="project__title">Five hours that turned a vision into an MVP scope</h3>
+            </div>
+          </div>
+          <p class="projects__note">The client had strategic foundations – research, a brand and a&nbsp;product vision – but lacked a plan, a functional scope and a&nbsp;structured backlog that would allow them to move into delivery.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ŚRODOWISKO PRACY (26.11 – web 3426:5256, mobile 3445:9549) ============ -->
+    <section class="stack" aria-labelledby="stack-title">
+      <div class="container">
+        <h2 id="stack-title" class="stack__title">Work environment</h2>
+      </div>
+      <ul class="stack__list">
+          <li class="stack__item">
+            <span class="stack__label"><span class="stack__name">Miro</span><ul class="stack__tags" aria-label="Use"><li>[ Workshops</li><li>Research</li><li>Planning ]</li></ul></span>
+            <img class="stack__icon" src="../assets/icons/narzedzia/lista/miro.svg" alt="" width="24" height="24">
+          </li>
+          <li class="stack__item">
+            <span class="stack__label"><span class="stack__name">Claude</span><ul class="stack__tags" aria-label="Use"><li>[ Design</li><li>Review</li><li>Documentation ]</li></ul></span>
+            <img class="stack__icon" src="../assets/icons/narzedzia/lista/claude.svg" alt="" width="24" height="25">
+          </li>
+          <li class="stack__item">
+            <span class="stack__label"><span class="stack__name">Slack</span><ul class="stack__tags" aria-label="Use"><li>[ Communication</li><li>Collaboration ]</li></ul></span>
+            <img class="stack__icon" src="../assets/icons/narzedzia/lista/slack.svg" alt="" width="24" height="24">
+          </li>
+          <li class="stack__item">
+            <span class="stack__label"><span class="stack__name">Jira</span><ul class="stack__tags" aria-label="Use"><li>[ Backlog</li><li>Collaboration</li><li>Planning ]</li></ul></span>
+            <img class="stack__icon" src="../assets/icons/narzedzia/lista/jira.svg" alt="" width="24" height="24">
+          </li>
+          <li class="stack__item">
+            <span class="stack__label"><span class="stack__name">Figma</span><ul class="stack__tags" aria-label="Use"><li>[ UX/UI</li><li>Design system</li><li>Documentation ]</li></ul></span>
+            <img class="stack__icon" src="../assets/icons/narzedzia/lista/figma.svg" alt="" width="17" height="24">
+          </li>
+          <li class="stack__item">
+            <span class="stack__label"><span class="stack__name">Azure DevOps</span><ul class="stack__tags" aria-label="Use"><li>[ Backlog</li><li>Collaboration</li><li>Planning ]</li></ul></span>
+            <img class="stack__icon" src="../assets/icons/narzedzia/lista/azure-devops.svg" alt="" width="24" height="24">
+          </li>
+          <li class="stack__item">
+            <span class="stack__label"><span class="stack__name">Adobe Creative Cloud</span><ul class="stack__tags" aria-label="Use"><li>[ Marketing materials ]</li></ul></span>
+            <img class="stack__icon" src="../assets/icons/narzedzia/lista/adobe.svg" alt="" width="24" height="18">
+          </li>
+      </ul>
+    </section>
+
+    <!-- 30.11: drawer 4F w nowym designie (Figma 3449:12104) – klasa page-4f na drawerze przenosi style z case study 4F -->
+    <!-- ============ DRAWERY „Case Study w pigułce” (web; klik w zdjęcie projektu – js/main.js [data-drawer-open]; na mobile zdjęcie prowadzi do pełnego case study) ============ -->
+    <!-- 4F – treść z projekty/4f.html -->
+    <div class="drawer page-4f" id="pigulka-4f" role="dialog" aria-modal="true" aria-labelledby="pill-title-4f" hidden>
+      <div class="drawer__mask" data-drawer-close></div>
+      <div class="drawer__panel pill">
+        <div class="pill__scroll">
+          <div class="pill__head">
+            <div class="pill__heading">
+              <span class="pill__time">5 min read</span>
+              <p class="pill__meta">Senior Product Designer · Strategy · Omnichannel · Loyalty</p>
+              <h2 id="pill-title-4f" class="pill__title">4F mobile app | From sales to a loyalty ecosystem</h2>
+            </div>
+            <button type="button" class="pill__close" data-drawer-close aria-label="Close"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M30 10L10 30M10 10L30 30" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+          <section class="pill__block" aria-labelledby="pill-challenge-4f">
+            <h3 id="pill-challenge-4f" class="pill__subtitle">Business challenge</h3>
+            <p class="pill__text">The app was selling, but it did not build long-term relationships with customers. An 87% cart abandonment rate and untapped loyalty potential in stores</p>
+          </section>
+          <section class="pill__tile" aria-labelledby="pill-findings-4f">
+            <h3 id="pill-findings-4f" class="pill__subtitle">3 key decisions</h3>
+            <ol class="findings">
+              <li class="finding"><h4 class="finding__title">4F TEAM</h4><p class="finding__desc">A loyalty programme based on points and benefits</p></li>
+              <li class="finding"><h4 class="finding__title">Checkout shortened from 4 to 2 steps</h4><p class="finding__desc">Fewer steps, BLIK upfront together with digital wallets</p></li>
+              <li class="finding"><h4 class="finding__title">Account as the relationship hub</h4><p class="finding__desc">Personalisation, gamification and omnichannel</p></li>
+            </ol>
+          </section>
+          <section class="pill__effects" aria-labelledby="pill-effects-4f">
+            <h3 id="pill-effects-4f" class="pill__subtitle pill__subtitle--decision">Business impact</h3>
+            <ul class="effects">
+              <li class="effect"><span class="effect__value">+50%</span><span class="effect__label">Year-on-year in-app sales revenue</span></li>
+              <li class="effect"><span class="effect__value">1.05M</span><span class="effect__label">New 4F TEAM members</span></li>
+              <li class="effect"><span class="effect__value">9,37/10</span><span class="effect__label">Based on 32k responses</span></li>
+            </ul>
+          </section>
+        </div>
+        <div class="pill__bar">
+          <a href="projekty/4f.html" class="btn btn--cta pill__cta">Read the full case study (5 min read) <svg class="btn__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.05011 16.9498L16.9496 7.05027M11.2927 7.05027H16.9496V12.7071" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTRL+ – treść z projekty/ctrl.html -->
+    <div class="drawer" id="pigulka-ctrl" role="dialog" aria-modal="true" aria-labelledby="pill-title-ctrl" hidden>
+      <div class="drawer__mask" data-drawer-close></div>
+      <div class="drawer__panel pill">
+        <div class="pill__scroll">
+          <div class="pill__head">
+            <div class="pill__heading">
+              <p class="pill__meta">Product Designer · Discovery · 18 IDIs</p>
+              <h2 id="pill-title-ctrl" class="pill__title">CTRL+ | Product discovery for a new product</h2>
+            </div>
+            <button type="button" class="pill__close" data-drawer-close aria-label="Close"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M30 10L10 30M10 10L30 30" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+          <section class="pill__block" aria-labelledby="pill-challenge-ctrl">
+            <h3 id="pill-challenge-ctrl" class="pill__subtitle">Business challenge</h3>
+            <p class="pill__text">A food brand was planning to enter the personalised supplements market. Discovery was meant to verify the business potential and whether the investment made sense.</p>
+          </section>
+          <section class="pill__tile" aria-labelledby="pill-findings-ctrl">
+            <h3 id="pill-findings-ctrl" class="pill__subtitle">3 key findings</h3>
+            <ol class="findings">
+              <li class="finding"><h4 class="finding__title">Need ≠ readiness to buy</h4><p class="finding__desc">15 out of 18 participants saw value in personalisation, but trust in the brand and medical credibility were the barrier.</p></li>
+              <li class="finding"><h4 class="finding__title">No real competitive advantage</h4><p class="finding__desc">The planned features were already standard among competitors.</p></li>
+              <li class="finding"><h4 class="finding__title">An unprofitable entry model</h4><p class="finding__desc">The project required an expensive build of an entire ecosystem: technology, medical expertise and marketing.</p></li>
+            </ol>
+          </section>
+          <section class="pill__decision" aria-labelledby="pill-decision-ctrl">
+            <h3 id="pill-decision-ctrl" class="pill__subtitle pill__subtitle--decision">Business decision</h3>
+            <p class="pill__decision-text"><span class="pill__decision-lead">Stopping the project before the UI/DEV phase</span><br>Instead of investing in a product with unproven potential, the company avoided a costly implementation and could redirect its budget to other initiatives.</p>
+          </section>
+        </div>
+        <div class="pill__bar">
+          <a href="projekty/ctrl.html" class="btn btn--cta pill__cta">Read the full case study <svg class="btn__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.05011 16.9498L16.9496 7.05027M11.2927 7.05027H16.9496V12.7071" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Healthy Cities – PLACEHOLDER (treść w przygotowaniu) -->
+    <div class="drawer" id="pigulka-hc" role="dialog" aria-modal="true" aria-labelledby="pill-title-hc" hidden>
+      <div class="drawer__mask" data-drawer-close></div>
+      <div class="drawer__panel pill">
+        <div class="pill__scroll">
+          <div class="pill__head">
+            <div class="pill__heading">
+              <p class="pill__meta">[Role] · [Scope] · [Methods]</p>
+              <h2 id="pill-title-hc" class="pill__title">Healthy Cities | [Case study title]</h2>
+            </div>
+            <button type="button" class="pill__close" data-drawer-close aria-label="Close"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M30 10L10 30M10 10L30 30" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+          <section class="pill__block" aria-labelledby="pill-challenge-hc">
+            <h3 id="pill-challenge-hc" class="pill__subtitle">Business challenge</h3>
+            <p class="pill__text">[Placeholder] Description of the business challenge – content in progress.</p>
+          </section>
+          <section class="pill__tile" aria-labelledby="pill-findings-hc">
+            <h3 id="pill-findings-hc" class="pill__subtitle">3 key [findings / decisions]</h3>
+            <ol class="findings">
+              <li class="finding"><h4 class="finding__title">[Point 1]</h4><p class="finding__desc">[Placeholder] Short description – content in progress.</p></li>
+              <li class="finding"><h4 class="finding__title">[Point 2]</h4><p class="finding__desc">[Placeholder] Short description – content in progress.</p></li>
+              <li class="finding"><h4 class="finding__title">[Point 3]</h4><p class="finding__desc">[Placeholder] Short description – content in progress.</p></li>
+            </ol>
+          </section>
+          <section class="pill__decision" aria-labelledby="pill-decision-hc">
+            <h3 id="pill-decision-hc" class="pill__subtitle pill__subtitle--decision">[Impact / decision]</h3>
+            <p class="pill__decision-text"><span class="pill__decision-lead">[Placeholder] Key result</span><br>Content in progress.</p>
+          </section>
+        </div>
+        <div class="pill__bar">
+          <a href="projekty/healthy-cities.html" class="btn btn--cta pill__cta">Read the full case study <svg class="btn__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.05011 16.9498L16.9496 7.05027M11.2927 7.05027H16.9496V12.7071" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <!-- ============ DRAWER Warsztat – kopia z projekty/warsztat-mvp.html (przy zmianach treści aktualizować oba miejsca + warsztat-mvp-w-pigulce.html) ============ -->
+    <div class="drawer" id="pigulka-ws" role="dialog" aria-modal="true" aria-labelledby="pill-title-ws" hidden>
+      <div class="drawer__mask" data-drawer-close></div>
+      <div class="drawer__panel pill">
+        <div class="pill__scroll">
+          <div class="pill__head">
+            <div class="pill__heading">
+              <p class="pill__meta">Facilitation · Discovery &amp; Define · 5 h · 11 people</p>
+              <h2 id="pill-title-ws" class="pill__title">Strategic workshop | From vision to MVP scope</h2>
+            </div>
+            <button type="button" class="pill__close" data-drawer-close aria-label="Close"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M30 10L10 30M10 10L30 30" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+          <section class="pill__block" aria-labelledby="pill-challenge-ws">
+            <h3 id="pill-challenge-ws" class="pill__subtitle">Problem</h3>
+            <p class="pill__text">The client had research, a brand and a vision, but no scope. Without it, there was no estimate and no start of work.</p>
+          </section>
+          <section class="pill__tile" aria-labelledby="pill-findings-ws">
+            <h3 id="pill-findings-ws" class="pill__subtitle">What I did</h3>
+            <ol class="findings">
+              <li class="finding"><h4 class="finding__title">Benchmarks pinned to fears</h4><p class="finding__desc">Market examples presented through research insights rather than aesthetics.</p></li>
+              <li class="finding"><h4 class="finding__title">A Service Blueprint instead of a feature list</h4><p class="finding__desc">The question “who will handle this?” separated the MVP from wishes.</p></li>
+              <li class="finding"><h4 class="finding__title">Delivery team at the table</h4><p class="finding__desc">Backend, frontend and QA checked feasibility while decisions were being made.</p></li>
+            </ol>
+          </section>
+          <section class="pill__effects" aria-labelledby="pill-effects-ws">
+            <h3 id="pill-effects-ws" class="pill__subtitle pill__subtitle--decision">Outcome</h3>
+            <ul class="effects">
+              <li class="effect"><span class="effect__value">135</span><span class="effect__label">Requirements in the specification based on workshop agreements</span></li>
+              <li class="effect"><span class="effect__value">7 phases</span><span class="effect__label">of the Service Blueprint and 7 portal pillars</span></li>
+              <li class="effect"><span class="effect__value">&lt; 11 wks</span><span class="effect__label">To the first working version</span></li>
+            </ul>
+          </section>
+        </div>
+        <div class="pill__bar">
+          <a href="projekty/warsztat-mvp.html" class="btn btn--cta pill__cta">Read the full case study (approx. 4 min) <svg class="btn__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.05011 16.9498L16.9496 7.05027M11.2927 7.05027H16.9496V12.7071" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ============ STOPKA (26.11 – web 3426:5273, mobile 3445:9717) ============ -->
+  <footer class="home-footer">
+    <div class="container home-footer__inner">
+      <p class="home-footer__tag"><span class="home-footer__dot" aria-hidden="true"></span>Senior Product Designer</p>
+      <div class="home-footer__main">
+        <p class="home-footer__title">Thank you for your time – feel free to get in touch</p>
+        <a href="https://www.linkedin.com/in/aleksandrakuta92" class="home-footer__cta" target="_blank" rel="noopener">
+          <img src="../assets/icons/sg/linkedin.svg" alt="" width="20" height="20">
+          Get in touch on LinkedIn
+          <img src="../assets/icons/sg/arrow.svg" alt="" width="24" height="24">
+        </a>
+      </div>
+      <div class="home-footer__bottom">
+        <a class="home-footer__contact" href="mailto:kuta.aleksandra92@gmail.com">kuta.aleksandra92@gmail.com</a>
+        <p class="home-footer__copy">© 2026 Aleksandra Kuta</p>
+        <a class="home-footer__contact home-footer__contact--end" href="tel:+48535831500">PL: +48 535 831 500</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ BANER „Portfolio w skrócie” (26.11 – web 3442:2766, mobile 3445:10039) – przyklejony do dołu ekranu.
+       Link do skróconego portfolio – DO UZUPEŁNIENIA (Ola podeśle); na razie przycisk nieaktywny. ============ -->
+  <aside class="sg-banner" aria-label="Portfolio at a glance">
+    <p class="sg-banner__text">No time to read? You will find a short overview of my projects under the button</p>
+    <a class="sg-banner__btn" role="link" aria-disabled="true" data-todo="link to the short portfolio">
+      <img src="../assets/icons/sg/pdf.svg" alt="" width="20" height="20">
+      Portfolio at a glance
+      <img src="../assets/icons/sg/arrow.svg" alt="" width="24" height="24">
+    </a>
+  </aside>
+
+  <!-- Zmiana języka (30.11, Figma 3483:9389 „zmień język”): web – modal na masce jak certyfikat Girls Code Fun,
+       mobile (≤720) – drawer wysuwany z dołu. „Zatwierdź” przy innym języku przechodzi na odpowiednik strony. -->
+  <dialog class="lang-modal" id="lang-dialog" aria-labelledby="lang-title" data-lang-current="en" data-href-pl="../index.html" data-href-en="index.html">
+    <form class="lang-modal__panel" method="dialog">
+      <div class="lang-modal__head">
+        <h2 class="lang-modal__title" id="lang-title">Change language</h2>
+        <button class="lang-modal__close" type="button" data-lang-close aria-label="Close">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <fieldset class="lang-modal__options">
+        <legend class="lang-modal__legend">Choose language</legend>
+        <label class="lang-modal__option"><input type="radio" name="lang" value="pl"><svg class="lang-modal__box" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H19C19.5304 3 20.0391 3.21071 20.4142 3.58579C20.7893 3.96086 21 4.46957 21 5V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="lang-modal__check" d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>PL</label>
+        <label class="lang-modal__option"><input type="radio" name="lang" value="en" checked><svg class="lang-modal__box" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H19C19.5304 3 20.0391 3.21071 20.4142 3.58579C20.7893 3.96086 21 4.46957 21 5V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="lang-modal__check" d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>EN</label>
+      </fieldset>
+      <button class="lang-modal__submit" type="submit">Confirm</button>
+    </form>
+  </dialog>
+
+  <script src="../js/main.js?v=109"></script>
+</body>
+</html>
