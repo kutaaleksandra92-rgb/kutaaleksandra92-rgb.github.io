@@ -35,6 +35,7 @@
   --color-button-secondary-bg: rgba(255, 255, 255, 0.05);
   --color-text-on-accent: #000000; /* czarny na #f05b3d – kontrast 6,4:1 */
   --color-accent-glow: rgba(240, 91, 61, 0.5);
+  --color-cta-bg: #146ef5; /* Figma color/button/cta/bg – przycisk w nawigacji głównej (30.11: na wszystkich stronach) */
 
   /* Typografia */
   --font-body: "Aspekta", system-ui, sans-serif; /* 24.11 (wcześniej Poppins) */
@@ -3213,6 +3214,7 @@ h1, h2, h3,
    dopóki Ola nie przeniesie na nie nowego wyglądu.
    Fonty: Figma „Aspekta 500/600/700” = tu --font-body z tą samą wagą (pliki o tej samej grubości).
    ========================================================================== */
+/* --color-cta-bg globalnie w :root (od 30.11 – nawigacja główna na wszystkich stronach) */
 .page-home {
   --color-cta-bg: #146ef5;          /* Figma color/button/cta/bg */
   --color-surface-2: #121212;       /* Figma color/background/secondary-bg */
@@ -3221,12 +3223,12 @@ h1, h2, h3,
 }
 
 /* ---------- Nawigacja (web 3426:5195) ---------- */
-:is(.page-home, .page-4f, .page-rozwoj) .nav { gap: var(--spacing-64); padding-block: var(--spacing-24); }
-:is(.page-home, .page-4f, .page-rozwoj) .nav__menu { gap: var(--spacing-64); }
-:is(.page-home, .page-4f, .page-rozwoj) .nav__menu-top, :is(.page-home, .page-4f, .page-rozwoj) .nav__chevron { display: none; }
-:is(.page-home, .page-4f, .page-rozwoj) .nav__links { display: flex; align-items: center; gap: var(--spacing-64); }
-:is(.page-home, .page-4f, .page-rozwoj) .nav__link { font-family: var(--font-body); font-weight: 500; font-size: var(--font-size-md); line-height: 28px; color: var(--color-text-secondary); }
-:is(.page-home, .page-4f, .page-rozwoj) .nav__cta {
+.site-header .nav { gap: var(--spacing-64); padding-block: var(--spacing-24); }
+.site-header .nav__menu { gap: var(--spacing-64); }
+.site-header .nav__menu-top, .site-header .nav__chevron { display: none; }
+.site-header .nav__links { display: flex; align-items: center; gap: var(--spacing-64); }
+.site-header .nav__link { font-family: var(--font-body); font-weight: 500; font-size: var(--font-size-md); line-height: 28px; color: var(--color-text-secondary); }
+.site-header .nav__cta {
   gap: 10px;
   padding: var(--spacing-8) var(--spacing-12);
   border-radius: var(--radius-4);
@@ -3236,7 +3238,7 @@ h1, h2, h3,
   font-size: var(--font-size-sm);
   line-height: 22px;
 }
-:is(.page-home, .page-4f, .page-rozwoj) .nav__cta img { width: 24px; height: 24px; }
+.site-header .nav__cta img { width: 24px; height: 24px; }
 
 /* ---------- Header (3426:5188) ---------- */
 .page-home .hero { padding-top: 107px; } /* treść wyśrodkowana jak w Figmie (środek na 437,5 px) */
@@ -3426,7 +3428,7 @@ html.has-drawer .sg-banner, html.has-nav-open .sg-banner { visibility: hidden; }
   .page-home .sg-banner__text { font-size: 20px; }
 }
 @media (max-width: 900px) {
-  :is(.page-home, .page-4f, .page-rozwoj) .nav, :is(.page-home, .page-4f, .page-rozwoj) .nav__menu, :is(.page-home, .page-4f, .page-rozwoj) .nav__links { gap: 32px; }
+  .site-header .nav, .site-header .nav__menu, .site-header .nav__links { gap: 32px; }
   .page-home .projects__feature--4f .projects__note,
   .page-home .projects__feature--ws .projects__note { padding-bottom: 0; }
 }
@@ -3436,8 +3438,8 @@ html.has-drawer .sg-banner, html.has-nav-open .sg-banner { visibility: hidden; }
   .page-home { --sg-banner-h: 144px; }
 
   /* Nawigacja + menu na cały ekran (3445:8281) */
-  :is(.page-home, .page-4f, .page-rozwoj) .nav.container { padding: var(--spacing-24) var(--spacing-16) var(--spacing-24) var(--spacing-24); }
-  :is(.page-home, .page-4f, .page-rozwoj) .nav__menu {
+  .site-header .nav.container { padding: var(--spacing-24) var(--spacing-16) var(--spacing-24) var(--spacing-24); }
+  .site-header .nav__menu {
     position: fixed;
     inset: 0;
     z-index: 100;
@@ -3450,13 +3452,13 @@ html.has-drawer .sg-banner, html.has-nav-open .sg-banner { visibility: hidden; }
     background: var(--color-bg-primary);
     overflow-y: auto;
   }
-  :is(.page-home, .page-4f, .page-rozwoj) .nav__menu.is-open { display: flex; }
-  :is(.page-home, .page-4f, .page-rozwoj) .nav__menu-top { display: flex; align-items: center; justify-content: space-between; }
-  :is(.page-home, .page-4f, .page-rozwoj) .nav__menu-top > img { width: 44px; height: 44px; }
-  :is(.page-home, .page-4f, .page-rozwoj) .nav__close { display: block; width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
-  :is(.page-home, .page-4f, .page-rozwoj) .nav__close img { width: 24px; height: 24px; }
-  :is(.page-home, .page-4f, .page-rozwoj) .nav__links { flex: 1 0 auto; flex-direction: column; align-items: stretch; gap: var(--spacing-8); }
-  :is(.page-home, .page-4f, .page-rozwoj) .nav__link {
+  .site-header .nav__menu.is-open { display: flex; }
+  .site-header .nav__menu-top { display: flex; align-items: center; justify-content: space-between; }
+  .site-header .nav__menu-top > img { width: 44px; height: 44px; }
+  .site-header .nav__close { display: block; width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+  .site-header .nav__close img { width: 24px; height: 24px; }
+  .site-header .nav__links { flex: 1 0 auto; flex-direction: column; align-items: stretch; gap: var(--spacing-8); }
+  .site-header .nav__link {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -3470,9 +3472,9 @@ html.has-drawer .sg-banner, html.has-nav-open .sg-banner { visibility: hidden; }
     text-transform: uppercase;
     color: var(--color-text-primary);
   }
-  :is(.page-home, .page-4f, .page-rozwoj) .nav__chevron { display: block; flex: none; width: 24px; height: 24px; }
-  :is(.page-home, .page-4f, .page-rozwoj) .nav__cta-wrap { padding-top: var(--spacing-24); border-top: 1px solid var(--color-border-subtle); }
-  :is(.page-home, .page-4f, .page-rozwoj) .nav__cta { margin-top: 0; }
+  .site-header .nav__chevron { display: block; flex: none; width: 24px; height: 24px; }
+  .site-header .nav__cta-wrap { padding-top: var(--spacing-24); border-top: 1px solid var(--color-border-subtle); }
+  .site-header .nav__cta { margin-top: 0; }
   html.has-nav-open, html.has-nav-open body { overflow: hidden; }
 
   /* Header (3445:8552) */
@@ -4069,4 +4071,27 @@ html.has-modal { overflow: hidden; }
   .page-rozwoj .course__desc { font-weight: 400; font-size: var(--font-size-sm); line-height: 22px; letter-spacing: 0; }
   .cert-modal__img { max-width: calc(100vw - 32px); max-height: calc(100dvh - 120px); }
   .cert-modal__close { width: 24px; height: 24px; bottom: calc(100% + var(--spacing-12)); }
+}
+
+/* ==========================================================================
+   Nawigacja główna – hover (30.11, prośba Oli). Tylko urządzenia z myszą; bez ruchu przy prefers-reduced-motion.
+   • linki: secondary → primary (0,2 s)
+   • „Wybrane projekty”: tło jaśnieje (#146ef5 → #3584f7), strzałka „przelatuje” – wylatuje w prawo-górę i wraca od lewego dołu (0,45 s)
+   ========================================================================== */
+@media (hover: hover) {
+  .site-header .nav__link { transition: color 0.2s ease; }
+  .site-header .nav__link:hover { color: var(--color-text-primary); }
+  .site-header .nav__cta { transition: background-color 0.2s ease; }
+  .site-header .nav__cta:hover { background-color: #3584f7; }
+  .site-header .nav__cta:hover img { animation: nav-cta-arrow 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+}
+@keyframes nav-cta-arrow {
+  0% { transform: none; opacity: 1; }
+  40% { transform: translate(10px, -10px); opacity: 0; }
+  41% { transform: translate(-10px, 10px); opacity: 0; }
+  100% { transform: none; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header .nav__link, .site-header .nav__cta { transition: none; }
+  .site-header .nav__cta:hover img { animation: none; }
 }

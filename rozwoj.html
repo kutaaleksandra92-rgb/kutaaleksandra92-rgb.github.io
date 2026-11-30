@@ -11,9 +11,16 @@
   <link rel="preload" href="assets/fonts/Aspekta-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/Aspekta-500.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="css/style.css?v=101">
+  <link rel="stylesheet" href="css/style.css?v=103">
+  <!-- Efekt pojawiania się treści jak na Stronie Głównej (wariant C) – klasa przed pierwszym malowaniem. Gdy main.js się nie wczyta, po 3 s treść pokazuje się bez efektu. -->
+  <script>
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+      document.documentElement.classList.add('reveal');
+      setTimeout(function () { if (!window.__revealReady) document.documentElement.classList.remove('reveal'); }, 3000);
+    }
+  </script>
 </head>
-<body class="page-rozwoj">
+<body class="page-rozwoj" data-reveal-page>
 
   <!-- ============ NAWIGACJA (30.11 – nowy design jak na SG: komponent „nav bar” 3443:7218 + wersja językowa; menu mobile na cały ekran) ============ -->
   <header class="site-header">
@@ -222,6 +229,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=101"></script>
+  <script src="js/main.js?v=103"></script>
 </body>
 </html>

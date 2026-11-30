@@ -128,30 +128,49 @@ if (caseNav) {
   update();
 }
 
-// Przycisk „do góry” – płynny powrót na górę strony (ease-in-out, czas zależny od odległości)
+// Płynne przewijanie (ease-in-out, czas zależny od odległości: 600–1600 ms); przerywane kółkiem / dotykiem / klawiszem
+const smoothScrollTo = (targetY) => {
+  const startY = window.scrollY;
+  const distance = targetY - startY;
+  if (Math.abs(distance) < 1) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    window.scrollTo(0, targetY);
+    return;
+  }
+  const duration = Math.min(1600, Math.max(600, Math.abs(distance) / 6)); // ok. 1,6 s z dołu strony 4F
+  const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  let start = null;
+  let cancelled = false;
+  const cancel = () => { cancelled = true; };
+  ['wheel', 'touchstart', 'keydown'].forEach((type) => window.addEventListener(type, cancel, { once: true, passive: true }));
+  const step = (now) => {
+    if (cancelled) return;
+    if (start === null) start = now;
+    const t = Math.min(1, (now - start) / duration);
+    window.scrollTo(0, Math.round(startY + distance * easeInOut(t)));
+    if (t < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+};
+
+// Przycisk „do góry” – płynny powrót na górę strony
 document.querySelectorAll('[data-scroll-top]').forEach((btn) => {
   btn.addEventListener('click', (event) => {
     event.preventDefault();
-    const startY = window.scrollY;
-    if (startY <= 0) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      window.scrollTo(0, 0);
-      return;
-    }
-    const duration = Math.min(1600, Math.max(600, startY / 6)); // ok. 1,6 s z dołu strony 4F
-    const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-    let start = null;
-    let cancelled = false;
-    const cancel = () => { cancelled = true; };
-    ['wheel', 'touchstart', 'keydown'].forEach((type) => window.addEventListener(type, cancel, { once: true, passive: true }));
-    const step = (now) => {
-      if (cancelled) return;
-      if (start === null) start = now;
-      const t = Math.min(1, (now - start) / duration);
-      window.scrollTo(0, Math.round(startY * (1 - easeInOut(t))));
-      if (t < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
+    smoothScrollTo(0);
+  });
+});
+
+// 30.11 (prośba Oli): na Stronie Głównej „Wybrane projekty” w nawigacji płynnie przewija do sekcji projektów
+// (ta sama krzywa co przycisk „do góry”); adres dostaje #projekty bez skoku. Na innych stronach link działa jak dotąd.
+document.querySelectorAll('a[href="#projekty"]').forEach((link) => {
+  const target = document.getElementById('projekty');
+  if (!target) return;
+  link.addEventListener('click', (event) => {
+    event.preventDefault();
+    if (history.pushState) history.pushState(null, '', '#projekty');
+    // menu mobilne zamyka się w swoim obsłudze kliknięcia – pozycję liczymy po zdjęciu blokady przewijania
+    requestAnimationFrame(() => smoothScrollTo(Math.round(target.getBoundingClientRect().top + window.scrollY)));
   });
 });
 
@@ -303,7 +322,7 @@ document.querySelectorAll('[data-hero-trail]').forEach((hero) => {
   hero.addEventListener('pointerleave', () => { last = null; });
 });
 
-/* Pojawianie się treści – wariant C „Rozmycie” (24.11). SG i (od 30.11) case study 4F – body[data-reveal-page].
+/* Pojawianie się treści – wariant C „Rozmycie” (24.11). SG i (od 30.11) case study 4F oraz Rozwój i szkolenia – body[data-reveal-page].
    html.reveal ustawia skrypt w <head> (bez prefers-reduced-motion).
    26.11: efekt w obie strony – element, który całkiem zniknie z ekranu, wraca do stanu ukrytego (bez animacji)
    i pojawia się ponownie, gdy znów wjedzie w widok (z dołu albo z góry). Elementy wchodzące razem
@@ -314,7 +333,12 @@ if (document.body.hasAttribute('data-reveal-page') && document.documentElement.c
      (np. przycisk „do góry”, pasek .case-nav). Na mobile karuzele przewijane w bok pojawiają się w całości
      (pojedyncze kafle poza ekranem w poziomie pojawiałyby się dopiero przy przesuwaniu). */
   const IS_MOBILE = window.matchMedia('(max-width: 720px)').matches;
-  const REVEAL_TARGETS = (document.body.classList.contains('page-4f') ? [
+  const REVEAL_TARGETS = (document.body.classList.contains('page-rozwoj') ? [
+    /* 30.11: Rozwój i szkolenia – header, każde szkolenie (zdjęcie, tagi + tytuł, opis z przyciskiem), stopka jak na SG */
+    '.page-hero__eyebrow', '.page-hero__title', '.page-hero .case-hero__media',
+    '.course__media', '.course__caption', '.course__info',
+    '.home-footer__tag', '.home-footer__title', '.home-footer__cta', '.home-footer__bottom',
+  ] : document.body.classList.contains('page-4f') ? [
     '.case-hero__heading', '.case-info', '.case-hero__media',
     '.case-intro__title', '.case-intro__media', '.case-intro__action',
     '.case-context__title', '.case-context__lead',

@@ -11,11 +11,11 @@
   <link rel="preload" href="assets/fonts/Aspekta-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/Aspekta-500.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="css/style.css?v=101">
+  <link rel="stylesheet" href="css/style.css?v=103">
 </head>
 <body>
 
-  <!-- ============ NAWIGACJA ============ -->
+  <!-- ============ NAWIGACJA (30.11 – nowa nawigacja główna jak na SG: komponent „nav bar” 3443:7218 + wersja językowa) ============ -->
   <header class="site-header">
     <nav class="nav container" aria-label="Główna nawigacja">
       <a href="index.html" class="nav__logo" aria-label="Strona główna">
@@ -23,16 +23,27 @@
       </a>
 
       <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Otwórz menu">
-        <img src="assets/icons/menu.svg" alt="" width="24" height="24">
+        <img src="assets/icons/sg/menu.svg" alt="" width="24" height="24">
       </button>
 
       <div class="nav__menu" id="nav-menu">
-        <a href="doswiadczenie.html" class="nav__link" aria-current="page">Doświadczenie i CV</a>
-        <a href="rozwoj.html" class="nav__link">Rozwój i szkolenia</a>
-        <a href="index.html#projekty" class="btn btn--cta">
-          Wybrane projekty
-          <img src="assets/icons/arrow-up-right.svg" alt="" width="24" height="24">
-        </a>
+        <!-- tylko menu mobilne: logo i zamknięcie -->
+        <div class="nav__menu-top">
+          <img src="assets/icons/logo.svg" alt="" width="44" height="44">
+          <button class="nav__close" type="button" data-nav-close aria-label="Zamknij menu">
+            <img src="assets/icons/sg/close.svg" alt="" width="24" height="24">
+          </button>
+        </div>
+        <div class="nav__links">
+          <a href="doswiadczenie.html" class="nav__link" aria-current="page">Doświadczenie i CV<img class="nav__chevron" src="assets/icons/sg/chevron.svg" alt="" width="24" height="24"></a>
+          <a href="rozwoj.html" class="nav__link">Rozwój i szkolenia<img class="nav__chevron" src="assets/icons/sg/chevron.svg" alt="" width="24" height="24"></a>
+        </div>
+        <div class="nav__cta-wrap">
+          <a href="index.html#projekty" class="btn btn--cta nav__cta">
+            Wybrane projekty
+            <img src="assets/icons/sg/arrow-thin.svg" alt="" width="24" height="24">
+          </a>
+        </div>
       </div>
       <!-- Wersja językowa (30.11, Figma nav bar 3324:12346) – na razie tylko informacja, przełączanie później -->
       <p class="nav__lang"><img src="assets/icons/sg/world.svg" alt="Wersja językowa:" width="24" height="24">PL</p>
@@ -234,6 +245,6 @@
     </section>
   </main>
 
-  <script src="js/main.js?v=101"></script>
+  <script src="js/main.js?v=103"></script>
 </body>
 </html>
