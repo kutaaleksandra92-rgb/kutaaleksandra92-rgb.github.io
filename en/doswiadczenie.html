@@ -11,9 +11,16 @@
   <link rel="preload" href="../assets/fonts/Aspekta-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/Aspekta-500.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="../css/style.css?v=111">
+  <link rel="stylesheet" href="../css/style.css?v=112">
+  <!-- Efekt pojawiania się treści jak na Stronie Głównej (wariant C) – klasa przed pierwszym malowaniem. Gdy main.js się nie wczyta, po 3 s treść pokazuje się bez efektu. -->
+  <script>
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+      document.documentElement.classList.add('reveal');
+      setTimeout(function () { if (!window.__revealReady) document.documentElement.classList.remove('reveal'); }, 3000);
+    }
+  </script>
 </head>
-<body>
+<body class="page-dos" data-reveal-page>
 
   <!-- ============ NAWIGACJA (30.11 – nowa nawigacja główna jak na SG: komponent „nav bar” 3443:7218 + wersja językowa) ============ -->
   <header class="site-header">
@@ -41,7 +48,6 @@
         <div class="nav__cta-wrap">
           <a href="index.html#projekty" class="btn btn--cta nav__cta">
             Selected projects
-            <img src="../assets/icons/sg/arrow-thin.svg" alt="" width="24" height="24">
           </a>
         </div>
       </div>
@@ -65,8 +71,7 @@
 
       <div class="case-hero__media cv-hero__media container">
         <picture>
-          <source media="(max-width: 720px)" srcset="../assets/images/cv/cv-header-mobile.jpg">
-          <img src="../assets/images/cv/cv-header.jpg?v=2" alt="Aleksandra Kuta working with the team" width="1200" height="573">
+          <img src="../assets/images/cv/cv-header.jpg?v=3" alt="Aleksandra Kuta working with the team" width="1200" height="544">
         </picture>
       </div>
     </section>
@@ -79,10 +84,10 @@
             <p class="experience__eyebrow">Career</p>
             <h2 id="experience-title" class="experience__title">Experience</h2>
           </div>
-          <p class="badge"><span class="tag__dot" aria-hidden="true"></span>Self-employed since 2014</p>
+          <p class="badge"><span class="tag__dot" aria-hidden="true"></span>Self-employed since 2024</p>
         </div>
 
-        <div class="jobs">
+        <div class="jobs" data-accordion>
           <details class="job">
             <summary class="job__head">
               <span class="job__logo job__logo--goodylabs"><img src="../assets/icons/firmy/goodylabs.svg" alt=""></span>
@@ -90,8 +95,7 @@
                 <span class="job__name">Goodylabs</span>
                 <span class="job__dates">2021 – present</span>
               </span>
-              <img class="job__chevron job__chevron--down" src="../assets/icons/chevron-down.svg" alt="" width="24" height="24">
-              <img class="job__chevron job__chevron--up" src="../assets/icons/chevron-up.svg" alt="" width="24" height="24">
+              <img class="job__chevron" src="../assets/icons/chevron-down.svg" alt="" width="24" height="24">
             </summary>
             <div class="job__body">
               <p class="job__desc">I delivered mobile and web app projects, responsible for user experience design and the growth of digital products. At Goodylabs I co-created a CSR app recognised in the Mobile Trends Awards and gained my first experience in leading a creative team.</p>
@@ -118,8 +122,7 @@
                 <span class="job__name">Unit4</span>
                 <span class="job__dates">2017 – 2021</span>
               </span>
-              <img class="job__chevron job__chevron--down" src="../assets/icons/chevron-down.svg" alt="" width="24" height="24">
-              <img class="job__chevron job__chevron--up" src="../assets/icons/chevron-up.svg" alt="" width="24" height="24">
+              <img class="job__chevron" src="../assets/icons/chevron-down.svg" alt="" width="24" height="24">
             </summary>
             <div class="job__body">
               <p class="job__desc">I developed my skills working on a large ERP system and a Student Management System – a platform for managing student data and finances.</p>
@@ -146,8 +149,7 @@
                 <span class="job__name">Jojo Mobile Polska</span>
                 <span class="job__dates">08.2015 - 09.2015</span>
               </span>
-              <img class="job__chevron job__chevron--down" src="../assets/icons/chevron-down.svg" alt="" width="24" height="24">
-              <img class="job__chevron job__chevron--up" src="../assets/icons/chevron-up.svg" alt="" width="24" height="24">
+              <img class="job__chevron" src="../assets/icons/chevron-down.svg" alt="" width="24" height="24">
             </summary>
             <div class="job__body">
               <p class="job__desc">My first commercial experience in UX/UI. My task was to create the website of Jojo Mobile Polska – I was responsible for the concept and for building the site in WordPress.</p>
@@ -196,53 +198,103 @@
           <p class="experience__eyebrow">Workshops &amp; training</p>
           <h2 id="trainings-title" class="experience__title">Growth &amp; learning</h2>
         </div>
-        <ul class="trainings__list">
-          <li class="training">
-            <div class="training__media"><img src="../assets/images/rozwoj/akademia.jpg" alt="Aleksandra Kuta during a Positive Leader Academy session" width="568" height="480" loading="lazy"></div>
-            <div class="training__body">
-              <p class="training__meta">
-                <span class="training__dates">2025 - 2026</span>
-                <img src="../assets/icons/dot-grey.svg" alt="" width="10" height="10">
-                <span class="training__org">Happy Dealer</span>
-              </p>
-              <h3 class="training__title">Positive Leader Academy</h3>
-              <p class="training__desc">A series of sessions focused on developing managerial competencies and broadening knowledge of team and people management.</p>
-            </div>
-          </li>
-          <li class="training training--offset">
-            <div class="training__media"><img src="../assets/images/rozwoj/girls-code-fun.jpg" alt="Girls code fun logo" width="568" height="480" loading="lazy"></div>
-            <div class="training__body">
-              <p class="training__meta">
-                <span class="training__dates">2023 - 2024</span>
-                <img src="../assets/icons/dot-grey.svg" alt="" width="10" height="10">
-                <span class="training__org">Girls code fun</span>
-              </p>
-              <h3 class="training__title">Mentoring programme</h3>
-              <p class="training__desc">The goal of the mentoring programme was to show young students possible career paths in my professional field.</p>
-            </div>
-          </li>
-          <li class="training">
-            <div class="training__media"><img src="../assets/images/rozwoj/facylitacja.jpg" alt="Participants of the workshop planning and facilitation training" width="568" height="480" loading="lazy"></div>
-            <div class="training__body">
-              <p class="training__meta">
-                <span class="training__dates">2025</span>
-                <img src="../assets/icons/dot-grey.svg" alt="" width="10" height="10">
-                <span class="training__org training__org--mixed"><b>[ation]</b> center</span>
-              </p>
-              <h3 class="training__title">Workshop planning and facilitation</h3>
-              <p class="training__desc">Training led by Iga Mościchowska</p>
-            </div>
-          </li>
-          <li class="trainings__more">
-            <a href="rozwoj.html" class="btn btn--secondary">
-              All trainings
-              <img src="../assets/icons/arrow-up-right-white.svg" alt="" width="24" height="24">
+        <div class="trainings__grid">
+          <ul class="trainings__col">
+            <li class="training">
+              <div class="training__media"><img src="../assets/images/rozwoj/akademia.jpg" alt="Aleksandra Kuta during a Positive Leader Academy session" width="568" height="480" loading="lazy"></div>
+              <div class="training__body">
+                <p class="training__meta">
+                  <span class="training__dates">2025 - 2026</span>
+                  <img src="../assets/icons/dot-grey.svg" alt="" width="10" height="10">
+                  <span class="training__org">Happy Dealer</span>
+                </p>
+                <h3 class="training__title">Positive Leader Academy</h3>
+                <p class="training__desc">A series of sessions focused on developing managerial competencies and broadening knowledge of team and people management.</p>
+              </div>
+            </li>
+            <li class="training">
+              <div class="training__media"><img src="../assets/images/rozwoj/facylitacja.jpg" alt="Participants of the workshop planning and facilitation training" width="568" height="480" loading="lazy"></div>
+              <div class="training__body">
+                <p class="training__meta">
+                  <span class="training__dates">2025</span>
+                  <img src="../assets/icons/dot-grey.svg" alt="" width="10" height="10">
+                  <span class="training__org training__org--mixed"><b>[ation]</b> center</span>
+                </p>
+                <h3 class="training__title">Workshop planning and facilitation</h3>
+                <p class="training__desc">Training led by Iga Mościchowska</p>
+              </div>
+            </li>
+          </ul>
+          <ul class="trainings__col trainings__col--offset">
+            <li class="training">
+              <div class="training__media"><img src="../assets/images/rozwoj/girls-code-fun.jpg" alt="Girls code fun logo" width="568" height="480" loading="lazy"></div>
+              <div class="training__body">
+                <p class="training__meta">
+                  <span class="training__dates">2023 - 2024</span>
+                  <img src="../assets/icons/dot-grey.svg" alt="" width="10" height="10">
+                  <span class="training__org">Girls code fun</span>
+                </p>
+                <h3 class="training__title">Mentoring programme</h3>
+                <p class="training__desc">The goal of the mentoring programme was to show young students possible career paths in my professional field.</p>
+              </div>
+            </li>
+            <li class="trainings__more">
+              <a href="rozwoj.html" class="btn btn--secondary">
+                All trainings
+                <img src="../assets/icons/arrow-up-right-white.svg" alt="" width="24" height="24">
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <!-- ============ KOMPETENCJE (01.12: Figma 3502:4093) – lista nieklikalna; po najechaniu grafika (stała wysokość wiersza) ============ -->
+    <section class="skills" id="kompetencje" aria-labelledby="skills-title">
+      <div class="container skills__inner">
+        <div class="skills__head">
+          <p class="skills__eyebrow">Competences</p>
+          <h2 id="skills-title" class="skills__title">Areas of expertise</h2>
+          <div class="skills__aside">
+            <p class="skills__lead">I support the growth of digital products through design, research, workshop facilitation and collaboration with business.</p>
+            <a href="../assets/cv/AleksandraKuta_SeniorUXDesigner_10lat_CV.pdf" class="btn btn--cta skills__btn" download>
+              Download CV
+              <img src="../assets/icons/download.svg" alt="" width="24" height="24">
             </a>
-          </li>
+          </div>
+        </div>
+        <ul class="skills__list">
+          <li class="skill"><span class="skill__media"><img src="../assets/images/kompetencje/ux-ui.jpg" alt="" width="160" height="104" loading="lazy"></span><span class="skill__name">UX/UI design</span></li>
+          <li class="skill"><span class="skill__media"><img src="../assets/images/kompetencje/badania.jpg" alt="" width="160" height="104" loading="lazy"></span><span class="skill__name">Research and analysis</span></li>
+          <li class="skill"><span class="skill__media"><img src="../assets/images/kompetencje/warsztaty.jpg" alt="" width="160" height="104" loading="lazy"></span><span class="skill__name">Workshop facilitation and planning</span></li>
+          <li class="skill"><span class="skill__media"><img src="../assets/images/kompetencje/wspolpraca.jpg" alt="" width="160" height="104" loading="lazy"></span><span class="skill__name">Stakeholder collaboration</span></li>
+          <li class="skill"><span class="skill__media"><img src="../assets/images/kompetencje/leadership.jpg" alt="" width="160" height="104" loading="lazy"></span><span class="skill__name">Leadership</span></li>
         </ul>
       </div>
     </section>
   </main>
+
+  <!-- ============ STOPKA (01.12: Figma 3505:4009 – jak na Stronie Głównej) + przycisk „do góry” (3505:4601) ============ -->
+  <footer class="home-footer">
+    <a href="#top" class="up-btn up-btn--footer" data-scroll-top aria-label="Scroll to the top of the page">
+      <svg class="up-btn__arrow" width="42" height="42" viewBox="0 0 42 42" fill="none" aria-hidden="true"><path d="M20.8635 8.69336V33.0343M10.4316 19.1252L20.8635 8.69336L31.2953 19.1252" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <div class="container home-footer__inner">
+      <p class="home-footer__tag"><span class="home-footer__dot" aria-hidden="true"></span>Senior Product Designer</p>
+      <div class="home-footer__main">
+        <p class="home-footer__title">Thank you for your time – feel free to get in touch</p>
+        <a href="https://www.linkedin.com/in/aleksandrakuta92" class="home-footer__cta" target="_blank" rel="noopener">
+          <img src="../assets/icons/sg/linkedin.svg" alt="" width="20" height="20">
+          Get in touch on LinkedIn
+          <img src="../assets/icons/sg/arrow.svg" alt="" width="24" height="24">
+        </a>
+      </div>
+      <div class="home-footer__bottom">
+        <a class="home-footer__contact" href="mailto:kuta.aleksandra92@gmail.com">kuta.aleksandra92@gmail.com</a>
+        <p class="home-footer__copy">© 2026 Aleksandra Kuta</p>
+        <a class="home-footer__contact home-footer__contact--end" href="tel:+48535831500">PL: +48 535 831 500</a>
+      </div>
+    </div>
+  </footer>
 
   <!-- Zmiana języka (30.11, Figma 3483:9389 „zmień język”): web – modal na masce jak certyfikat Girls Code Fun,
        mobile (≤720) – drawer wysuwany z dołu. „Zatwierdź” przy innym języku przechodzi na odpowiednik strony. -->
@@ -256,13 +308,13 @@
       </div>
       <fieldset class="lang-modal__options">
         <legend class="lang-modal__legend">Choose language</legend>
-        <label class="lang-modal__option"><input type="radio" name="lang" value="pl"><svg class="lang-modal__box" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H19C19.5304 3 20.0391 3.21071 20.4142 3.58579C20.7893 3.96086 21 4.46957 21 5V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="lang-modal__check" d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>PL</label>
+        <label class="lang-modal__option"><input type="radio" name="lang" value="pl"><svg class="lang-modal__box" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H19C19.5304 3 20.0391 3.21071 20.4142 3.58579C20.7893 3.96086 21 4.46957 21 5V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="lang-modal__check" d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>EN</label>
         <label class="lang-modal__option"><input type="radio" name="lang" value="en" checked><svg class="lang-modal__box" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H19C19.5304 3 20.0391 3.21071 20.4142 3.58579C20.7893 3.96086 21 4.46957 21 5V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="lang-modal__check" d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>EN</label>
       </fieldset>
       <button class="lang-modal__submit" type="submit">Confirm</button>
     </form>
   </dialog>
 
-  <script src="../js/main.js?v=111"></script>
+  <script src="../js/main.js?v=112"></script>
 </body>
 </html>

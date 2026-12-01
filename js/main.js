@@ -357,7 +357,14 @@ if (document.body.hasAttribute('data-reveal-page') && document.documentElement.c
      (np. przycisk „do góry”, pasek .case-nav). Na mobile karuzele przewijane w bok pojawiają się w całości
      (pojedyncze kafle poza ekranem w poziomie pojawiałyby się dopiero przy przesuwaniu). */
   const IS_MOBILE = window.matchMedia('(max-width: 720px)').matches;
-  const REVEAL_TARGETS = (document.body.classList.contains('page-rozwoj') ? [
+  const REVEAL_TARGETS = (document.body.classList.contains('page-dos') ? [
+    /* 01.12: Doświadczenie i CV – header, nagłówki sekcji, pozycje listy, uczelnie, szkolenia, kompetencje, stopka jak na SG */
+    '.cv-hero__text', '.cv-hero .btn', '.cv-hero__media',
+    '.experience__head', '.job', '.education__heading', '.trainings__heading',
+    '.skills__head', '.skill',
+    '.home-footer__tag', '.home-footer__title', '.home-footer__cta', '.home-footer__bottom',
+    ...(IS_MOBILE ? ['.schools', '.trainings__grid'] : ['.school', '.training', '.trainings__more']),
+  ] : document.body.classList.contains('page-rozwoj') ? [
     /* 30.11: Rozwój i szkolenia – header, każde szkolenie (zdjęcie, tagi + tytuł, opis z przyciskiem), stopka jak na SG */
     '.page-hero__eyebrow', '.page-hero__title', '.page-hero .case-hero__media',
     '.course__media', '.course__caption', '.course__info',
@@ -626,3 +633,43 @@ document.querySelectorAll('.page-4f .case-footer__stage .rating').forEach((card)
     close();
   });
 })();
+
+/* Doświadczenie – akordeon (01.12, prośba Oli): płynne rozwijanie i zwijanie (wysokość 0,5 s, treść lekko wjeżdża),
+   otwarcie kolejnej pozycji zamyka poprzednią. Działa na <details> w [data-accordion]; bez JS – zwykłe <details>. */
+document.querySelectorAll('[data-accordion]').forEach((group) => {
+  const items = [...group.querySelectorAll(':scope > details')];
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
+  const DUR = 500;
+  const animate = (item, open) => {
+    const summary = item.querySelector('summary');
+    if (item._anim) item._anim.cancel();
+    if (reduce.matches) { item.open = open; return; }
+    const start = item.offsetHeight;
+    if (open) {
+      item.open = true;
+      item.classList.add('is-opening-start');
+      requestAnimationFrame(() => item.classList.remove('is-opening-start'));
+    } else {
+      item.classList.add('is-closing');
+    }
+    const end = open ? item.scrollHeight : summary.offsetHeight + (parseFloat(getComputedStyle(item).borderBottomWidth) || 0);
+    item.style.overflow = 'hidden';
+    item._anim = item.animate([{ height: `${start}px` }, { height: `${end}px` }], { duration: DUR, easing: EASE });
+    item._anim.onfinish = () => {
+      item._anim = null;
+      if (!open) item.open = false;
+      item.classList.remove('is-closing');
+      item.style.overflow = '';
+    };
+    item._anim.oncancel = () => { item.classList.remove('is-closing'); item.style.overflow = ''; };
+  };
+  items.forEach((item) => {
+    item.querySelector('summary').addEventListener('click', (e) => {
+      e.preventDefault();
+      const willOpen = !item.open || item.classList.contains('is-closing');
+      if (willOpen) items.forEach((other) => { if (other !== item && other.open && !other.classList.contains('is-closing')) animate(other, false); });
+      animate(item, willOpen);
+    });
+  });
+});

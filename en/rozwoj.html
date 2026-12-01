@@ -11,7 +11,7 @@
   <link rel="preload" href="../assets/fonts/Aspekta-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/Aspekta-500.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="../css/style.css?v=111">
+  <link rel="stylesheet" href="../css/style.css?v=112">
   <!-- Efekt pojawiania się treści jak na Stronie Głównej (wariant C) – klasa przed pierwszym malowaniem. Gdy main.js się nie wczyta, po 3 s treść pokazuje się bez efektu. -->
   <script>
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
@@ -48,7 +48,6 @@
         <div class="nav__cta-wrap">
           <a href="index.html#projekty" class="btn btn--cta nav__cta">
             Selected projects
-            <img src="../assets/icons/sg/arrow-thin.svg" alt="" width="24" height="24">
           </a>
         </div>
       </div>
@@ -210,6 +209,9 @@
   </dialog>
 
   <footer class="home-footer">
+    <a href="#top" class="up-btn up-btn--footer" data-scroll-top aria-label="Scroll to the top of the page">
+      <svg class="up-btn__arrow" width="42" height="42" viewBox="0 0 42 42" fill="none" aria-hidden="true"><path d="M20.8635 8.69336V33.0343M10.4316 19.1252L20.8635 8.69336L31.2953 19.1252" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
     <div class="container home-footer__inner">
       <p class="home-footer__tag"><span class="home-footer__dot" aria-hidden="true"></span>Senior Product Designer</p>
       <div class="home-footer__main">
@@ -247,6 +249,6 @@
     </form>
   </dialog>
 
-  <script src="../js/main.js?v=111"></script>
+  <script src="../js/main.js?v=112"></script>
 </body>
 </html>

@@ -3333,9 +3333,9 @@ h1, h2, h3,
 .stack__icon { flex: none; width: auto; height: auto; max-height: 25px; }
 
 /* ---------- Stopka (3426:5273) – tylko SG; rozwoj.html zostaje przy poprzedniej ---------- */
-:is(.page-home, .page-rozwoj) .home-footer { border-top-color: rgba(255, 255, 255, 0.1); }
-:is(.page-home, .page-rozwoj) .home-footer__inner { gap: var(--spacing-80); padding-block: var(--spacing-120); }
-:is(.page-home, .page-rozwoj) .home-footer__tag {
+:is(.page-home, .page-rozwoj, .page-dos) .home-footer { border-top-color: rgba(255, 255, 255, 0.1); }
+:is(.page-home, .page-rozwoj, .page-dos) .home-footer__inner { gap: var(--spacing-80); padding-block: var(--spacing-120); }
+:is(.page-home, .page-rozwoj, .page-dos) .home-footer__tag {
   gap: 10px;
   padding: var(--spacing-8) var(--spacing-16) var(--spacing-8) var(--spacing-12);
   background: var(--color-surface-2);
@@ -3344,14 +3344,14 @@ h1, h2, h3,
   color: var(--color-text-primary);
   text-transform: uppercase;
 }
-:is(.page-home, .page-rozwoj) .home-footer__dot { background: var(--color-cta-bg); }
-:is(.page-home, .page-rozwoj) .home-footer__title {
+:is(.page-home, .page-rozwoj, .page-dos) .home-footer__dot { background: var(--color-cta-bg); }
+:is(.page-home, .page-rozwoj, .page-dos) .home-footer__title {
   font-family: var(--font-body);
   font-weight: 500;
   letter-spacing: -0.02em;
   background-image: linear-gradient(101.22deg, #f7f7f7 0.64%, #838383 92.03%);
 }
-:is(.page-home, .page-rozwoj) .home-footer__cta {
+:is(.page-home, .page-rozwoj, .page-dos) .home-footer__cta {
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -3365,8 +3365,8 @@ h1, h2, h3,
   color: var(--color-text-primary);
   white-space: nowrap;
 }
-:is(.page-home, .page-rozwoj) .home-footer__contact { font-family: var(--font-body); }
-:is(.page-home, .page-rozwoj) .home-footer__copy { font-family: var(--font-body); color: rgba(255, 255, 255, 0.8); }
+:is(.page-home, .page-rozwoj, .page-dos) .home-footer__contact { font-family: var(--font-body); }
+:is(.page-home, .page-rozwoj, .page-dos) .home-footer__copy { font-family: var(--font-body); color: rgba(255, 255, 255, 0.8); }
 
 /* ---------- Baner „Portfolio w skrócie” (3442:2766) – przyklejony do dołu ekranu ---------- */
 .sg-banner {
@@ -3542,10 +3542,10 @@ html.has-drawer .sg-banner, html.has-nav-open .sg-banner { visibility: hidden; }
   .stack__icon { width: auto; height: 16px; }
 
   /* Stopka (3445:9717) */
-  :is(.page-home, .page-rozwoj) .home-footer__inner.container { gap: var(--spacing-48); padding: var(--spacing-32) var(--spacing-16); }
-  :is(.page-home, .page-rozwoj) .home-footer__main { gap: var(--spacing-40); }
-  :is(.page-home, .page-rozwoj) .home-footer__title { font-size: var(--font-size-lg); background-image: linear-gradient(101.32deg, #f7f7f7 0.64%, #838383 92.03%); }
-  :is(.page-home, .page-rozwoj) .home-footer__bottom { flex-direction: column; gap: var(--spacing-16); text-align: center; }
+  :is(.page-home, .page-rozwoj, .page-dos) .home-footer__inner.container { gap: var(--spacing-48); padding: var(--spacing-32) var(--spacing-16); }
+  :is(.page-home, .page-rozwoj, .page-dos) .home-footer__main { gap: var(--spacing-40); }
+  :is(.page-home, .page-rozwoj, .page-dos) .home-footer__title { font-size: var(--font-size-lg); background-image: linear-gradient(101.32deg, #f7f7f7 0.64%, #838383 92.03%); }
+  :is(.page-home, .page-rozwoj, .page-dos) .home-footer__bottom { flex-direction: column; gap: var(--spacing-16); text-align: center; }
 
   /* Baner (3445:10039) */
   .sg-banner { flex-direction: column; align-items: flex-start; gap: var(--spacing-12); padding: var(--spacing-24) var(--spacing-16); }
@@ -4324,10 +4324,10 @@ html.has-modal { overflow: hidden; }
   .page-4f .btn--cta:hover, .page-ctrl .btn--cta:hover, .page-rozwoj .btn--cta:hover { background-color: #3584f7; }
   .page-4f .btn--cta:hover .btn__icon, .page-ctrl .btn--cta:hover .btn__icon,
   .page-rozwoj .btn--cta:hover > img:last-child,
-  :is(.page-home, .page-rozwoj) .home-footer__cta:hover > img:last-child {
+  :is(.page-home, .page-rozwoj, .page-dos) .home-footer__cta:hover > img:last-child {
     animation: nav-cta-arrow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  :is(.page-home, .page-rozwoj) .home-footer__cta:hover,
+  :is(.page-home, .page-rozwoj, .page-dos) .home-footer__cta:hover,
   .sg-banner__btn:not([aria-disabled="true"]):hover { background-color: #1f1f1f; }
   .page-rozwoj .course__btn:hover { border-color: var(--color-text-primary); background-color: var(--color-button-secondary-bg-2); }
   .page-rozwoj .course__btn img { transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -4645,3 +4645,226 @@ html.has-modal { overflow: hidden; }
 
 /* Tag czasu czytania na jasnym zdjęciu (01.12 – nowa żółta grafika CTRL+; Figma SG 3426:5232: tekst i obrys #121212) */
 .page-home .project__time--dark, .more__time--dark { border-color: #121212; color: #121212; }
+
+/* ==========================================================================
+   DOŚWIADCZENIE I CV – nowy design (01.12; Figma „Redesign”, strona Doświadczenie, web 3502:4072; mobile – brak makiety).
+   Zawężone do .page-dos (doswiadczenie.html + en). Stopka = SG (:is(.page-home, .page-rozwoj, .page-dos)).
+   Rogi ostre (radius 0) wszędzie poza kropką w tagach i okrągłym przyciskiem „do góry”.
+   ========================================================================== */
+.page-dos {
+  --font-heading: var(--font-body);
+  --color-cta-bg: #146ef5;
+  --color-surface-2: #121212;
+}
+.page-dos :is(h1, h2, h3) { letter-spacing: -0.02em; }
+
+/* przyciski: obrysowy (Pobierz CV w headerze, Wszystkie szkolenia) i niebieski CTA (Kompetencje) */
+.page-dos .btn--secondary {
+  gap: var(--spacing-8);
+  padding: calc(var(--spacing-12) - 1px) calc(var(--spacing-16) - 1px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: var(--radius-4);
+  background: none;
+  font-weight: 400;
+  font-size: var(--font-size-md);
+  line-height: 28px;
+}
+.page-dos .btn--cta {
+  gap: 10px;
+  margin-top: 0;
+  padding: var(--spacing-12) var(--spacing-16);
+  border-radius: var(--radius-4);
+  background: var(--color-cta-bg);
+  color: var(--color-text-primary);
+  font-weight: 500;
+  font-size: var(--font-size-md);
+  line-height: 28px;
+}
+.page-dos .btn img { width: 24px; height: 24px; }
+
+/* ---------- Header (3502:4074) ---------- */
+.page-dos .cv-hero__content { padding-block: var(--spacing-64); }
+.page-dos .cv-hero__eyebrow { font-family: var(--font-body); font-weight: 400; font-size: var(--font-size-md); line-height: 28px; color: var(--color-text-tertiary); }
+.page-dos .cv-hero__title { font-weight: 500; background-image: linear-gradient(106deg, #f7f7f7 0.64%, #838383 92.03%); }
+.page-dos .cv-hero__media img { border-radius: 0; }
+.page-dos .cv-hero__media picture { aspect-ratio: 1200 / 544; }
+
+/* ---------- Nagłówki sekcji: eyebrow 500 18 white/60, tytuł 600 48 ---------- */
+.page-dos .experience__eyebrow { font-weight: 500; letter-spacing: -0.02em; color: var(--color-text-secondary); }
+.page-dos .experience__title { font-weight: 600; }
+
+/* tag „Samozatrudnienie od 2024” (jak tag w stopce SG) */
+.page-dos .badge {
+  gap: 10px;
+  padding: var(--spacing-8) var(--spacing-16) var(--spacing-8) var(--spacing-12);
+  border: 0;
+  border-radius: 0;
+  background: var(--color-surface-2);
+  font-weight: 700;
+  font-size: var(--font-size-xs);
+  line-height: 20px;
+  text-transform: uppercase;
+}
+.page-dos .badge .tag__dot { display: block; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--color-cta-bg); box-shadow: none; }
+
+/* ---------- Doświadczenie – akordeon (3502:4078; stan „kliknięty” 3505:1592) ---------- */
+.page-dos .jobs { gap: 0; }
+.page-dos .job { border-radius: 0; border-bottom: 1px solid var(--color-border-subtle); background: var(--color-bg-primary); }
+.page-dos .job[open] { gap: 0; }
+.page-dos .job__head { gap: var(--spacing-24); padding: var(--spacing-24) var(--spacing-32); background: var(--color-bg-primary); }
+.page-dos .job[open]:not(.is-closing) .job__head { box-shadow: inset 0 -1px 0 var(--color-border-subtle); }
+.page-dos .job__logo { width: 48px; height: 48px; border-radius: 0; background: rgba(255, 255, 255, 0.05); }
+.page-dos .job__logo--goodylabs img { width: 27px; height: 17px; }
+.page-dos .job__logo--unit4 img { width: 30px; height: 17.4px; }
+.page-dos .job__logo--jojo img { width: 30px; height: 30px; border-radius: 0; }
+.page-dos .job__name { font-weight: 600; font-size: 18px; letter-spacing: -0.02em; }
+.page-dos .job__dates { font-size: var(--font-size-sm); line-height: 22px; color: var(--color-text-accent); }
+.page-dos .job__chevron { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+.page-dos .job[open]:not(.is-closing) .job__chevron { transform: rotate(180deg); }
+.page-dos .job__body { padding: var(--spacing-24) 168px var(--spacing-24) var(--spacing-32); background: var(--color-bg-primary); }
+.page-dos .job__desc { color: var(--color-text-secondary); }
+.page-dos .job__roles { border-left-color: var(--color-border-subtle); }
+.page-dos .job__role-dates { color: var(--color-text-accent); }
+/* płynne rozwijanie / zwijanie – wysokość animuje js/main.js ([data-accordion]); treść lekko wjeżdża */
+.page-dos .job__body { transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+.page-dos .job.is-closing .job__body, .page-dos .job.is-opening-start .job__body { opacity: 0; transform: translateY(-8px); }
+@media (prefers-reduced-motion: reduce) {
+  .page-dos .job__chevron, .page-dos .job__body { transition: none; }
+}
+
+/* ---------- Edukacja (3502:4082) ---------- */
+.page-dos .school {
+  gap: var(--spacing-32);
+  min-height: 429px;
+  padding: var(--spacing-40);
+  border-radius: 0;
+  background: var(--color-bg-primary);
+  box-shadow: inset 0 0 0 1px var(--color-border-subtle);
+}
+.page-dos .school__logo { border: 0; border-radius: 0; background: rgba(255, 255, 255, 0.05); }
+.page-dos .school__name { font-weight: 500; }
+.page-dos .school__info { padding-top: var(--spacing-24); }
+.page-dos .school__degree { color: var(--color-text-secondary); }
+
+/* ---------- Rozwój i nauka (3502:4086): dwie kolumny – lewa od góry, prawa przesunięta o 120; kafle 568 (zdjęcie 480 + opis 244) ---------- */
+.page-dos .trainings__inner { gap: var(--spacing-64); padding-bottom: var(--spacing-40); }
+.page-dos .trainings__grid { display: flex; justify-content: space-between; gap: var(--spacing-64); }
+.page-dos .trainings__col { flex: 0 1 568px; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-4); margin: 0; padding: 0; list-style: none; }
+.page-dos .trainings__col--offset { padding-top: 120px; gap: var(--spacing-32); }
+.page-dos .training__media { border-radius: 0; }
+.page-dos .training__body, .page-dos .training:nth-child(-n+2) .training__body { min-height: 244px; gap: var(--spacing-16); padding-top: var(--spacing-32); }
+.page-dos .training__meta { color: var(--color-text-tertiary); }
+.page-dos .training__title { margin: 0; font-weight: 600; letter-spacing: -0.02em; }
+.page-dos .training__desc { color: var(--color-text-secondary); }
+.page-dos .trainings__more { align-self: stretch; aspect-ratio: 568 / 483; border-radius: 0; background: #141517; } /* Figma #141517 (surface fill) */
+
+/* ---------- Kompetencje (3502:4093): nagłówek w rzędzie; lista 5 × 153 px, po najechaniu grafika 160×104 ---------- */
+.page-dos .skills { background: var(--color-bg-primary); }
+.page-dos .skills__inner { display: flex; flex-direction: column; gap: var(--spacing-40); padding-block: var(--spacing-120); }
+.page-dos .skills__head { display: flex; align-items: flex-start; gap: var(--spacing-40); }
+.page-dos .skills__eyebrow { flex: none; width: 98px; margin: 0; font-size: var(--font-size-md); line-height: 28px; color: var(--color-text-tertiary); }
+.page-dos .skills__title { flex: 1 1 0; min-width: 0; margin: 0; text-align: right; /* Figma: tekst wyrównany do prawej w polu 633 */ font-weight: 600; font-size: var(--font-size-2xl); line-height: normal; }
+.page-dos .skills__aside { flex: 0 1 389px; display: flex; flex-direction: column; align-items: flex-end; gap: var(--spacing-24); }
+.page-dos .skills__lead { margin: 0; line-height: 28px; text-align: right; color: var(--color-text-tertiary); }
+.page-dos .skills__list { margin: 0; padding: 0; list-style: none; }
+.page-dos .skill {
+  display: flex;
+  align-items: center;
+  height: 153px; /* stała wysokość wiersza – grafika jej nie zmienia (prośba Oli) */
+  padding: 0 var(--spacing-32);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+.page-dos .skill__media { flex: none; display: block; width: 0; height: 104px; margin-right: 0; overflow: hidden; }
+.page-dos .skill__media img { display: block; width: 160px; height: 104px; max-width: none; object-fit: cover; opacity: 0; transform: scale(1.15); }
+.page-dos .skill__name {
+  flex: 1 1 0;
+  min-width: 0;
+  font-weight: 600;
+  font-size: var(--font-size-3xl);
+  line-height: normal;
+  letter-spacing: -0.02em;
+  color: var(--color-text-secondary);
+}
+/* jak lista w HC Research / 4F Decyzja III: grafika się rozsuwa, obraz pojawia się z lekkim zoomem, tytuł jaśnieje */
+@media (hover: hover) and (min-width: 721px) {
+  .page-dos .skill__media { transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1), margin-right 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+  .page-dos .skill__media img { transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+  .page-dos .skill__name { transition: color 0.4s ease; }
+  .page-dos .skill:hover .skill__media { width: 160px; margin-right: var(--spacing-32); }
+  .page-dos .skill:hover .skill__media img { opacity: 1; transform: none; }
+  .page-dos .skill:hover .skill__name { color: var(--color-text-primary); }
+}
+@media (hover: none) and (min-width: 721px) {
+  .page-dos .skill__media { width: 160px; margin-right: var(--spacing-32); }
+  .page-dos .skill__media img { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-dos .skill__media, .page-dos .skill__media img, .page-dos .skill__name { transition: none !important; }
+}
+
+/* ---------- Przycisk „do góry” nad stopką (Doświadczenie, Rozwój, SG): białe koło 80, środek na górnej krawędzi stopki ---------- */
+.home-footer { position: relative; }
+.up-btn--footer { background: var(--color-text-primary); color: var(--color-bg-primary); }
+
+/* ---------- ≤1200 / ≤900 (bez makiety) ---------- */
+@media (max-width: 1200px) {
+  .page-dos .skills__head { flex-wrap: wrap; }
+  .page-dos .skills__aside { flex-basis: 100%; align-items: flex-start; }
+  .page-dos .skills__lead { text-align: left; }
+  .page-dos .skills__title { text-align: left; }
+}
+@media (max-width: 900px) {
+  .page-dos .education__inner { flex-wrap: wrap; }
+  .page-dos .job__body { padding-right: var(--spacing-32); }
+}
+
+/* ---------- Mobile 375 (bez makiety – wg webu i 4F mobile) ---------- */
+@media (max-width: 720px) {
+  .page-dos .cv-hero__content.container { padding-block: var(--spacing-32); }
+  .page-dos .cv-hero__eyebrow { font-size: var(--font-size-sm); line-height: 22px; }
+  .page-dos .cv-hero__title { font-weight: 600; }
+  .page-dos .cv-hero__media picture { aspect-ratio: auto; height: 246px; }
+  .page-dos .cv-hero__media img { height: 100%; border-radius: 0; object-position: 60% center; }
+  .page-dos .btn--secondary, .page-dos .btn--cta { font-size: var(--font-size-sm); line-height: 22px; }
+  .page-dos .experience__title { font-weight: 600; }
+
+  .page-dos .job__head { gap: var(--spacing-16); padding: var(--spacing-16); }
+  .page-dos .job__logo { width: 40px; height: 40px; border-radius: 0; }
+  .page-dos .job__name { font-size: var(--font-size-md); font-weight: 600; }
+  .page-dos .job__body { padding: var(--spacing-16) var(--spacing-16) var(--spacing-24); }
+
+  .page-dos .school { min-height: 305px; padding: var(--spacing-24); gap: var(--spacing-24); }
+  .page-dos .school__logo { border-radius: 0; }
+
+  /* Rozwój – karuzela w poziomie jak dotąd: kafle w kolejności 1, 2, 3, „Wszystkie szkolenia” */
+  .page-dos .trainings__inner.container { padding-bottom: var(--spacing-32); }
+  .page-dos .trainings__grid {
+    align-items: flex-start;
+    gap: var(--spacing-16);
+    width: calc(100% + 2 * var(--spacing-16));
+    margin-inline: calc(-1 * var(--spacing-16));
+    padding-inline: var(--spacing-16);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .page-dos .trainings__grid::-webkit-scrollbar { display: none; }
+  .page-dos .trainings__col { display: contents; }
+  .page-dos .trainings__col:first-child > :nth-child(2) { order: 3; }
+  .page-dos .trainings__col--offset > :first-child { order: 2; }
+  .page-dos .trainings__more { order: 4; aspect-ratio: auto; height: 246px; }
+  .page-dos .training__body, .page-dos .training:nth-child(-n+2) .training__body { min-height: 0; gap: var(--spacing-8); padding-top: var(--spacing-24); }
+  .page-dos .training__media { border-radius: 0; }
+
+  .page-dos .skills__inner.container { gap: var(--spacing-24); padding: var(--spacing-32) var(--spacing-16); }
+  .page-dos .skills__head { flex-direction: column; gap: var(--spacing-8); }
+  .page-dos .skills__eyebrow { width: auto; font-size: var(--font-size-sm); line-height: 22px; }
+  .page-dos .skills__title { font-size: var(--font-size-lg); text-align: left; }
+  .page-dos .skills__aside { gap: var(--spacing-16); margin-top: var(--spacing-8); }
+  .page-dos .skills__lead { font-size: var(--font-size-sm); line-height: 22px; }
+  .page-dos .skill { height: auto; gap: var(--spacing-16); padding: var(--spacing-16) 0; }
+  .page-dos .skill__media { width: 80px; height: 52px; }
+  .page-dos .skill__media img { width: 80px; height: 52px; opacity: 1; transform: none; }
+  .page-dos .skill__name { font-size: var(--font-size-lg); color: var(--color-text-primary); }
+
+  .up-btn--footer { background: var(--color-cta-bg); color: var(--color-text-primary); }
+}
