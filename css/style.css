@@ -4380,7 +4380,6 @@ html.has-modal { overflow: hidden; }
 .page-ctrl .case-intro--ctrl .case-intro__media { width: 440px; max-width: 100%; }
 .page-ctrl .case-intro--ctrl .case-intro__side { flex: 0 1 409px; align-self: flex-end; gap: 0; }
 .page-ctrl .case-intro--ctrl .case-intro__action { padding-left: var(--spacing-32); }
-.page-ctrl .case-intro--ctrl .case-intro__btn { padding: var(--spacing-12) var(--spacing-16); font-size: var(--font-size-md); line-height: 28px; }
 .page-ctrl [data-count] { font-variant-numeric: tabular-nums; }
 
 /* ---------- Kontekst biznesowy (3472:7407) ---------- */
@@ -4439,7 +4438,7 @@ html.has-modal { overflow: hidden; }
   position: absolute;
   top: 50%;
   left: 50%;
-  z-index: 2;
+  z-index: 0; /* 01.12: pod kaflami – kafle mają tło primary i zasłaniają okręgi (Ola) */
   display: block;
   width: 649px;
   height: 649px;
@@ -4471,7 +4470,7 @@ html.has-modal { overflow: hidden; }
 .page-ctrl .quote-card__avatar { width: 40px; height: 40px; }
 .page-ctrl .quote-card__who { font-family: var(--font-body); font-weight: 500; letter-spacing: -0.02em; }
 .page-ctrl .quote-card__desc { color: var(--color-text-tertiary); }
-.page-ctrl .case-quotes__note { position: relative; z-index: 3; }
+.page-ctrl :is(.case-quotes .container, .quotes, .case-quotes__note) { position: relative; z-index: 1; }
 
 /* obrys rysowany dwiema liniami z lewego górnego rogu (jak kafle sklepów w 4F) – .outline w kaflu */
 .outline { display: none; }
@@ -4498,7 +4497,7 @@ html.has-modal { overflow: hidden; }
 /* ---------- Rynek (3472:7643): lewa kolumna 560 (tekst + zdjęcie 400×320 na dole) | Cechy konkurencji 560 ---------- */
 .page-ctrl .case-market__side { justify-content: flex-start; gap: 0; }
 .page-ctrl .case-market__sticky { flex: 1 0 auto; padding-bottom: var(--spacing-24); }
-@media (min-width: 901px) { .page-ctrl .case-market__sticky { flex: none; padding-bottom: 0; } .page-ctrl .case-market__side { justify-content: space-between; } .page-ctrl .case-market__media { margin-top: var(--spacing-40); } }
+@media (min-width: 901px) { .page-ctrl .case-market__sticky { flex: none; padding-bottom: 0; } .page-ctrl .case-market__side { justify-content: space-between; } }
 .page-ctrl .case-market__media { flex: none; }
 .page-ctrl .case-market__features { gap: var(--spacing-88); }
 .page-ctrl .case-market__subtitle { font-weight: 500; letter-spacing: -0.02em; }
@@ -4584,7 +4583,6 @@ html.has-modal { overflow: hidden; }
 
   /* Wprowadzenie – liczby przewijane w bok jak w 4F, kapsułka kwadrat na końcu */
   .page-ctrl .case-intro--ctrl .case-intro__action { padding-left: 0; }
-  .page-ctrl .case-intro--ctrl .case-intro__btn { padding: var(--spacing-8) var(--spacing-12); font-size: var(--font-size-sm); line-height: 22px; }
   .page-ctrl .case-intro--ctrl .case-intro__media { width: 100%; }
   .page-ctrl .case-intro--ctrl .intro-fact { width: 140px; }
 
