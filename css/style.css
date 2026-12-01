@@ -4330,15 +4330,14 @@ html.has-modal { overflow: hidden; }
   :is(.page-home, .page-rozwoj, .page-dos) .home-footer__cta:hover,
   .sg-banner__btn:not([aria-disabled="true"]):hover { background-color: #1f1f1f; }
   .page-rozwoj .course__btn:hover { border-color: var(--color-text-primary); background-color: var(--color-button-secondary-bg-2); }
-  .page-rozwoj .course__btn img { transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
-  .page-rozwoj .course__btn:hover img { transform: translateX(4px); }
+  .page-rozwoj .course__btn:hover img { animation: btn-icon-right 0.45s cubic-bezier(0.22, 1, 0.36, 1); } /* 01.12: spójnie z innymi przyciskami */
 }
 @media (prefers-reduced-motion: reduce) {
   .page-4f .btn--cta, .page-ctrl .btn--cta, .page-rozwoj .btn--cta, .home-footer__cta, .sg-banner__btn, .page-rozwoj .course__btn,
   .page-rozwoj .course__btn img { transition: none; }
   .page-4f .btn--cta:hover .btn__icon, .page-ctrl .btn--cta:hover .btn__icon, .page-rozwoj .btn--cta:hover > img:last-child,
   .home-footer__cta:hover > img:last-child { animation: none !important; }
-  .page-rozwoj .course__btn:hover img { transform: none; }
+  .page-rozwoj .course__btn:hover img { animation: none; }
 }
 
 /* ==========================================================================
@@ -4867,4 +4866,36 @@ html.has-modal { overflow: hidden; }
   .page-dos .skill__name { font-size: var(--font-size-lg); color: var(--color-text-primary); }
 
   .up-btn--footer { background: var(--color-cta-bg); color: var(--color-text-primary); }
+}
+
+/* ==========================================================================
+   Przyciski – jeden zestaw efektów hover wszędzie (01.12, prośba Oli; tylko mysz, reduced-motion bez ruchu):
+   • niebieskie CTA: tło #3584f7 · ciemne (#121212): tło #1f1f1f · obrysowe: obrys biały + tło white/6
+   • ikona „przelatuje” w swoim kierunku – znika i wraca z drugiej strony (0,45 s):
+     strzałka ↗ – w prawo-górę (nav-cta-arrow), pobieranie ↓ – w dół (btn-icon-down), chevron › – w prawo (btn-icon-right)
+   Tu: Doświadczenie (Pobierz CV w headerze i w Kompetencjach, Wszystkie szkolenia); pozostałe strony – reguły wyżej.
+   ========================================================================== */
+@keyframes btn-icon-down {
+  0% { transform: none; opacity: 1; }
+  40% { transform: translateY(12px); opacity: 0; }
+  41% { transform: translateY(-12px); opacity: 0; }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes btn-icon-right {
+  0% { transform: none; opacity: 1; }
+  40% { transform: translateX(12px); opacity: 0; }
+  41% { transform: translateX(-12px); opacity: 0; }
+  100% { transform: none; opacity: 1; }
+}
+@media (hover: hover) {
+  .page-dos .btn--cta, .page-dos .btn--secondary { transition: background-color 0.2s ease, border-color 0.2s ease; }
+  .page-dos .btn--cta:hover { background-color: #3584f7; }
+  .page-dos .btn--secondary:hover { border-color: var(--color-text-primary); background-color: rgba(255, 255, 255, 0.06); }
+  .page-dos .btn:hover img[src*="download"] { animation: btn-icon-down 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+  .page-dos .btn:hover img[src*="arrow-up-right"] { animation: nav-cta-arrow 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+  .page-dos .btn:hover img[src*="chevron-right"] { animation: btn-icon-right 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-dos .btn--cta, .page-dos .btn--secondary { transition: none; }
+  .page-dos .btn:hover img { animation: none !important; }
 }
