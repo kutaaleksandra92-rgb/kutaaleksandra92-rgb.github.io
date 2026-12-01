@@ -323,6 +323,29 @@ document.querySelectorAll('[data-hero-trail]').forEach((hero) => {
   hero.addEventListener('pointerleave', () => { last = null; });
 });
 
+/* Licznik liczb (01.12, prośba Oli – jak podgląd w case study Warsztatu): 0 → wartość w 1,2 s (ease-out),
+   startuje razem z pojawieniem się elementu ([data-count]; tekst może mieć przedrostek/przyrostek, np. „< 11 tyg.”).
+   Czytniki ekranu dostają od razu wartość końcową (aria-label). Bez efektu pojawiania się (reduced-motion) liczba stoi. */
+function countUp(el, delay = 0) {
+  const text = el.dataset.final || el.textContent;
+  el.dataset.final = text;
+  const m = text.match(/\d+(?:[.,]\d+)?/);
+  if (!m) return;
+  cancelAnimationFrame(el._countRaf || 0);
+  const target = parseFloat(m[0].replace(',', '.'));
+  const decimals = (m[0].split(/[.,]/)[1] || '').length;
+  const dur = 1200;
+  const t0 = performance.now() + delay * 1000;
+  el.setAttribute('aria-label', text);
+  const tick = (now) => {
+    const p = Math.min(Math.max((now - t0) / dur, 0), 1);
+    const eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = text.replace(m[0], (target * eased).toFixed(decimals).replace('.', ','));
+    if (p < 1) el._countRaf = requestAnimationFrame(tick); else el.textContent = text;
+  };
+  el._countRaf = requestAnimationFrame(tick);
+}
+
 /* Pojawianie się treści – wariant C „Rozmycie” (24.11). SG i (od 30.11) case study 4F oraz Rozwój i szkolenia – body[data-reveal-page].
    html.reveal ustawia skrypt w <head> (bez prefers-reduced-motion).
    26.11: efekt w obie strony – element, który całkiem zniknie z ekranu, wraca do stanu ukrytego (bez animacji)
@@ -339,6 +362,24 @@ if (document.body.hasAttribute('data-reveal-page') && document.documentElement.c
     '.page-hero__eyebrow', '.page-hero__title', '.page-hero .case-hero__media',
     '.course__media', '.course__caption', '.course__info',
     '.home-footer__tag', '.home-footer__title', '.home-footer__cta', '.home-footer__bottom',
+  ] : document.body.classList.contains('page-ctrl') ? [
+    /* 01.12: case study CTRL+ – jak 4F. Elementy przyklejane (sticky) i kafle Research z efektem kursora pojawiają się
+       jako całość sekcji / kolumny (własny transform albo position: sticky nie może być nadpisany). */
+    '.case-hero__heading', '.case-info', '.case-hero__media',
+    '.case-intro__title', '.case-intro__media', '.case-intro__action',
+    '.case-business__media', '.case-business__text', '.case-business__subtitle',
+    '.case-stages__title', '.case-stages__media', '.case-stages__sub', '.stage',
+    '.case-research__heading', '.research-board',
+    '.case-quotes__title', '.quotes', '.case-quotes__note',
+    '.case-market__text', '.case-market__media', '.case-market__subtitle', '.case-market .limit',
+    '.case-verdict__heading',
+    '.case-limits__heading', '.case-limits__img', '.case-limits .limit',
+    '.case-outcome__heading', '.case-outcome__text',
+    '.case-reflection__photo', '.case-reflection__text',
+    '.case-more__title',
+    ...(IS_MOBILE
+      ? ['.intro-facts', '.idea-steps', '.verdict-list', '.more-list']
+      : ['.intro-fact', '.idea-step', '.verdict-tile', '.more']),
   ] : document.body.classList.contains('page-4f') ? [
     '.case-hero__heading', '.case-info', '.case-hero__media',
     '.case-intro__title', '.case-intro__media', '.case-intro__action',
@@ -378,6 +419,8 @@ if (document.body.hasAttribute('data-reveal-page') && document.documentElement.c
 
   const show = (el, delay) => {
     clearTimeout(timers.get(el));
+    el.querySelectorAll('[data-count]').forEach((n) => countUp(n, delay));
+    if (el.matches('[data-count]')) countUp(el, delay);
     el.style.setProperty('--reveal-delay', `${delay}s`);
     el.classList.remove('is-settled');
     el.classList.add('is-revealed');
@@ -447,21 +490,27 @@ document.querySelectorAll('[data-modal-open]').forEach((trigger) => {
 // przewijają się pod opisem. Oba puszczają naraz, gdy ostatni wynik jest w całości widoczny tuż pod opisem – potem strona
 // przewija się dalej. Lista dostaje ujemny margines (wysokość ostatniego wyniku – wtedy puszcza opis), a wiersz
 // min-height wydłużony tak, żeby telefon trzymał się do tej samej chwili.
-(() => {
-  const body = document.querySelector('.page-4f .case-results__body');
-  if (!body) return;
-  const media = body.querySelector('.case-results__media');
-  const lead = body.querySelector('.case-results__lead');
-  const list = body.querySelector('.results');
+// 01.12: ten sam efekt w CTRL+ – Etapy prac i Rynek ([data-sticky-scroll] z [data-sticky-media], [data-sticky-lead], [data-sticky-list]).
+const stickyScroll = (body, media, lead, list) => {
   const last = list && list.lastElementChild;
-  if (!media || !lead || !list || !last) return;
+  if (!body || !media || !lead || !list || !last) return;
   const web = window.matchMedia('(min-width: 901px)');
+  // Rynek CTRL+: lewa kolumna nie stoi przy liście, tylko nad zdjęciem – jej „tor” ([data-sticky-track]) dostaje taką
+  // wysokość, żeby tekst puścił w tej samej chwili co nagłówek listy (zdjęcie jedzie za torem).
+  const track = media.closest('[data-sticky-track]');
+  const column = lead.parentElement;
   const sync = () => {
     list.style.marginBottom = '';
     body.style.minHeight = '';
+    if (track) track.style.minHeight = '';
     if (!web.matches) return;
     const mediaTop = parseFloat(getComputedStyle(media).top) || 0;
     const leadTop = parseFloat(getComputedStyle(lead).top) || 0;
+    if (track) {
+      list.style.marginBottom = `${-last.offsetHeight}px`;
+      track.style.minHeight = `${column.offsetHeight - leadTop - lead.offsetHeight + mediaTop + media.offsetHeight}px`;
+      return;
+    }
     const release = leadTop + lead.offsetHeight + last.offsetHeight; // dół listy w chwili puszczenia (od góry ekranu)
     const extra = (mediaTop + media.offsetHeight) - release;
     const full = body.offsetHeight;
@@ -473,7 +522,29 @@ document.querySelectorAll('[data-modal-open]').forEach((trigger) => {
   window.addEventListener('resize', sync);
   const img = media.querySelector('img');
   if (img && !img.complete) img.addEventListener('load', sync);
+};
+(() => {
+  const body = document.querySelector('.page-4f .case-results__body');
+  if (!body) return;
+  stickyScroll(body, body.querySelector('.case-results__media'), body.querySelector('.case-results__lead'), body.querySelector('.results'));
 })();
+document.querySelectorAll('[data-sticky-scroll]').forEach((body) => {
+  stickyScroll(body, body.querySelector('[data-sticky-media]'), body.querySelector('[data-sticky-lead]'), body.querySelector('[data-sticky-list]'));
+});
+
+// 01.12 (prośba Oli) – CTRL+ „Cytaty uczestników”: obrys kafla rysowany po najechaniu jak w kaflach sklepów 4F –
+// czasy odcinków proporcjonalne do długości boków (--ol-h / --ol-v, razem 0,8 s).
+document.querySelectorAll('.page-ctrl .quote-card').forEach((card) => {
+  const OUTLINE = 0.8;
+  const size = () => {
+    const w = card.offsetWidth, h = card.offsetHeight;
+    if (!w || !h) return;
+    card.style.setProperty('--ol-h', `${(OUTLINE * w / (w + h)).toFixed(3)}s`);
+    card.style.setProperty('--ol-v', `${(OUTLINE * h / (w + h)).toFixed(3)}s`);
+  };
+  size();
+  window.addEventListener('resize', size);
+});
 
 // 30.11 22:31 (prośba Oli) – 4F „Przetestuj rozwiązanie”: przycisk ze strzałką pojawia się w miejscu kursora i płynnie
 // za nim podąża (wygładzanie w rAF); obrys kafla – czasy odcinków proporcjonalne do długości boków (--ol-h / --ol-v).

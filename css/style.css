@@ -1467,8 +1467,8 @@ body {
 /* ---------- Case study: Odkryj więcej (web 3143:3475, mobile 3143:3493) – karty bez linków ---------- */
 .case-more { position: relative; background: var(--color-bg-primary); }
 
-/* Przycisk „do góry” (web 3153:2465, mobile 3153:2460; umiejscowienie z pełnej ramki 3042:18190):
-   środek przycisku na górnej krawędzi sekcji „Odkryj więcej”, prawa krawędź na linii treści */
+/* Przycisk „do góry” – od 01.12 (prośba Oli) BEZ napisu po okręgu, wszędzie: koło 80 px ze strzałką, która „podskakuje”.
+   Środek przycisku na górnej krawędzi sekcji „Odkryj więcej”, prawa krawędź na linii treści (CTRL+ web 3472:7772). */
 .up-btn {
   position: absolute;
   top: 0;
@@ -1477,19 +1477,12 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 108px;
-  height: 108px;
+  width: 80px;
+  height: 80px;
   border-radius: 50%;
   background: var(--color-bg-accent);
   color: var(--color-bg-primary);
   transform: translateY(-50%);
-}
-.up-btn__ring {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  animation: up-btn-spin 24s linear infinite; /* wolno – tekst da się przeczytać */
 }
 .up-btn__arrow {
   position: relative;
@@ -1497,13 +1490,12 @@ body {
   height: 42px;
   animation: up-btn-nudge 1.6s ease-in-out infinite;
 }
-@keyframes up-btn-spin { to { transform: rotate(360deg); } }
 @keyframes up-btn-nudge {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-4px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .up-btn__ring, .up-btn__arrow { animation: none; }
+  .up-btn__arrow { animation: none; }
 }
 .case-more__inner {
   display: flex;
@@ -2599,7 +2591,7 @@ html.has-drawer { overflow: hidden; }
   .more__title { font-size: 18px; }
 
   /* Przycisk „do góry” – mobile: 80 px, przy prawej krawędzi treści (16 px) */
-  .up-btn { right: var(--spacing-16); width: 80px; height: 80px; }
+  .up-btn { right: var(--spacing-16); }
   .up-btn__arrow { width: 31px; height: 31px; }
 
   /* Header CTRL+ – mobile: kadr zdjęcia z makiety */
@@ -3564,11 +3556,11 @@ html.has-drawer .sg-banner, html.has-nav-open .sg-banner { visibility: hidden; }
 /* ==========================================================================
    CASE STUDY 4F – nowy design (30.11; Figma „Redesign”, strona 🛍️ 4F, sekcja „Case Study 4F”:
    web 3449:10674, mobile 3449:11456, drawer web 3449:12104 / mobile 3449:12060).
-   Wszystko zawężone do .page-4f (4f.html i 4f-w-pigulce.html) – CTRL+, HC i Warsztat bez zmian.
+   Wszystko zawężone do .page-4f (4f.html i 4f-w-pigulce.html); od 01.12 część reguł wspólna z CTRL+ (:is(.page-4f, .page-ctrl)) – HC i Warsztat bez zmian.
    Efekty strony (slider Decyzji II, lista Decyzji III, nawigacja sekcji, drawer, przycisk „do góry”) – bez zmian.
    Fonty: Figma „Aspekta 400/500/600/700” = --font-body z tą samą wagą (bez przesunięcia wag z --font-heading).
    ========================================================================== */
-.page-4f {
+:is(.page-4f, .page-ctrl) {
   --font-heading: var(--font-body);
   --color-bg-accent: #146ef5;            /* Figma color/background/accent (na tej stronie niebieski) */
   --color-cta-bg: #146ef5;               /* Figma color/button/cta/bg */
@@ -3577,10 +3569,10 @@ html.has-drawer .sg-banner, html.has-nav-open .sg-banner { visibility: hidden; }
   --color-surface-2: #121212;            /* Figma color/background/secondary-bg */
   --color-line-10: rgba(255, 255, 255, 0.1); /* Figma white/10 */
 }
-.page-4f h1, .page-4f h2, .page-4f h3 { letter-spacing: -0.02em; }
+:is(.page-4f, .page-ctrl) :is(h1, h2, h3) { letter-spacing: -0.02em; }
 
 /* Przycisk CTA (komponent „przycisk / CTA / medium”) */
-.page-4f .btn--cta {
+:is(.page-4f, .page-ctrl) .btn--cta {
   gap: 10px;
   padding: var(--spacing-8) var(--spacing-12);
   border-radius: var(--radius-4);
@@ -3590,34 +3582,34 @@ html.has-drawer .sg-banner, html.has-nav-open .sg-banner { visibility: hidden; }
   font-size: var(--font-size-sm);
   line-height: 22px;
 }
-.page-4f .btn--cta .btn__icon { width: 24px; height: 24px; }
+:is(.page-4f, .page-ctrl) .btn--cta .btn__icon { width: 24px; height: 24px; }
 
 /* ---------- Header (3449:10678 / mobile 3449:11469) ---------- */
-.page-4f .case-hero__title {
+:is(.page-4f, .page-ctrl) .case-hero__title {
   font-weight: 500;
   background-image: linear-gradient(105.58deg, #f7f7f7 0.64%, #838383 92.03%);
 }
-.page-4f .case-info dt { font-family: var(--font-body); font-weight: 400; } /* w Figmie Poppins – pozostałość */
-.page-4f .case-info dd { font-weight: 500; }
-.page-4f .case-hero__media img { border-radius: 0; }
+:is(.page-4f, .page-ctrl) .case-info dt { font-family: var(--font-body); font-weight: 400; } /* w Figmie Poppins – pozostałość */
+:is(.page-4f, .page-ctrl) .case-info dd { font-weight: 500; }
+:is(.page-4f, .page-ctrl) .case-hero__media img { border-radius: 0; }
 
 /* ---------- Nawigacja sekcji (sticky nav / web, mobile: tło surface) ---------- */
-.page-4f .case-nav { background: var(--color-bg-primary); box-shadow: inset 0 -1px 0 var(--color-line-10); }
-.page-4f .case-nav__link { font-weight: 400; }
-.page-4f .case-nav__link.is-active { font-weight: 500; }
+:is(.page-4f, .page-ctrl) .case-nav { background: var(--color-bg-primary); box-shadow: inset 0 -1px 0 var(--color-line-10); }
+:is(.page-4f, .page-ctrl) .case-nav__link { font-weight: 400; }
+:is(.page-4f, .page-ctrl) .case-nav__link.is-active { font-weight: 500; }
 
 /* ---------- Wprowadzenie / Dane (3449:10715) ---------- */
-.page-4f .case-intro__title { font-weight: 500; }
-.page-4f .case-intro__media img { border-radius: 0; }
-.page-4f .intro-facts { gap: 0; }
-.page-4f .intro-fact {
+:is(.page-4f, .page-ctrl) .case-intro__title { font-weight: 500; }
+:is(.page-4f, .page-ctrl) .case-intro__media img { border-radius: 0; }
+:is(.page-4f, .page-ctrl) .intro-facts { gap: 0; }
+:is(.page-4f, .page-ctrl) .intro-fact {
   gap: var(--spacing-8);
   padding: var(--spacing-24);
   border-left: 0;
   border-top: 1px solid var(--color-border-subtle);
 }
-.page-4f .intro-fact__value { font-weight: 600; }
-.page-4f .intro-fact__label { color: var(--color-text-tertiary); }
+:is(.page-4f, .page-ctrl) .intro-fact__value { font-weight: 600; }
+:is(.page-4f, .page-ctrl) .intro-fact__label { color: var(--color-text-tertiary); }
 .page-4f .case-intro__action { padding-left: var(--spacing-24); }
 @media (min-width: 901px) {
   .page-4f .case-intro__inner { align-items: flex-end; gap: var(--spacing-48); }
@@ -3706,10 +3698,10 @@ html.has-drawer .sg-banner, html.has-nav-open .sg-banner { visibility: hidden; }
 }
 
 /* ---------- Refleksja (3449:10911) ---------- */
-.page-4f .case-reflection { background: var(--color-bg-primary); }
-.page-4f .case-reflection__photo { border-radius: 0; }
-.page-4f .case-reflection__eyebrow { font-weight: 500; letter-spacing: -0.02em; }
-.page-4f .case-reflection__quote { font-weight: 500; }
+:is(.page-4f, .page-ctrl) .case-reflection { background: var(--color-bg-primary); }
+:is(.page-4f, .page-ctrl) .case-reflection__photo { border-radius: 0; }
+:is(.page-4f, .page-ctrl) .case-reflection__eyebrow { font-weight: 500; letter-spacing: -0.02em; }
+:is(.page-4f, .page-ctrl) .case-reflection__quote { font-weight: 500; }
 
 /* ---------- Przetestuj rozwiązanie (3449:15099) – nagłówek na środku, dwa okręgi, oceny na dole kompozycji ---------- */
 .page-4f .case-footer--4f { background: var(--color-bg-primary); overflow: hidden; }
@@ -3762,14 +3754,14 @@ html.has-drawer .sg-banner, html.has-nav-open .sg-banner { visibility: hidden; }
 .page-4f .case-footer__stage .rating__label { max-width: none; color: var(--color-text-secondary); white-space: nowrap; }
 
 /* ---------- Odkryj więcej (3449:10939) + przycisk „do góry” (3449:10957) ---------- */
-.page-4f .case-more__title { font-weight: 500; }
-.page-4f .more__title { font-weight: 600; }
+:is(.page-4f, .page-ctrl) .case-more__title { font-weight: 500; }
+:is(.page-4f, .page-ctrl) .more__title { font-weight: 600; }
 .page-4f .up-btn { top: -11px; background: var(--color-text-primary); color: var(--color-bg-primary); transform: none; } /* web: biały, 11 px nad sekcją jak w Figmie */
 
 /* ---------- Drawer / strona „Case Study w pigułce” (web 3449:12104, mobile 3449:12060) ---------- */
-.page-4f .pill__scroll { gap: 37px; } /* w Figmie bloki co 33 / 37 / 37 px (pozycje absolutne) */
-.page-4f .pill__head + * { margin-top: -4px; }
-.page-4f .pill__time {
+:is(.page-4f, .page-ctrl) .pill__scroll { gap: 37px; } /* w Figmie bloki co 33 / 37 / 37 px (pozycje absolutne) */
+:is(.page-4f, .page-ctrl) .pill__head + * { margin-top: -4px; }
+:is(.page-4f, .page-ctrl) .pill__time {
   align-self: flex-start;
   padding: var(--spacing-4) var(--spacing-8);
   border: 1px solid rgba(255, 255, 255, 0.6);
@@ -3780,15 +3772,15 @@ html.has-drawer .sg-banner, html.has-nav-open .sg-banner { visibility: hidden; }
   color: var(--color-text-primary);
   white-space: nowrap;
 }
-.page-4f .pill__title {
+:is(.page-4f, .page-ctrl) .pill__title {
   font-weight: 500;
   background-image: linear-gradient(99.67deg, #f7f7f7 0.64%, #838383 92.03%);
 }
-.page-4f .pill__subtitle { font-weight: 500; letter-spacing: -0.02em; }
-.page-4f .pill__tile { background: var(--color-surface-2); }
+:is(.page-4f, .page-ctrl) .pill__subtitle { font-weight: 500; letter-spacing: -0.02em; }
+:is(.page-4f, .page-ctrl) .pill__tile { background: var(--color-surface-2); }
 .page-4f .effect__value { font-weight: 600; }
-.page-4f .pill__bar { padding-block: 23px var(--spacing-24); border-top-color: var(--color-line-10); }
-.page-4f .pill__cta { gap: 10px; padding: var(--spacing-8) var(--spacing-24); }
+:is(.page-4f, .page-ctrl) .pill__bar { padding-block: 23px var(--spacing-24); border-top-color: var(--color-line-10); }
+:is(.page-4f, .page-ctrl) .pill__cta { gap: 10px; padding: var(--spacing-8) var(--spacing-24); }
 
 /* ---------- 721–1200 (bez makiety) ---------- */
 @media (max-width: 900px) {
@@ -3799,15 +3791,15 @@ html.has-drawer .sg-banner, html.has-nav-open .sg-banner { visibility: hidden; }
 /* ---------- Mobile 375 (3449:11456) ---------- */
 @media (max-width: 720px) {
   /* Header */
-  .page-4f .case-hero__title { background-image: linear-gradient(106.44deg, #f7f7f7 0.64%, #838383 92.03%); }
-  .page-4f .case-nav { background: var(--color-bg-surface); }
+  :is(.page-4f, .page-ctrl) .case-hero__title { background-image: linear-gradient(106.44deg, #f7f7f7 0.64%, #838383 92.03%); }
+  :is(.page-4f, .page-ctrl) .case-nav { background: var(--color-bg-surface); }
 
   /* Dane */
-  .page-4f .intro-facts { gap: var(--spacing-24); }
-  .page-4f .intro-fact { gap: var(--spacing-12); padding: var(--spacing-24) 0 0; border-top-color: var(--color-line-10); }
-  .page-4f .intro-fact__label { font-size: var(--font-size-md); line-height: 28px; }
-  .page-4f .case-intro__action { padding-left: 0; }
-  .page-4f .case-intro__btn { padding: var(--spacing-8) var(--spacing-12); }
+  :is(.page-4f, .page-ctrl) .intro-facts { gap: var(--spacing-24); }
+  :is(.page-4f, .page-ctrl) .intro-fact { gap: var(--spacing-12); padding: var(--spacing-24) 0 0; border-top-color: var(--color-line-10); }
+  :is(.page-4f, .page-ctrl) .intro-fact__label { font-size: var(--font-size-md); line-height: 28px; }
+  :is(.page-4f, .page-ctrl) .case-intro__action { padding-left: 0; }
+  :is(.page-4f, .page-ctrl) .case-intro__btn { padding: var(--spacing-8) var(--spacing-12); }
 
   /* Kontekst – tło secondary, kafle bez obrysu r8 */
   .page-4f .case-context { background: var(--color-surface-2); }
@@ -3851,7 +3843,7 @@ html.has-drawer .sg-banner, html.has-nav-open .sg-banner { visibility: hidden; }
   .page-4f .case-results__body { flex-direction: column-reverse; }
 
   /* Refleksja – tło secondary */
-  .page-4f .case-reflection { background: var(--color-surface-2); }
+  :is(.page-4f, .page-ctrl) .case-reflection { background: var(--color-surface-2); }
 
   /* Przetestuj rozwiązanie – tło secondary, nagłówek z lewej, kafle 320 przewijane w bok (App Store, Google Play) */
   .page-4f .case-footer--4f { background: var(--color-surface-2); }
@@ -3876,14 +3868,14 @@ html.has-drawer .sg-banner, html.has-nav-open .sg-banner { visibility: hidden; }
   .page-4f .case-footer__stage .rating__label { max-width: 208px; color: var(--color-text-tertiary); white-space: normal; }
 
   /* Odkryj więcej */
-  .page-4f .up-btn { top: 0; background: var(--color-bg-accent); color: var(--color-bg-primary); transform: translateY(-50%); } /* mobile: niebieski (3449:12054), położenie jak dotąd */
+  :is(.page-4f, .page-ctrl) .up-btn { top: 0; background: var(--color-bg-accent); color: var(--color-bg-primary); transform: translateY(-50%); } /* mobile: niebieski (3449:12054), położenie jak dotąd */
 
   /* Drawer / strona w pigułce (3449:12060) */
-  .page-4f .pill__scroll { gap: var(--spacing-24); }
-  .page-4f .pill__head + * { margin-top: 0; }
-  .page-4f .pill__title { background-image: linear-gradient(99.92deg, #f7f7f7 0.64%, #838383 92.03%); }
-  .page-4f .pill__bar { padding: 23px var(--spacing-16) var(--spacing-24); }
-  .page-4f .pill__cta { width: auto; padding: var(--spacing-8) var(--spacing-24); font-size: var(--font-size-xs); line-height: 20px; }
+  :is(.page-4f, .page-ctrl) .pill__scroll { gap: var(--spacing-24); }
+  :is(.page-4f, .page-ctrl) .pill__head + * { margin-top: 0; }
+  :is(.page-4f, .page-ctrl) .pill__title { background-image: linear-gradient(99.92deg, #f7f7f7 0.64%, #838383 92.03%); }
+  :is(.page-4f, .page-ctrl) .pill__bar { padding: 23px var(--spacing-16) var(--spacing-24); }
+  :is(.page-4f, .page-ctrl) .pill__cta { width: auto; padding: var(--spacing-8) var(--spacing-24); font-size: var(--font-size-xs); line-height: 20px; }
 }
 
 /* ==========================================================================
@@ -4325,12 +4317,12 @@ html.has-modal { overflow: hidden; }
    • obrysowe tertiary („Certyfikat” w Rozwoju): obrys biały + tło white/6, strzałka przesuwa się o 4 px w prawo
    ========================================================================== */
 @media (hover: hover) {
-  .page-4f .btn--cta, .page-rozwoj .btn--cta,
+  .page-4f .btn--cta, .page-ctrl .btn--cta, .page-rozwoj .btn--cta,
   .home-footer__cta, .sg-banner__btn, .page-rozwoj .course__btn {
     transition: background-color 0.2s ease, border-color 0.2s ease;
   }
-  .page-4f .btn--cta:hover, .page-rozwoj .btn--cta:hover { background-color: #3584f7; }
-  .page-4f .btn--cta:hover .btn__icon,
+  .page-4f .btn--cta:hover, .page-ctrl .btn--cta:hover, .page-rozwoj .btn--cta:hover { background-color: #3584f7; }
+  .page-4f .btn--cta:hover .btn__icon, .page-ctrl .btn--cta:hover .btn__icon,
   .page-rozwoj .btn--cta:hover > img:last-child,
   :is(.page-home, .page-rozwoj) .home-footer__cta:hover > img:last-child {
     animation: nav-cta-arrow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
@@ -4342,9 +4334,9 @@ html.has-modal { overflow: hidden; }
   .page-rozwoj .course__btn:hover img { transform: translateX(4px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .page-4f .btn--cta, .page-rozwoj .btn--cta, .home-footer__cta, .sg-banner__btn, .page-rozwoj .course__btn,
+  .page-4f .btn--cta, .page-ctrl .btn--cta, .page-rozwoj .btn--cta, .home-footer__cta, .sg-banner__btn, .page-rozwoj .course__btn,
   .page-rozwoj .course__btn img { transition: none; }
-  .page-4f .btn--cta:hover .btn__icon, .page-rozwoj .btn--cta:hover > img:last-child,
+  .page-4f .btn--cta:hover .btn__icon, .page-ctrl .btn--cta:hover .btn__icon, .page-rozwoj .btn--cta:hover > img:last-child,
   .home-footer__cta:hover > img:last-child { animation: none !important; }
   .page-rozwoj .course__btn:hover img { transform: none; }
 }
@@ -4360,3 +4352,298 @@ html.has-modal { overflow: hidden; }
     box-shadow: inset 0 0 0 1px var(--color-border-subtle);
   }
 }
+
+/* ==========================================================================
+   CASE STUDY CTRL+ – nowy design (01.12; Figma „Redesign”, strona 💊 CTRL+: pełna ramka web 3472:7343,
+   drawer web 3485:1887 / mobile 3485:1854). Wspólne z 4F: tokeny, nagłówek, nawigacja sekcji, liczby we Wprowadzeniu,
+   Refleksja, Odkryj więcej, drawer (:is(.page-4f, .page-ctrl) w bloku 4F). Tu – tylko .page-ctrl.
+   Mobile: brak makiety – układ wyprowadzony z webu (wzór: 4F mobile i dotychczasowy CTRL+ mobile).
+   Wszystkie sekcje tło #000; obrazy bez zaokrągleń.
+   ========================================================================== */
+.page-ctrl :is(.case-business, .case-stages, .case-research, .case-quotes, .case-market, .case-verdict, .case-limits, .case-outcome) { background: var(--color-bg-primary); }
+.page-ctrl :is(.case-business__eyebrow, .case-research__eyebrow, .case-market__eyebrow, .case-verdict__eyebrow, .case-limits__eyebrow, .case-outcome__eyebrow) {
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.page-ctrl :is(.case-business__title, .case-stages__title, .case-research__title, .case-market__title, .case-verdict__title, .case-limits__title, .case-outcome__title, .case-quotes__title) { font-weight: 500; }
+.page-ctrl :is(.case-business__media, .case-stages__media, .case-market__media) { border-radius: 0; }
+
+/* ---------- Header (3485:1617): informacje wyrównane do góry, odstęp 100 ---------- */
+@media (min-width: 901px) {
+  .page-ctrl .case-hero--ctrl .case-hero__content { align-items: flex-start; gap: 100px; }
+  .page-ctrl .case-hero--ctrl .case-hero__title { background-image: linear-gradient(103.6deg, #f7f7f7 0.64%, #838383 92.03%); }
+}
+
+/* ---------- Wprowadzenie (3472:7383): kapsułka 440, kolumna liczb 409 przyklejona do dołu, przycisk 16/28 ---------- */
+.page-ctrl .case-intro--ctrl .case-intro__inner { gap: var(--spacing-64); }
+.page-ctrl .case-intro--ctrl .case-intro__main { flex: 1 1 727px; }
+.page-ctrl .case-intro--ctrl .case-intro__media { width: 440px; max-width: 100%; }
+.page-ctrl .case-intro--ctrl .case-intro__side { flex: 0 1 409px; align-self: flex-end; gap: 0; }
+.page-ctrl .case-intro--ctrl .case-intro__action { padding-left: var(--spacing-32); }
+.page-ctrl .case-intro--ctrl .case-intro__btn { padding: var(--spacing-12) var(--spacing-16); font-size: var(--font-size-md); line-height: 28px; }
+.page-ctrl [data-count] { font-variant-numeric: tabular-nums; }
+
+/* ---------- Kontekst biznesowy (3472:7407) ---------- */
+.page-ctrl .case-business__subtitle { font-weight: 600; }
+.page-ctrl .case-business__goal strong { font-family: var(--font-body); }
+.page-ctrl .idea-step__title { font-weight: 500; letter-spacing: -0.02em; }
+
+/* ---------- Etapy prac (3472:7453): tytuł, pod nim zdjęcie 516 | podtytuł + lista (580), odstęp 104 ---------- */
+.page-ctrl .case-stages--ctrl .case-stages__inner { display: flex; flex-direction: column; gap: var(--spacing-64); }
+.page-ctrl .case-stages--ctrl .case-stages__title { margin: 0; }
+.page-ctrl .case-stages__body { display: flex; align-items: flex-start; gap: 104px; }
+.page-ctrl .case-stages--ctrl .case-stages__media { flex: 0 1 43%; min-width: 0; } /* 516 / 1200 – skaluje się jak w Kontekście */
+.page-ctrl .case-stages__content { flex: 0 1 48.333%; min-width: 0; margin-left: auto; /* 580 / 1200 */ display: flex; flex-direction: column; gap: var(--spacing-88); }
+.page-ctrl .case-stages--ctrl .case-stages__sub { margin: 0; font-weight: 500; letter-spacing: -0.02em; }
+.page-ctrl .case-stages--ctrl .stage-list { gap: 0; }
+.page-ctrl .case-stages--ctrl .stage {
+  gap: var(--spacing-8);
+  padding: var(--spacing-24);
+  border-left: 0;
+  border-top: 1px solid var(--color-border-subtle);
+}
+.page-ctrl .case-stages--ctrl .stage__title { font-weight: 600; }
+.page-ctrl .stage__accent { color: var(--color-bg-accent); }
+
+/* ---------- Research (3472:7483): kafle z obrysem white/12 na czarnym tle, „Wniosek” z niebieskim symbolem ---------- */
+.page-ctrl .case-research__title { background-image: linear-gradient(109.2deg, #f7f7f7 0.64%, #838383 92.03%); }
+.page-ctrl .research-tile {
+  border-radius: 0;
+  background: var(--color-bg-primary);
+  box-shadow: inset 0 0 0 1px var(--color-border-subtle);
+}
+.page-ctrl .research-tile__num { color: var(--color-text-tertiary); }
+.page-ctrl .research-tile__title { font-weight: 600; }
+.page-ctrl .research-tile__desc { color: var(--color-text-tertiary); }
+.page-ctrl .research-tile--symbol .research-tile__desc { color: var(--color-text-secondary); }
+.page-ctrl .research-tile__symbol { display: block; width: 40px; height: 40px; color: var(--color-bg-accent); }
+.page-ctrl .research-intro__text { color: var(--color-text-secondary); }
+@media (min-width: 1201px) {
+  .page-ctrl .research-board { height: 897px; }
+  .page-ctrl .research-tile--2 { top: 232px; }
+  .page-ctrl .research-tile--3 { top: 154px; }
+  .page-ctrl .research-tile--4 { top: 362px; }
+  .page-ctrl .research-tile--5 { top: 547px; }
+}
+
+/* symbole (Research „Wniosek”, Decyzja „Potrzeba użytkownika”) – obrót wokół własnej osi w pętli (prośba Oli 01.12) */
+.spin-symbol { flex: none; animation: ctrl-spin 8s linear infinite; }
+@keyframes ctrl-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spin-symbol { animation: none; } }
+
+/* ---------- Cytaty uczestników (3472:7517): kafle bez tła, dwa okręgi z gradientem na środku sekcji ---------- */
+.page-ctrl .case-quotes { position: relative; }
+.page-ctrl .case-quotes__title { font-size: var(--font-size-2xl); }
+.case-quotes__rings { display: none; }
+.page-ctrl .case-quotes__rings {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  display: block;
+  width: 649px;
+  height: 649px;
+  max-width: none;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.page-ctrl .quotes__track { animation-duration: 120s; } /* 01.12: szybciej (było 168 s) – ok. 55 px/s, kafel co ok. 11 s */
+.page-ctrl .quote-card {
+  position: relative;
+  min-height: 326px; /* Figma: wszystkie kafle 326 */
+  gap: 10px;
+  padding: var(--spacing-40);
+  border-radius: 0;
+  background: var(--color-bg-primary);
+}
+.page-ctrl .quote-card__tag {
+  align-self: flex-start;
+  padding: var(--spacing-4) var(--spacing-8);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-4);
+  background: rgba(255, 255, 255, 0.1);
+  font-size: var(--font-size-xs);
+  line-height: 20px;
+  color: var(--color-text-primary);
+}
+.page-ctrl .quote-card__text { font-weight: 500; font-size: var(--font-size-lg); letter-spacing: -0.02em; }
+.page-ctrl .quote-card__person { align-items: flex-start; }
+.page-ctrl .quote-card__avatar { width: 40px; height: 40px; }
+.page-ctrl .quote-card__who { font-family: var(--font-body); font-weight: 500; letter-spacing: -0.02em; }
+.page-ctrl .quote-card__desc { color: var(--color-text-tertiary); }
+.page-ctrl .case-quotes__note { position: relative; z-index: 3; }
+
+/* obrys rysowany dwiema liniami z lewego górnego rogu (jak kafle sklepów w 4F) – .outline w kaflu */
+.outline { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .page-ctrl .outline { display: block; position: absolute; inset: 0; pointer-events: none; }
+  .page-ctrl .outline__line {
+    position: absolute;
+    background: var(--color-border-subtle);
+    --ease-in: cubic-bezier(0.12, 0, 0.39, 0);
+    --ease-out: cubic-bezier(0.61, 1, 0.88, 1);
+  }
+  .page-ctrl .outline__line--top { top: 0; left: 0; width: 100%; height: 1px; transform: scaleX(0); transform-origin: left; transition: transform var(--ol-h, 0.5s) var(--ease-out) var(--ol-v, 0.3s); }
+  .page-ctrl .outline__line--left { top: 0; left: 0; width: 1px; height: 100%; transform: scaleY(0); transform-origin: top; transition: transform var(--ol-v, 0.3s) var(--ease-out) var(--ol-h, 0.5s); }
+  .page-ctrl .outline__line--right { top: 0; right: 0; width: 1px; height: 100%; transform: scaleY(0); transform-origin: top; transition: transform var(--ol-v, 0.3s) var(--ease-in) 0s; }
+  .page-ctrl .outline__line--bottom { bottom: 0; left: 0; width: 100%; height: 1px; transform: scaleX(0); transform-origin: left; transition: transform var(--ol-h, 0.5s) var(--ease-in) 0s; }
+  .page-ctrl .quote-card:hover .outline__line { transform: none; }
+  .page-ctrl .quote-card:hover .outline__line--top { transition: transform var(--ol-h, 0.5s) var(--ease-in) 0s; }
+  .page-ctrl .quote-card:hover .outline__line--left { transition: transform var(--ol-v, 0.3s) var(--ease-in) 0s; }
+  .page-ctrl .quote-card:hover .outline__line--right { transition: transform var(--ol-v, 0.3s) var(--ease-out) var(--ol-h, 0.5s); }
+  .page-ctrl .quote-card:hover .outline__line--bottom { transition: transform var(--ol-h, 0.5s) var(--ease-out) var(--ol-v, 0.3s); }
+}
+@media (prefers-reduced-motion: reduce) { .page-ctrl .outline__line { transition: none !important; } }
+
+/* ---------- Rynek (3472:7643): lewa kolumna 560 (tekst + zdjęcie 400×320 na dole) | Cechy konkurencji 560 ---------- */
+.page-ctrl .case-market__side { justify-content: flex-start; gap: 0; }
+.page-ctrl .case-market__sticky { flex: 1 0 auto; padding-bottom: var(--spacing-24); }
+@media (min-width: 901px) { .page-ctrl .case-market__sticky { flex: none; padding-bottom: 0; } .page-ctrl .case-market__side { justify-content: space-between; } .page-ctrl .case-market__media { margin-top: var(--spacing-40); } }
+.page-ctrl .case-market__media { flex: none; }
+.page-ctrl .case-market__features { gap: var(--spacing-88); }
+.page-ctrl .case-market__subtitle { font-weight: 500; letter-spacing: -0.02em; }
+.page-ctrl .case-market .limits { gap: 0; }
+.page-ctrl .case-market .limit { padding: var(--spacing-24) 0; border-bottom-color: var(--color-border-subtle); }
+.page-ctrl .case-market .limit:last-child { padding-bottom: var(--spacing-24); border-bottom: 1px solid var(--color-border-subtle); }
+
+/* listy Rynku i Ograniczeń */
+.page-ctrl .limit__num { color: var(--color-text-tertiary); }
+.page-ctrl .limit__title { font-weight: 600; letter-spacing: -0.02em; }
+
+/* ---------- Decyzja (3472:7688): tytuł z gradientem (bez leadu), kafle z obrysem; pierwszy z niebieskim symbolem 40 ---------- */
+.page-ctrl .case-verdict__title { background-image: linear-gradient(109.2deg, #f7f7f7 0.64%, #838383 92.03%); }
+.page-ctrl .verdict-tile {
+  border-radius: 0;
+  background: var(--color-bg-primary);
+  box-shadow: inset 0 0 0 1px var(--color-border-subtle);
+}
+.page-ctrl .verdict-tile__title { font-weight: 600; letter-spacing: -0.02em; }
+.page-ctrl .verdict-tile__desc { color: var(--color-text-tertiary); }
+.page-ctrl .verdict-tile__symbol { display: block; width: 40px; height: 40px; color: var(--color-bg-accent); }
+
+/* ---------- Ograniczenia (3472:7705): symbol 260 (white/15) zamiast szkła; lista gap 24, linie white/10 ---------- */
+.page-ctrl .case-limits__img { width: 260px; height: 260px; }
+.page-ctrl .case-limits .limits { gap: var(--spacing-24); }
+.page-ctrl .case-limits .limit { border-bottom-color: var(--color-line-10); }
+
+/* ---------- Wynik (3472:7743): wyśrodkowany – eyebrow, tytuł z gradientem, opis (gap 16) ---------- */
+.page-ctrl .case-outcome--ctrl .case-outcome__inner { flex-direction: column; align-items: center; gap: var(--spacing-16); text-align: center; }
+.page-ctrl .case-outcome--ctrl .case-outcome__heading { flex: none; width: 100%; align-items: center; gap: var(--spacing-16); }
+.page-ctrl .case-outcome--ctrl .case-outcome__title { background-image: linear-gradient(124.9deg, #f7f7f7 0.64%, #838383 92.03%); }
+.page-ctrl .case-outcome--ctrl .case-outcome__text { flex: none; }
+
+/* ---------- Refleksja (3472:7749): cytat 48 ---------- */
+.page-ctrl .case-reflection__quote { font-size: var(--font-size-3xl); }
+
+/* ---------- Odkryj więcej + przycisk „do góry” (3472:7772): web – białe koło 80, środek na krawędzi sekcji ---------- */
+@media (min-width: 721px) {
+  .page-ctrl .up-btn { background: var(--color-text-primary); color: var(--color-bg-primary); } /* mobile – niebieski jak 4F mobile */
+}
+
+/* ---------- Drawer „w pigułce” (3485:1887): tytuł 32 z gradientem ---------- */
+.page-ctrl .pill__title { background-image: linear-gradient(103.1deg, #f7f7f7 0.64%, #838383 92.03%); }
+.page-ctrl .pill__decision-text { color: var(--color-text-secondary); }
+.page-ctrl .pill__tile { border-radius: 0; } /* Figma 3485:1903 – bez zaokrągleń */
+
+/* ---------- Efekt „przyklejonego” nagłówka (Etapy prac, Rynek – jak Wyniki 4F; web ≥901 px) ----------
+   [data-sticky-lead] – nagłówek listy z gradientem (pełne tło → 0) stoi pod paskiem sekcji, elementy [data-sticky-list]
+   przewijają się pod nim; [data-sticky-media] (zdjęcie / lewa kolumna) stoi obok. Oba puszczają naraz, gdy ostatni
+   element listy jest w całości pod nagłówkiem (js/main.js – ujemny margines listy i wydłużony wiersz). */
+@media (min-width: 901px) {
+  .page-ctrl [data-sticky-scroll] [data-sticky-media] { position: sticky; top: 102px; }
+  .page-ctrl [data-sticky-scroll] [data-sticky-lead] {
+    position: sticky;
+    top: 70px;
+    z-index: 1;
+    margin-top: -32px;
+    padding: 32px 0 var(--spacing-88);
+    background: linear-gradient(to bottom, var(--color-bg-primary) 0, var(--color-bg-primary) calc(100% - var(--spacing-88)), rgba(0, 0, 0, 0) 100%);
+  }
+  .page-ctrl .case-stages__content, .page-ctrl .case-market__features { gap: 0; }
+  .page-ctrl .case-market__inner { align-items: flex-start; }
+  .page-ctrl .case-market__side { align-self: stretch; }
+}
+
+/* ---------- 721–1200 i ≤900 (bez makiety) ---------- */
+@media (max-width: 1200px) {
+  .page-ctrl .case-stages__body { gap: var(--spacing-64); }
+}
+@media (max-width: 900px) {
+  .page-ctrl .case-intro--ctrl .case-intro__side { align-self: stretch; flex-basis: auto; }
+  .page-ctrl .case-stages__body { flex-direction: column; }
+  .page-ctrl .case-stages--ctrl .case-stages__media { flex: none; width: 100%; max-width: 516px; }
+  .page-ctrl .case-stages__content { flex: none; width: 100%; margin-left: 0; gap: var(--spacing-40); }
+  .page-ctrl .case-market__features { gap: var(--spacing-40); }
+}
+
+/* ---------- Mobile 375 (bez makiety – wg webu i 4F mobile) ---------- */
+@media (max-width: 720px) {
+  /* header */
+  .page-ctrl .case-hero__title { background-image: linear-gradient(106.44deg, #f7f7f7 0.64%, #838383 92.03%); }
+  .page-ctrl .case-hero--ctrl .case-hero__media img { object-position: center; }
+
+  /* Wprowadzenie – liczby przewijane w bok jak w 4F, kapsułka kwadrat na końcu */
+  .page-ctrl .case-intro--ctrl .case-intro__action { padding-left: 0; }
+  .page-ctrl .case-intro--ctrl .case-intro__btn { padding: var(--spacing-8) var(--spacing-12); font-size: var(--font-size-sm); line-height: 22px; }
+  .page-ctrl .case-intro--ctrl .case-intro__media { width: 100%; }
+  .page-ctrl .case-intro--ctrl .intro-fact { width: 140px; }
+
+  /* Kontekst */
+  .page-ctrl .case-business__inner.container { padding-block: var(--spacing-32); }
+  .page-ctrl .case-business__title { font-weight: 600; }
+
+  /* Etapy prac – tytuł, podtytuł, etapy przewijane w bok (karty z linią u góry), zdjęcie na końcu */
+  .page-ctrl .case-stages--ctrl .case-stages__inner.container { display: flex; gap: var(--spacing-24); padding: var(--spacing-32) var(--spacing-16); }
+  .page-ctrl .case-stages__body { gap: var(--spacing-24); }
+  .page-ctrl .case-stages--ctrl .case-stages__media { order: 2; max-width: none; margin: 0; }
+  .page-ctrl .case-stages__content { gap: var(--spacing-24); }
+  .page-ctrl .case-stages--ctrl .case-stages__title { font-weight: 600; }
+  .page-ctrl .case-stages--ctrl .case-stages__sub { font-family: var(--font-body); font-weight: 400; font-size: var(--font-size-md); line-height: 28px; letter-spacing: 0; }
+  .page-ctrl .case-stages--ctrl .stage-list { gap: var(--spacing-16); }
+  .page-ctrl .case-stages--ctrl .stage { padding: var(--spacing-24) 0 0; gap: var(--spacing-8); border-top-color: var(--color-line-10); }
+  .page-ctrl .case-stages--ctrl .stage__title { font-size: var(--font-size-lg); }
+
+  /* Research – kafle przewijane w bok */
+  .page-ctrl .case-research__inner.container { padding-block: var(--spacing-32); }
+  .page-ctrl .case-research__title { font-weight: 600; }
+  .page-ctrl .research-tile { gap: var(--spacing-24); padding: var(--spacing-32); }
+  .page-ctrl .research-tile__title { flex: none; font-size: 18px; }
+
+  /* Cytaty – kafle 320, okręgi mniejsze */
+  .page-ctrl .case-quotes__title { font-size: var(--font-size-lg); font-weight: 600; }
+  .page-ctrl .case-quotes__rings { width: 420px; height: 420px; }
+  .page-ctrl .quote-card { width: 320px; min-height: 0; gap: var(--spacing-16); padding: var(--spacing-24); }
+  .page-ctrl .quote-card__text { font-size: 18px; line-height: normal; }
+  .page-ctrl .quote-card__person { flex-direction: row; }
+  .page-ctrl .quote-card__name { font-size: var(--font-size-md); }
+  .page-ctrl .quote-card__desc { font-weight: 400; letter-spacing: 0; }
+
+  /* Rynek */
+  .page-ctrl .case-market__title { font-weight: 600; }
+  .page-ctrl .case-market__sticky { padding-bottom: var(--spacing-24); }
+  .page-ctrl .case-market__features { gap: var(--spacing-8); }
+  .page-ctrl .case-market .limit { padding: var(--spacing-16) 0; border-bottom-color: var(--color-line-10); }
+  .page-ctrl .case-market .limit:last-child { padding-bottom: var(--spacing-16); border-bottom-color: var(--color-line-10); }
+
+  /* Decyzja */
+  .page-ctrl .case-verdict__title { font-weight: 600; background-image: linear-gradient(106.4deg, #f7f7f7 0.64%, #838383 92.03%); }
+  .page-ctrl .verdict-tile__symbol { width: 32px; height: 32px; }
+
+  /* Ograniczenia */
+  .page-ctrl .case-limits__title { font-weight: 600; }
+  .page-ctrl .case-limits__img { width: 160px; height: 160px; margin-block: 0; }
+  .page-ctrl .case-limits .limits { gap: var(--spacing-16); }
+
+  /* Wynik */
+  .page-ctrl .case-outcome--ctrl .case-outcome__title { font-weight: 600; background-image: linear-gradient(110deg, #f7f7f7 0.64%, #838383 92.03%); }
+
+  /* Refleksja – jak 4F mobile */
+  .page-ctrl .case-reflection { background: var(--color-surface-2); }
+  .page-ctrl .case-reflection__quote { font-size: var(--font-size-lg); }
+
+  /* drawer / strona w pigułce (3485:1854) */
+  .page-ctrl .pill__title { background-image: linear-gradient(102.8deg, #f7f7f7 0.64%, #838383 92.03%); }
+}
+
+/* Tag czasu czytania na jasnym zdjęciu (01.12 – nowa żółta grafika CTRL+; Figma SG 3426:5232: tekst i obrys #121212) */
+.page-home .project__time--dark, .more__time--dark { border-color: #121212; color: #121212; }

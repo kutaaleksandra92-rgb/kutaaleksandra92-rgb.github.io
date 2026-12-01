@@ -12,7 +12,7 @@
   <link rel="preload" href="../assets/fonts/Aspekta-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/Aspekta-500.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="../css/style.css?v=109">
+  <link rel="stylesheet" href="../css/style.css?v=110">
   <!-- Efekt pojawiania się treści (wariant C, 24.11): klasa przed pierwszym malowaniem – bez mignięcia. Gdy main.js się nie wczyta, po 3 s treść pokazuje się bez efektu. -->
   <script>
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
@@ -60,7 +60,7 @@
   <main>
     <!-- ============ HEADER / HERO ============ -->
     <section class="hero" aria-labelledby="hero-title"
-      data-hero-trail="../assets/images/hero/hero-4f.jpg?v=3 ../assets/images/hero/hero-ctrl.jpg?v=2 ../assets/images/hero/hero-hc.jpg?v=2 ../assets/images/hero/hero-esa.jpg?v=2 ../assets/images/hero/hero-warsztat.jpg">
+      data-hero-trail="../assets/images/hero/hero-4f.jpg?v=3 ../assets/images/hero/hero-ctrl.jpg?v=3 ../assets/images/hero/hero-hc.jpg?v=2 ../assets/images/hero/hero-esa.jpg?v=2 ../assets/images/hero/hero-warsztat.jpg">
       <!-- Miniatury projektów podążające za kursorem (tylko web z myszą) – lista obrazów w data-hero-trail -->
       <div class="hero__trail" aria-hidden="true"></div>
       <div class="hero__content container">
@@ -114,10 +114,10 @@
           <div class="project project--small">
             <a href="projekty/ctrl.html" class="project__media" aria-label="CTRL+ – case study in a nutshell" data-drawer-open="pigulka-ctrl" aria-haspopup="dialog">
               <picture>
-                <source media="(max-width: 720px)" srcset="../assets/images/projekty/projekt-ctrl-mobile.jpg">
-                <img src="../assets/images/projekty/projekt-ctrl.jpg?v=3" alt="Glass vials with liquid in a black-and-white photo" width="435" height="329" loading="lazy">
+                <source media="(max-width: 720px)" srcset="../assets/images/projekty/projekt-ctrl-mobile.jpg?v=2">
+                <img src="../assets/images/projekty/projekt-ctrl.jpg?v=4" alt="Golden supplement capsules arranged in rows on a yellow background" width="435" height="329" loading="lazy">
               </picture>
-              <span class="project__time">5 min read</span>
+              <span class="project__time project__time--dark">5 min read</span>
             </a>
             <div class="project__body">
               <ul class="meta" aria-label="Scope">
@@ -256,12 +256,13 @@
     </div>
 
     <!-- CTRL+ – treść z projekty/ctrl.html -->
-    <div class="drawer" id="pigulka-ctrl" role="dialog" aria-modal="true" aria-labelledby="pill-title-ctrl" hidden>
+    <div class="drawer page-ctrl" id="pigulka-ctrl" role="dialog" aria-modal="true" aria-labelledby="pill-title-ctrl" hidden>
       <div class="drawer__mask" data-drawer-close></div>
       <div class="drawer__panel pill">
         <div class="pill__scroll">
           <div class="pill__head">
             <div class="pill__heading">
+              <span class="pill__time">5 min read</span>
               <p class="pill__meta">Product Designer · Discovery · 18 IDIs</p>
               <h2 id="pill-title-ctrl" class="pill__title">CTRL+ | Product discovery for a new product</h2>
             </div>
@@ -285,7 +286,7 @@
           </section>
         </div>
         <div class="pill__bar">
-          <a href="projekty/ctrl.html" class="btn btn--cta pill__cta">Read the full case study <svg class="btn__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.05011 16.9498L16.9496 7.05027M11.2927 7.05027H16.9496V12.7071" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a href="projekty/ctrl.html" class="btn btn--cta pill__cta">Read the full case study (5 min read) <svg class="btn__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.05011 16.9498L16.9496 7.05027M11.2927 7.05027H16.9496V12.7071" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </div>
     </div>
@@ -414,6 +415,6 @@
     </form>
   </dialog>
 
-  <script src="../js/main.js?v=109"></script>
+  <script src="../js/main.js?v=110"></script>
 </body>
 </html>
