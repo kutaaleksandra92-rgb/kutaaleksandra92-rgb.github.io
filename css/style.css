@@ -4543,6 +4543,7 @@ html.has-modal { overflow: hidden; }
 .page-ctrl .pill__title { background-image: linear-gradient(103.1deg, #f7f7f7 0.64%, #838383 92.03%); }
 .page-ctrl .pill__decision-text { color: var(--color-text-secondary); }
 .page-ctrl .pill__tile { border-radius: 0; } /* Figma 3485:1903 – bez zaokrągleń */
+.page-4f .pill__tile { border-radius: 0; } /* 02.12: drawer 4F, Figma 3449:12135 „number tile” – bez zaokrągleń */
 
 /* ---------- Efekt „przyklejonego” nagłówka (Etapy prac, Rynek – jak Wyniki 4F; web ≥901 px) ----------
    [data-sticky-lead] – nagłówek listy z gradientem (pełne tło → 0) stoi pod paskiem sekcji, elementy [data-sticky-list]
