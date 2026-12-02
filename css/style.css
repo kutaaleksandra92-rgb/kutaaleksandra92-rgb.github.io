@@ -4899,3 +4899,21 @@ html.has-modal { overflow: hidden; }
   .page-dos .btn--cta, .page-dos .btn--secondary { transition: none; }
   .page-dos .btn:hover img { animation: none !important; }
 }
+
+/* Projekt zanonimizowany (Warsztat, 01.12 – Figma SG 3430:8185): rozmyte logo w obrazie + podpis na środku zdjęcia (tekst w HTML – tłumaczony w EN) */
+.media-note {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  width: max-content;
+  max-width: calc(100% - 48px);
+  transform: translate(-50%, -50%);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: var(--font-size-sm);
+  line-height: 22px;
+  text-align: center;
+  color: var(--color-text-primary);
+  pointer-events: none;
+}
