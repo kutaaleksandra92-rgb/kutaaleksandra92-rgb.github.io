@@ -11,7 +11,7 @@
   <link rel="preload" href="../assets/fonts/Aspekta-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/Aspekta-500.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="../css/style.css?v=116">
+  <link rel="stylesheet" href="../css/style.css?v=117">
   <!-- Efekt pojawiania się treści jak na Stronie Głównej (wariant C) – klasa przed pierwszym malowaniem. Gdy main.js się nie wczyta, po 3 s treść pokazuje się bez efektu. -->
   <script>
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
@@ -121,9 +121,9 @@
         </div>
         <div class="case-intro__side">
           <ul class="intro-facts">
-            <li class="intro-fact"><span class="intro-fact__value">87%</span><span class="intro-fact__label">Porzuceń koszyka w aplikacji</span></li>
-            <li class="intro-fact"><span class="intro-fact__value">15%</span><span class="intro-fact__label">Klientów skanowało kartę lojalnościową w salonach</span></li>
-            <li class="intro-fact"><span class="intro-fact__value">5%</span><span class="intro-fact__label">Stała zniżka dla zalogowanych (pasywny program lojalnościowy)</span></li>
+            <li class="intro-fact"><span class="intro-fact__value" data-count>87%</span><span class="intro-fact__label">Porzuceń koszyka w aplikacji</span></li>
+            <li class="intro-fact"><span class="intro-fact__value" data-count>15%</span><span class="intro-fact__label">Klientów skanowało kartę lojalnościową w salonach</span></li>
+            <li class="intro-fact"><span class="intro-fact__value" data-count>5%</span><span class="intro-fact__label">Stała zniżka dla zalogowanych (pasywny program lojalnościowy)</span></li>
           </ul>
           <div class="case-intro__action">
             <!-- web: otwiera drawer (js/main.js [data-drawer-open]); mobile: osobna strona -->
@@ -382,23 +382,23 @@
             <p class="case-results__lead">Wyniki były monitorowane od momentu uruchomienia programu 4F Team (kwiecień 2025) aż do końca roku.</p>
             <ul class="results">
               <li class="result">
-                <span class="result__value">+50%</span>
+                <span class="result__value" data-count>+50%</span>
                 <p class="result__desc"><strong>Przychody ze sprzedaży</strong> w aplikacji mobilnej od początku roku (w porównaniu do roku poprzedniego)</p>
               </li>
               <li class="result">
-                <span class="result__value">NPS 9,37/10</span>
+                <span class="result__value" data-count>NPS 9,37/10</span>
                 <p class="result__desc">Na próbie <strong>32 tys. odpowiedzi</strong> po wdrożeniu zmian</p>
               </li>
               <li class="result">
-                <span class="result__value">1 047 565</span>
+                <span class="result__value" data-count>1 047 565</span>
                 <p class="result__desc"><strong>Nowi członkowie programu 4F Team</strong> od opublikowania, w tym 70% dokonało zakupów w 2 tygodnie od dołączenia a 1/3 wróciła na kolejne zakupy w apce</p>
               </li>
               <li class="result">
-                <span class="result__value">365 MLN</span>
+                <span class="result__value" data-count>365 MLN</span>
                 <p class="result__desc"><strong>Zdobytych punktów</strong> w programie 4F Team</p>
               </li>
               <li class="result">
-                <span class="result__value">5,3 MLN</span>
+                <span class="result__value" data-count>5,3 MLN</span>
                 <p class="result__desc"><strong>Wygenerowanych kuponów rabatowych</strong> dla członków 4F Team</p>
               </li>
             </ul>
@@ -550,6 +550,6 @@
     </form>
   </dialog>
 
-  <script src="../js/main.js?v=116"></script>
+  <script src="../js/main.js?v=117"></script>
 </body>
 </html>

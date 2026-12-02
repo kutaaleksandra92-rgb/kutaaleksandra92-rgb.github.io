@@ -329,18 +329,28 @@ document.querySelectorAll('[data-hero-trail]').forEach((hero) => {
 function countUp(el, delay = 0) {
   const text = el.dataset.final || el.textContent;
   el.dataset.final = text;
-  const m = text.match(/\d+(?:[.,]\d+)?/);
+  /* 02.12: liczby z separatorem tysięcy („1 047 565”) i kropką dziesiętną (wersja EN) – zachowujemy oryginalny zapis */
+  const m = text.match(/\d{1,3}(?:[   ]\d{3})+(?![\d.,])|\d+(?:[.,]\d+)?/);
   if (!m) return;
   cancelAnimationFrame(el._countRaf || 0);
-  const target = parseFloat(m[0].replace(',', '.'));
-  const decimals = (m[0].split(/[.,]/)[1] || '').length;
+  const group = (m[0].match(/[   ]/) || [null])[0];
+  const decSep = group ? '' : ((m[0].match(/[.,]/) || [''])[0]);
+  const raw = group ? m[0].split(group).join('') : m[0].replace(',', '.');
+  const target = parseFloat(raw);
+  const decimals = decSep ? m[0].split(decSep)[1].length : 0;
+  const fmt = (v) => {
+    let s = v.toFixed(decimals);
+    if (decSep) s = s.replace('.', decSep);
+    if (group) s = s.replace(/\B(?=(\d{3})+(?!\d))/g, group);
+    return s;
+  };
   const dur = 1200;
   const t0 = performance.now() + delay * 1000;
   el.setAttribute('aria-label', text);
   const tick = (now) => {
     const p = Math.min(Math.max((now - t0) / dur, 0), 1);
     const eased = 1 - Math.pow(1 - p, 3);
-    el.textContent = text.replace(m[0], (target * eased).toFixed(decimals).replace('.', ','));
+    el.textContent = text.replace(m[0], fmt(target * eased));
     if (p < 1) el._countRaf = requestAnimationFrame(tick); else el.textContent = text;
   };
   el._countRaf = requestAnimationFrame(tick);

@@ -4380,7 +4380,7 @@ html.has-modal { overflow: hidden; }
 .page-ctrl .case-intro--ctrl .case-intro__media { width: 440px; max-width: 100%; }
 .page-ctrl .case-intro--ctrl .case-intro__side { flex: 0 1 409px; align-self: flex-end; gap: 0; }
 .page-ctrl .case-intro--ctrl .case-intro__action { padding-left: var(--spacing-32); }
-.page-ctrl [data-count] { font-variant-numeric: tabular-nums; }
+:is(.page-ctrl, .page-4f) [data-count] { font-variant-numeric: tabular-nums; }
 
 /* ---------- Kontekst biznesowy (3472:7407) ---------- */
 .page-ctrl .case-business__subtitle { font-weight: 600; }
