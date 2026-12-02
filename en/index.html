@@ -12,7 +12,7 @@
   <link rel="preload" href="../assets/fonts/Aspekta-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/Aspekta-500.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="../css/style.css?v=114">
+  <link rel="stylesheet" href="../css/style.css?v=115">
   <!-- Efekt pojawiania się treści (wariant C, 24.11): klasa przed pierwszym malowaniem – bez mignięcia. Gdy main.js się nie wczyta, po 3 s treść pokazuje się bez efektu. -->
   <script>
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
@@ -389,10 +389,10 @@
   </footer>
 
   <!-- ============ BANER „Portfolio w skrócie” (26.11 – web 3442:2766, mobile 3445:10039) – przyklejony do dołu ekranu.
-       Link do skróconego portfolio – DO UZUPEŁNIENIA (Ola podeśle); na razie przycisk nieaktywny. ============ -->
+       Link do skróconego portfolio – PDF w assets/selected-projects/ (02.12; EN: AleksandraKuta_SelectedProjects.pdf). ============ -->
   <aside class="sg-banner" aria-label="Portfolio at a glance">
     <p class="sg-banner__text">No time to read? You will find a short overview of my projects under the button</p>
-    <a class="sg-banner__btn" role="link" aria-disabled="true" data-todo="link to the short portfolio">
+    <a class="sg-banner__btn" href="../assets/selected-projects/AleksandraKuta_SelectedProjects.pdf" target="_blank" rel="noopener">
       <img src="../assets/icons/sg/pdf.svg" alt="" width="20" height="20">
       Portfolio at a glance
       <img src="../assets/icons/sg/arrow.svg" alt="" width="24" height="24">
@@ -418,6 +418,6 @@
     </form>
   </dialog>
 
-  <script src="../js/main.js?v=114"></script>
+  <script src="../js/main.js?v=115"></script>
 </body>
 </html>

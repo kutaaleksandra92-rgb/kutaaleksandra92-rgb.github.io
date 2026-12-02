@@ -4324,7 +4324,8 @@ html.has-modal { overflow: hidden; }
   .page-4f .btn--cta:hover, .page-ctrl .btn--cta:hover, .page-rozwoj .btn--cta:hover { background-color: #3584f7; }
   .page-4f .btn--cta:hover .btn__icon, .page-ctrl .btn--cta:hover .btn__icon,
   .page-rozwoj .btn--cta:hover > img:last-child,
-  :is(.page-home, .page-rozwoj, .page-dos) .home-footer__cta:hover > img:last-child {
+  :is(.page-home, .page-rozwoj, .page-dos) .home-footer__cta:hover > img:last-child,
+  .sg-banner__btn:hover > img:last-child { /* 02.12: baner „Portfolio w skrócie” jak przycisk LinkedIn */
     animation: nav-cta-arrow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   }
   :is(.page-home, .page-rozwoj, .page-dos) .home-footer__cta:hover,
@@ -4336,7 +4337,7 @@ html.has-modal { overflow: hidden; }
   .page-4f .btn--cta, .page-ctrl .btn--cta, .page-rozwoj .btn--cta, .home-footer__cta, .sg-banner__btn, .page-rozwoj .course__btn,
   .page-rozwoj .course__btn img { transition: none; }
   .page-4f .btn--cta:hover .btn__icon, .page-ctrl .btn--cta:hover .btn__icon, .page-rozwoj .btn--cta:hover > img:last-child,
-  .home-footer__cta:hover > img:last-child { animation: none !important; }
+  .home-footer__cta:hover > img:last-child, .sg-banner__btn:hover > img:last-child { animation: none !important; }
   .page-rozwoj .course__btn:hover img { animation: none; }
 }
 
