@@ -5,17 +5,22 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Healthy Cities – Aleksandra Kuta</title>
-  <meta name="description" content="Healthy Cities – jak zamienić aktywność użytkowników w 15 tysięcy posadzonych drzew.">
+  <meta name="description" content="Healthy Cities – jak zamienić aktywność użytkowników w 15 tysięcy posadzonych drzew. Case study: warsztaty, grywalizacja i aplikacja dla LUX MED.">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <!-- Fonty Aspekta hostowane lokalnie (24.11) – 400 tekst, 500 nagłówki -->
   <link rel="preload" href="../assets/fonts/Aspekta-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/Aspekta-500.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="../css/style.css?v=119">
-  <!-- ROBOCZE (03.12): oznaczenia miejsc do uzupełnienia (placeholdery grafik i teksty do potwierdzenia). Przed publikacją usunąć ten link -->
-  <link rel="stylesheet" href="../css/robocze.css?v=2">
+  <link rel="stylesheet" href="../css/style.css?v=123">
+  <!-- Efekt pojawiania się treści jak w 4F (wariant C) – klasa przed pierwszym malowaniem. Gdy main.js się nie wczyta, po 3 s treść pokazuje się bez efektu. -->
+  <script>
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+      document.documentElement.classList.add('reveal');
+      setTimeout(function () { if (!window.__revealReady) document.documentElement.classList.remove('reveal'); }, 3000);
+    }
+  </script>
 </head>
-<body>
+<body class="page-hc" data-reveal-page>
 
   <!-- ============ NAWIGACJA (30.11 – nowa nawigacja główna jak na SG: komponent „nav bar” 3443:7218 + wersja językowa) ============ -->
   <header class="site-header">
@@ -51,19 +56,17 @@
   </header>
 
   <main>
-    <!-- ============ HEADER (web 3334:6468, mobile 3334:5895) ============ -->
+    <!-- ============ HEADER (03.12: wersja skrócona 3544:456) ============ -->
     <section class="case-hero case-hero--hc" aria-labelledby="case-title">
       <div class="case-hero__content container">
         <div class="case-hero__heading">
           <div class="case-hero__logo case-hero__logo--hc">
             <img src="../assets/icons/hc/logo-luxmed.svg" alt="LUX MED" width="107" height="32">
           </div>
-
           <h1 id="case-title" class="case-hero__title">
             Healthy Cities - jak zamienić aktywność użytkowników w 15 tysięcy posadzonych drzew
           </h1>
         </div>
-
         <dl class="case-info">
           <div class="case-info__item">
             <dt>Moja rola</dt>
@@ -71,7 +74,7 @@
           </div>
           <div class="case-info__item">
             <dt>Czas</dt>
-            <dd>Luty – sierpień 2024</dd>
+            <dd>2024</dd>
           </div>
           <div class="case-info__item">
             <dt>Obszar</dt>
@@ -79,55 +82,57 @@
           </div>
         </dl>
       </div>
-
       <div class="case-hero__media container">
         <picture>
-          <source media="(max-width: 720px)" srcset="../assets/images/projekty/hc-header-mobile.jpg">
-          <img src="../assets/images/projekty/hc-header.jpg" alt="Aplikacja Healthy Cities z licznikiem kroków na ekranie telefonu i odznaka Mobile Trends Award 2024" width="1200" height="544">
+          <source media="(max-width: 720px)" srcset="../assets/images/projekty/hc-header-2-mobile.jpg">
+          <img src="../assets/images/projekty/hc-header-2.jpg" alt="Aplikacja Healthy Cities z licznikiem kroków na ekranie telefonu na tle zielonych pasów" width="1200" height="544">
         </picture>
       </div>
     </section>
-    <!-- ============ NAWIGACJA CASE STUDY (sticky; logika w js/main.js) – linki tylko do gotowych sekcji ============ -->
+    <!-- ============ NAWIGACJA CASE STUDY (sticky; logika w js/main.js) – linki wg Figmy 3544:493 ============ -->
     <nav class="case-nav" aria-label="Sekcje case study">
       <div class="case-nav__bar">
         <ul class="case-nav__list">
           <li><a href="#wprowadzenie" class="case-nav__link" data-label="Wprowadzenie">Wprowadzenie</a></li>
           <li><a href="#kontekst" class="case-nav__link" data-label="Kontekst zmian">Kontekst zmian</a></li>
           <li><a href="#proces" class="case-nav__link" data-label="Proces">Proces</a></li>
-          <li><a href="#research" class="case-nav__link" data-label="Research">Research</a></li>
-          <li><a href="#strategia" class="case-nav__link" data-label="Strategia">Strategia</a></li>
-          <li><a href="#decyzja-1" class="case-nav__link" data-label="Decyzje" data-sections="decyzja-1 poziomy nagrody decyzja-2 decyzja-3">Decyzje</a></li>
-          <li><a href="#trade-off" class="case-nav__link" data-label="Trade-off">Trade-off</a></li>
+          <li><a href="#strategia" class="case-nav__link" data-label="Research i strategia">Research i strategia</a></li>
+          <li><a href="#projekt" class="case-nav__link" data-label="Projekt">Projekt</a></li>
+          <li><a href="#grywalizacja" class="case-nav__link" data-label="Grywalizacja">Grywalizacja</a></li>
+          <li><a href="#logika-nagrod" class="case-nav__link" data-label="Logika nagród">Logika nagród</a></li>
+          <li><a href="#dane" class="case-nav__link" data-label="Dane">Dane</a></li>
+          <li><a href="#retro" class="case-nav__link" data-label="Retro">Retro</a></li>
           <li><a href="#wyniki" class="case-nav__link" data-label="Wyniki">Wyniki</a></li>
           <li><a href="#refleksja" class="case-nav__link" data-label="Refleksja">Refleksja</a></li>
+          <li><a href="#linki" class="case-nav__link" data-label="Przetestuj rozwiązanie">Przetestuj rozwiązanie</a></li>
           <li><a href="#odkryj-wiecej" class="case-nav__link" data-label="Odkryj więcej">Odkryj więcej</a></li>
         </ul>
       </div>
     </nav>
-    <!-- ============ WPROWADZENIE (web 3334:6606) – układ .case-intro jak 4F ============ -->
+    <!-- ============ WPROWADZENIE (3544:494) – obiekt 3D unosi się w pętli ============ -->
     <section class="case-intro case-intro--hc" id="wprowadzenie" aria-labelledby="intro-title">
       <div class="container case-intro__inner">
         <div class="case-intro__main">
           <h2 id="intro-title" class="case-intro__title"><span class="case-intro__muted">Nowa aplikacja miała angażować użytkowników, ale </span>problemy z synchronizacją danych wpływały<span class="case-intro__muted"> na ich doświadczenie</span></h2>
-          <div class="case-intro__media">
-            <img src="../assets/images/projekty/hc-wprowadzenie.jpg?v=5" alt="Szara pinezka" width="400" height="400" loading="lazy">
-          </div>
+          <picture class="case-intro__media">
+            <img class="hc-float" src="../assets/images/projekty/hc-wprowadzenie-2.jpg" alt="Splecione ciemne obręcze – obiekt 3D" width="400" height="400" loading="lazy">
+          </picture>
         </div>
         <div class="case-intro__side">
           <ul class="intro-facts">
-            <li class="intro-fact"><span class="intro-fact__value">15 286</span><span class="intro-fact__label">Uczestników wyzwania</span></li>
-            <li class="intro-fact"><span class="intro-fact__value">1,5 mln km</span><span class="intro-fact__label">Pokonanego dystansu</span></li>
-            <li class="intro-fact"><span class="intro-fact__value">1,9 mld</span><span class="intro-fact__label">Wykonanych kroków</span></li>
-            <li class="intro-fact"><span class="intro-fact__value">15 286</span><span class="intro-fact__label">Posadzonych drzew</span></li>
+            <li class="intro-fact"><span class="intro-fact__value" data-count>15 286</span><span class="intro-fact__label">Uczestników wyzwania</span></li>
+            <li class="intro-fact"><span class="intro-fact__value" data-count>1,5 mln km</span><span class="intro-fact__label">Pokonanego dystansu</span></li>
+            <li class="intro-fact"><span class="intro-fact__value" data-count>1,9 mld</span><span class="intro-fact__label">Wykonanych kroków</span></li>
+            <li class="intro-fact"><span class="intro-fact__value" data-count>15 286</span><span class="intro-fact__label">Posadzonych drzew</span></li>
           </ul>
           <div class="case-intro__action">
-            <!-- „Case Study w pigułce” – drawer czeka na treść (makieta 3362:3462 to jeszcze kopia z CTRL+) -->
-            <a class="btn btn--cta case-intro__btn" role="link" aria-disabled="true">Case Study w pigułce <svg class="btn__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.05011 16.9498L16.9496 7.05027M11.2927 7.05027H16.9496V12.7071" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <!-- web: otwiera drawer (js/main.js [data-drawer-open]); mobile: osobna strona -->
+            <a href="healthy-cities-w-pigulce.html" class="btn btn--cta btn--lg case-intro__btn" data-drawer-open="pigulka" aria-haspopup="dialog">Case Study w pigułce <svg class="btn__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.05011 16.9498L16.9496 7.05027M11.2927 7.05027H16.9496V12.7071" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
         </div>
       </div>
     </section>
-    <!-- ============ KONTEKST (web 3353:7119) – układ .case-decision jak 4F ============ -->
+    <!-- ============ KONTEKST (3544:523) – układ Decyzji I 4F ============ -->
     <section class="case-decision case-decision--hc" id="kontekst" aria-labelledby="context-title">
       <div class="container case-decision__inner">
         <div class="case-decision__top">
@@ -137,7 +142,7 @@
             <p class="case-decision__lead">Zidentyfikowaliśmy 3 obszary wymagające zmian</p>
           </div>
           <div class="case-decision__media">
-            <img src="../assets/images/projekty/hc-kontekst.jpg?v=3" alt="Zielona tarcza strzelnicza" width="516" height="478" loading="lazy">
+            <img src="../assets/images/projekty/hc-kontekst-2.jpg" alt="Mały beżowy komputer ze smutną buźką na ekranie" width="516" height="478" loading="lazy">
           </div>
         </div>
         <hr class="case-decision__divider">
@@ -166,416 +171,290 @@
         </ul>
       </div>
     </section>
-    <!-- ============ PROCES (03.12 – brak makiety; układ .case-stages jak warsztat) – jak powstawała aplikacja ============ -->
-    <section class="case-stages case-stages--hc" id="proces" aria-labelledby="process-title">
-      <div class="container case-stages__inner">
-        <h2 id="process-title" class="case-stages__title">Sześć miesięcy od warsztatów do startu wyzwania</h2>
-        <p class="case-stages__sub">Luty – sierpień 2024 · projektowanie równolegle z developmentem</p>
-        <!-- DO UZUPEŁNIENIA: grafika procesu -->
-        <div class="case-stages__media todo-media" data-todo="Grafika procesu">
-          <p class="todo-media__label">Do uzupełnienia</p>
-          <p class="todo-media__desc">Zdjęcie z warsztatu z LUX MED, fragment tablicy priorytetów albo oś czasu luty–sierpień przerysowana w stylu strony</p>
-          <p class="todo-media__size">516 × 478 · mobile kwadrat 343</p>
+    <!-- ============ PROCES (3544:554) – oś czasu stoi, opis z gradientem stoi, etapy przewijają się pod nim ============ -->
+    <section class="hc-split hc-split--process" id="proces" aria-labelledby="process-title">
+      <div class="container hc-split__inner">
+        <div class="hc-split__head">
+          <h2 id="process-title" class="hc-title">Sześć miesięcy od warsztatów do startu wyzwania</h2>
         </div>
-        <ol class="stage-list">
-          <li class="stage">
-            <h3 class="stage__title">Cykl warsztatów z LUX MED</h3>
-            <p class="stage__desc">Razem ze strateżką prowadziłam warsztaty z działem marketingu klienta: problemy poprzedniej wersji, cele kampanii na 2024 rok, a potem zasady grywalizacji.</p>
-          </li>
-          <li class="stage">
-            <h3 class="stage__title">Benchmark i głos uczestników</h3>
-            <p class="stage__desc">Przygotowałam benchmark aplikacji konkurencyjnych. Razem ze zgłoszeniami uczestników poprzednich edycji pomógł ułożyć priorytety.</p>
-          </li>
-          <li class="stage">
-            <h3 class="stage__title">Priorytety</h3>
-            <p class="stage__desc">Grywalizacja, lepsze wsparcie użytkownika, edukacja oraz nowe sposoby rejestracji i dołączania do grup.</p>
-          </li>
-          <li class="stage">
-            <h3 class="stage__title">Logika poziomów i nagród</h3>
-            <p class="stage__desc">Na trzecim warsztacie klient zaakceptował drabinę poziomów i zasady wyłaniania zwycięzców. <strong class="stage__strong">Logika trafiła do regulaminu wyzwania.</strong></p>
-          </li>
-          <li class="stage">
-            <h3 class="stage__title">Projektowanie etapami</h3>
-            <p class="stage__desc">Design powstawał równolegle z developmentem, w kolejności: <strong class="stage__strong">pomoc, dashboard, rankingi</strong>. Projekty i decyzje techniczne akceptowaliśmy w tym samym rytmie.</p>
-          </li>
-          <li class="stage">
-            <h3 class="stage__title">Start wyzwania: <span class="stage__accent">30 dni, 6 000 kroków dziennie</span></h3>
-            <p class="stage__desc">Aplikacja musiała być gotowa na jeden intensywny miesiąc, który jest sercem całej kampanii.</p>
-          </li>
-        </ol>
-        <p class="case-stages__role"><strong>Moja rola:</strong> warsztaty (razem ze strateżką), benchmark i współtworzenie grywalizacji. Po stronie LUX MED pracowaliśmy głównie z działem marketingu, a dział UX udostępnił nam swój design system.</p>
-      </div>
-    </section>
-    <!-- ============ RESEARCH (web 3372:5094 / hover 3372:5161; mobile – brak makiety) – lista, zdjęcie po najechaniu ============ -->
-    <section class="case-needs" id="research" aria-labelledby="research-title">
-      <div class="container case-needs__inner">
-        <div class="case-needs__top">
-          <p class="case-decision__eyebrow">Research</p>
-          <h2 id="research-title" class="case-needs__title">Użytkownicy potrzebowali większej kontroli nad aktywnością i udziałem w wyzwaniu</h2>
-        </div>
-        <ul class="needs">
-          <li class="need">
-            <div class="need__media"><img src="../assets/images/projekty/hc-research-1.jpg" alt="Kłódka na klawiaturze laptopa" width="200" height="200" loading="lazy"></div>
-            <div class="need__text">
-              <p class="need__label">Prosta rejestracja</p>
-              <h3 class="need__title">Szybkie logowanie różnymi metodami</h3>
-            </div>
-          </li>
-          <li class="need">
-            <div class="need__media"><img src="../assets/images/projekty/hc-research-2.jpg" alt="Ludzie na przejściu dla pieszych z lotu ptaka" width="200" height="200" loading="lazy"></div>
-            <div class="need__text">
-              <p class="need__label">Elastyczne grupy</p>
-              <h3 class="need__title">Jednoczesna reprezentacja miasta i firmy</h3>
-            </div>
-          </li>
-          <li class="need">
-            <div class="need__media"><img src="../assets/images/projekty/hc-research-3.jpg" alt="Niebieskie sześciany z jednym szarym" width="200" height="200" loading="lazy"></div>
-            <div class="need__text">
-              <p class="need__label">Wiarygodne dane</p>
-              <h3 class="need__title">Dokładna synchronizacja kroków i dodatkowe aktywności</h3>
-            </div>
-          </li>
-          <li class="need">
-            <div class="need__media"><img src="../assets/images/projekty/hc-research-4.jpg" alt="Słuchawki z mikrofonem obok laptopa" width="200" height="200" loading="lazy"></div>
-            <div class="need__text">
-              <p class="need__label">Wsparcie</p>
-              <h3 class="need__title">Szybka pomoc i zarządzanie uczestnikami</h3>
-            </div>
-          </li>
-        </ul>
-      </div>
-    </section>
-    <!-- ============ STRATEGIA (web 3380:3358; mobile – brak makiety) – 4 kierunki, hover wg przykładu z Figma Make ============ -->
-    <section class="case-directions" id="strategia" aria-labelledby="strategy-title">
-      <div class="container case-directions__inner">
-        <div class="case-directions__top">
-          <div class="case-directions__heading">
-            <p class="case-decision__eyebrow">Strategia</p>
-            <h2 id="strategy-title" class="case-directions__title">Od problemów do doświadczeń</h2>
+        <div class="hc-split__body" data-sticky-scroll>
+          <div class="hc-split__media" data-sticky-media>
+            <figure class="hc-timeline" aria-label="Oś czasu projektu: luty – sierpień 2024">
+              <div class="hc-timeline__grid">
+                <span class="hc-timeline__month" style="grid-row: 1 / 3">Lut</span>
+                <span class="hc-timeline__month" style="grid-row: 3 / 5">Mar</span>
+                <span class="hc-timeline__month" style="grid-row: 5 / 7">Kwi</span>
+                <span class="hc-timeline__month" style="grid-row: 7 / 9">Maj</span>
+                <span class="hc-timeline__month" style="grid-row: 9 / 11">Cze</span>
+                <span class="hc-timeline__month" style="grid-row: 11 / 13">Lip</span>
+                <span class="hc-timeline__month" style="grid-row: 13 / 15">Sie</span>
+                <div class="hc-timeline__bar" style="grid-column: 2; grid-row: 1 / 5"><strong>Research i warsztaty</strong><span>Dokumentacja i akceptacja klienta</span></div>
+                <div class="hc-timeline__bar hc-timeline__bar--accent" style="grid-column: 3; grid-row: 4 / 13"><strong>Projekt UX/UI</strong><span>Od marca, etapami: pomoc, dashboard, rankingi</span></div>
+                <div class="hc-timeline__bar" style="grid-column: 4; grid-row: 4 / 13"><strong>Development</strong><span>Równolegle z projektem</span></div>
+                <div class="hc-timeline__bar hc-timeline__bar--short" style="grid-column: 2; grid-row: 13 / 15"><strong>Testy QA</strong></div>
+              </div>
+            </figure>
           </div>
-          <p class="case-directions__lead">Cztery kierunki, które przekładają złożone wyzwania na spójne, użyteczne i angażujące doświadczenie użytkownika.</p>
-        </div>
-        <ol class="directions">
-          <li class="direction">
-            <div class="direction__head">
-              <span class="direction__num">01</span>
-              <span class="direction__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Z"/><path d="M4.5 21c.7-3.2 3.5-5.5 7.5-5.5s6.8 2.3 7.5 5.5"/><path d="M18.5 5.5h4M20.5 3.5v4"/></svg></span>
-            </div>
-            <div class="direction__text">
-              <h3 class="direction__title">Uproszczenie onboardingu</h3>
-              <p class="direction__desc">Szybsza rejestracja i intuicyjna konfiguracja profilu.</p>
-            </div>
-          </li>
-          <li class="direction">
-            <div class="direction__head">
-              <span class="direction__num">02</span>
-              <span class="direction__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="9" r="3.25"/><circle cx="17" cy="8" r="2.5"/><path d="M2.5 20c.5-3.5 2.5-6 5.5-6s5 2.5 5.5 6"/><path d="M14.5 13c.7-.5 1.5-.8 2.5-.8 2.5 0 4.2 2 4.5 4.8"/></svg></span>
-            </div>
-            <div class="direction__text">
-              <h3 class="direction__title">Elastyczność uczestnictwa</h3>
-              <p class="direction__desc">Możliwość dołączenia do dwóch grup jednocześnie.</p>
-            </div>
-          </li>
-          <li class="direction">
-            <div class="direction__head">
-              <span class="direction__num">03</span>
-              <span class="direction__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="2.5" width="13" height="19" rx="3"/><path d="M9 6h6M9 18h6"/><path d="m8.5 13 2-2 2 2 3-3"/></svg></span>
-            </div>
-            <div class="direction__text">
-              <h3 class="direction__title">Wiarygodność danych</h3>
-              <p class="direction__desc">Integracje z urządzeniami i aplikacjami monitorującymi aktywność.</p>
-            </div>
-          </li>
-          <li class="direction">
-            <div class="direction__head">
-              <span class="direction__num">04</span>
-              <span class="direction__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H4.5v2.5c0 2.2 1.5 4 3.5 4.5M16 4h3.5v2.5c0 2.2-1.5 4-3.5 4.5"/><path d="M8 3.5h8v4.2c0 3-1.8 5.3-4 5.3s-4-2.3-4-5.3V3.5Z"/><path d="M12 13v4M8.5 21h7M9.5 17h5v4"/></svg></span>
-            </div>
-            <div class="direction__text">
-              <h3 class="direction__title">Długofalowe zaangażowanie</h3>
-              <p class="direction__desc">Grywalizacja, rankingi i funkcje społecznościowe.</p>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
-    <!-- ============ DECYZJA I – GRYWALIZACJA (03.12 – brak makiety; układ .case-decision jak 4F) ============ -->
-    <section class="case-decision case-decision--hcd" id="decyzja-1" aria-labelledby="decision-1-title">
-      <div class="container case-decision__inner">
-        <div class="case-decision__top">
-          <div class="case-decision__text">
-            <p class="case-decision__eyebrow">Decyzja I</p>
-            <h2 id="decision-1-title" class="case-decision__title">Poziomy, które nagradzają regularność, a nie jednorazowy wysiłek</h2>
-            <p class="case-decision__lead">Pięć poziomów za kolejne dni z rzędu z celem 6 000 kroków, odznaki za aktywność w aplikacji i rankingi grup. Mechanikę współtworzyłam i dopracowywaliśmy ją z LUX MED na warsztatach.</p>
-          </div>
-          <div class="case-decision__media todo-media" data-todo="Decyzja I – ekran odznak">
-            <p class="todo-media__label">Do uzupełnienia</p>
-            <p class="todo-media__desc">Ekran „Odznaki” (statystyki, poziom, nagrody) na telefonie, na ciemnym tle</p>
-            <p class="todo-media__size">516 × 478 · mobile 343 × 318</p>
-          </div>
-        </div>
-        <hr class="case-decision__divider">
-        <ul class="benefits">
-          <li class="benefit">
-            <img class="benefit__icon" src="../assets/icons/hc/odznaka.svg" alt="" width="24" height="24">
-            <div class="benefit__text">
-              <h3 class="benefit__title">Odznaki i poziomy</h3>
-              <p class="benefit__desc">Systematyczność, poziom i nagrody widoczne w jednym miejscu.</p>
-            </div>
-          </li>
-          <li class="benefit">
-            <img class="benefit__icon" src="../assets/icons/hc/ranking.svg" alt="" width="24" height="24">
-            <div class="benefit__text">
-              <h3 class="benefit__title">Rankingi</h3>
-              <p class="benefit__desc">Rywalizacja miast, firm i drużyn przez cały miesiąc wyzwania.</p>
-            </div>
-          </li>
-          <li class="benefit">
-            <img class="benefit__icon" src="../assets/icons/hc/wyzwanie.svg" alt="" width="24" height="24">
-            <div class="benefit__text">
-              <h3 class="benefit__title">Mini-wyzwania</h3>
-              <p class="benefit__desc">Krótkie cele, które podtrzymują zaangażowanie między startem a metą.</p>
-            </div>
-          </li>
-        </ul>
-      </div>
-    </section>
-    <!-- ============ POZIOMY (03.12 – z 3. warsztatu z LUX MED; układ .case-limits jak warsztat) ============ -->
-    <section class="case-limits case-limits--hc" id="poziomy" aria-labelledby="levels-title">
-      <div class="container case-limits__inner">
-        <div class="case-limits__side">
-          <div class="case-limits__heading">
-            <p class="case-limits__eyebrow">Drabina poziomów</p>
-            <h2 id="levels-title" class="case-limits__title">Awans tylko za dni z rzędu</h2>
-            <p class="case-limits__lead">Chcieliśmy premiować tych, którzy realizują cel 6 000 kroków konsekwentnie. Dlatego poziom rośnie z liczbą dni z rzędu, a jeden rekordowy dzień nie wystarczy.</p>
-          </div>
-          <figure class="hc-feedback">
-            <blockquote class="hc-feedback__quote">„Nazwy super. Drobne zmiany w liczbie dni.”</blockquote>
-            <figcaption class="hc-feedback__source">Feedback LUX MED po 3. warsztacie – progi dni poprawiliśmy razem z klientem</figcaption>
-          </figure>
-        </div>
-        <ol class="limits">
-          <li class="limit">
-            <span class="limit__num">01</span>
-            <div class="limit__text">
-              <h3 class="limit__title">Pieszy Odkrywca</h3>
-              <p class="limit__desc">1–3 dni z rzędu po 6 000 kroków · waga 1</p>
-            </div>
-          </li>
-          <li class="limit">
-            <span class="limit__num">02</span>
-            <div class="limit__text">
-              <h3 class="limit__title">Wprawny Spacerowicz</h3>
-              <p class="limit__desc">4–6 dni z rzędu · waga 2</p>
-            </div>
-          </li>
-          <li class="limit">
-            <span class="limit__num">03</span>
-            <div class="limit__text">
-              <h3 class="limit__title">Tropiciel Ścieżek</h3>
-              <p class="limit__desc">7–13 dni z rzędu · waga 3</p>
-            </div>
-          </li>
-          <li class="limit">
-            <span class="limit__num">04</span>
-            <div class="limit__text">
-              <h3 class="limit__title">Wędrujący Mistrz</h3>
-              <p class="limit__desc">14–20 dni z rzędu · waga 4</p>
-            </div>
-          </li>
-          <li class="limit">
-            <span class="limit__num">05</span>
-            <div class="limit__text">
-              <h3 class="limit__title">Kroczący Guru</h3>
-              <p class="limit__desc">21 dni i więcej · waga 5</p>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
-    <!-- ============ KTO WYGRYWA (03.12 – logika nagród z 3. warsztatu; układ .case-verdict jak CTRL+) ============ -->
-    <section class="case-verdict case-verdict--hc" id="nagrody" aria-labelledby="rewards-title">
-      <div class="container case-verdict__inner">
-        <div class="case-verdict__heading">
-          <p class="case-verdict__eyebrow">Logika nagród</p>
-          <h2 id="rewards-title" class="case-verdict__title">Wygrywa grupa, która chodzi regularnie, a nie ta, która jest największa</h2>
-          <p class="case-verdict__lead">Każdy składnik liczymy w przeliczeniu na członka grupy, więc mała firma ma takie same szanse jak duże miasto. Przy remisie decyduje średnia liczba kroków na osobę. LUX MED zaakceptował tę logikę i wykorzystał ją w regulaminie wyzwania.</p>
-        </div>
-        <ul class="verdict-list">
-          <li class="verdict-tile verdict-tile--accent">
-            <span class="verdict-tile__num">01</span>
-            <h3 class="verdict-tile__title">Codzienny cel</h3>
-            <p class="verdict-tile__desc">Ile razy, średnio na osobę, grupa osiągnęła 6 000 kroków dziennie</p>
-          </li>
-          <li class="verdict-tile">
-            <span class="verdict-tile__num">02</span>
-            <h3 class="verdict-tile__title">Konsekwencja</h3>
-            <p class="verdict-tile__desc">Średnia waga poziomów członków grupy na koniec wyzwania (od 1 do 5)</p>
-          </li>
-          <li class="verdict-tile">
-            <span class="verdict-tile__num">03</span>
-            <h3 class="verdict-tile__title">Aktywność w aplikacji</h3>
-            <p class="verdict-tile__desc">Średnia liczba odznak zdobytych przez członka grupy</p>
-          </li>
-        </ul>
-        <p class="hc-note"><strong>Komunikat w aplikacji:</strong> „Skoro jesteś z nami, już jesteś wygrany!” Każdy uczestnik dostaje drzewo posadzone w jego imieniu, a o nagrodę dla grupy walczy się regularnością.</p>
-      </div>
-    </section>
-    <!-- ============ DECYZJA II – REJESTRACJA I GRUPY ============ -->
-    <section class="case-decision case-decision--hcd" id="decyzja-2" aria-labelledby="decision-2-title">
-      <div class="container case-decision__inner">
-        <div class="case-decision__top">
-          <div class="case-decision__text">
-            <p class="case-decision__eyebrow">Decyzja II</p>
-            <h2 id="decision-2-title" class="case-decision__title">Jedno konto, dwie drużyny: miasto i firma</h2>
-            <p class="case-decision__lead">Uczestnik reprezentuje jednocześnie swoje miasto i swojego pracodawcę, a pracownicy LUX MED mają własną grupę. Do tego doszły nowe metody logowania, żeby rejestracja nie zatrzymywała ludzi na starcie.</p>
-          </div>
-          <div class="case-decision__media todo-media" data-todo="Decyzja II – ekran grup">
-            <p class="todo-media__label">Do uzupełnienia</p>
-            <p class="todo-media__desc">Ekran „Do której grupy chcesz się zapisać?” (Miasto, Firma, Grupa LUX MED)</p>
-            <p class="todo-media__size">516 × 478 · mobile 343 × 318</p>
-          </div>
-        </div>
-        <hr class="case-decision__divider">
-        <ul class="benefits">
-          <li class="benefit">
-            <img class="benefit__icon" src="../assets/icons/hc/logowanie.svg" alt="" width="24" height="24">
-            <div class="benefit__text">
-              <h3 class="benefit__title">Szybsza rejestracja</h3>
-              <p class="benefit__desc">Kilka metod logowania do wyboru zamiast jednej ścieżki.</p>
-            </div>
-          </li>
-          <li class="benefit">
-            <img class="benefit__icon" src="../assets/icons/hc/grupy.svg" alt="" width="24" height="24">
-            <div class="benefit__text">
-              <h3 class="benefit__title">Podwójna reprezentacja</h3>
-              <p class="benefit__desc">Każdy krok liczy się jednocześnie dla miasta i dla firmy.</p>
-            </div>
-          </li>
-          <li class="benefit">
-            <img class="benefit__icon" src="../assets/icons/hc/organizacja.svg" alt="" width="24" height="24">
-            <div class="benefit__text">
-              <h3 class="benefit__title">Grupa LUX MED</h3>
-              <p class="benefit__desc">Osobna przestrzeń dla pracowników organizatora wyzwania.</p>
-            </div>
-          </li>
-        </ul>
-      </div>
-    </section>
-    <!-- ============ DECYZJA III – WIARYGODNE DANE ============ -->
-    <section class="case-decision case-decision--hcd" id="decyzja-3" aria-labelledby="decision-3-title">
-      <div class="container case-decision__inner">
-        <div class="case-decision__top">
-          <div class="case-decision__text">
-            <p class="case-decision__eyebrow">Decyzja III</p>
-            <h2 id="decision-3-title" class="case-decision__title">Kroki, którym można ufać</h2>
-            <p class="case-decision__lead">Użytkownik sam wybiera źródło danych: Apple Health, Health Connect, Garmin Connect albo telefon. Liczenie kroków działa też w samej aplikacji, więc nie zależy od zewnętrznych serwisów.</p>
-          </div>
-          <div class="case-decision__media todo-media" data-todo="Decyzja III – ekran Podłącz aplikację">
-            <p class="todo-media__label">Do uzupełnienia</p>
-            <p class="todo-media__desc">Ekran „Podłącz aplikację” z wyborem źródła danych</p>
-            <p class="todo-media__size">516 × 478 · mobile 343 × 318</p>
-          </div>
-        </div>
-        <hr class="case-decision__divider">
-        <ul class="benefits">
-          <li class="benefit">
-            <img class="benefit__icon" src="../assets/icons/hc/zrodlo.svg" alt="" width="24" height="24">
-            <div class="benefit__text">
-              <h3 class="benefit__title">Wybór źródła danych</h3>
-              <p class="benefit__desc">Integracje z aplikacjami zdrowotnymi i urządzeniami, których ludzie już używają.</p>
-            </div>
-          </li>
-          <li class="benefit">
-            <img class="benefit__icon" src="../assets/icons/hc/tlo.svg" alt="" width="24" height="24">
-            <div class="benefit__text">
-              <h3 class="benefit__title">Liczenie w tle</h3>
-              <p class="benefit__desc">Kroki zliczają się także wtedy, gdy aplikacja jest zamknięta.</p>
-            </div>
-          </li>
-          <li class="benefit">
-            <img class="benefit__icon" src="../assets/icons/hc/bateria.svg" alt="" width="24" height="24">
-            <div class="benefit__text">
-              <h3 class="benefit__title">Podpowiedzi ustawień</h3>
-              <p class="benefit__desc">Instrukcja, jak ustawić oszczędzanie baterii, żeby telefon nie „gubił” kroków.</p>
-            </div>
-          </li>
-        </ul>
-      </div>
-    </section>
-    <!-- ============ TRADE-OFF (układ jak 4F) ============ -->
-    <section class="case-tradeoff case-tradeoff--hc" id="trade-off" aria-labelledby="tradeoff-title">
-      <div class="container case-tradeoff__inner">
-        <h2 id="tradeoff-title" class="case-ba__heading">Trade-off</h2>
-        <div class="tradeoff">
-          <div class="data-tile data-tile--main">
-            <div class="data-tile__head">
-              <p class="data-tile__label data-tile__label--accent">Trade-off</p>
-              <img src="../assets/icons/4f/box.svg" alt="" width="24" height="24">
-            </div>
-            <p class="data-tile__lead">Zamiast domkniętej koncepcji całej aplikacji projektowaliśmy etapami, równolegle z developmentem. Zyskaliśmy czas do startu wyzwania, ale późne zmiany w projekcie były droższe.</p>
-          </div>
-          <div class="data-tile data-tile--side">
-            <div class="data-tile__head">
-              <p class="data-tile__label">Jak to rozwiązałam?</p>
-              <img src="../assets/icons/4f/zarowka.svg" alt="" width="24" height="24">
-            </div>
-            <!-- DO UZUPEŁNIENIA: potwierdzić – po potwierdzeniu usunąć klasę todo-text i atrybut data-todo -->
-            <p class="data-tile__text todo-text" data-todo="Trade-off – do potwierdzenia">Ustaliliśmy stałą kolejność dostarczania (pomoc, dashboard, rankingi) i zatwierdzaliśmy projekty razem z decyzjami technicznymi, żeby zespół nie czekał na design.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- ============ WYNIKI EDYCJI 2024 (układ .case-results jak 4F) ============ -->
-    <section class="case-results" id="wyniki" aria-labelledby="results-title">
-      <div class="container case-results__inner">
-        <h2 id="results-title" class="case-ba__heading">Wyniki edycji 2024</h2>
-        <div class="case-results__body">
-          <div class="case-results__media todo-media" style="--todo-ar: 524 / 781" data-todo="Wyniki – grafika">
-            <p class="todo-media__label">Do uzupełnienia</p>
-            <p class="todo-media__desc">Ekran dashboardu z licznikiem kroków albo zdjęcie z akcji sadzenia drzew</p>
-            <p class="todo-media__size">460 × 686 (pion) · mobile 343 szer.</p>
-          </div>
-          <div class="case-results__content">
-            <p class="case-results__lead">KPI 15 000 uczestników osiągnięty. Dane w porównaniu z edycją 2023. Aplikacja zdobyła Mobile Trends Awards 2024 w kategorii Social Initiatives / CSR in Mobile.</p>
-            <ul class="results">
-              <li class="result">
-                <span class="result__value">+45%</span>
-                <p class="result__desc"><strong>Uczestników</strong> niż rok wcześniej: 15 286 wobec 10 500</p>
+          <div class="hc-split__content">
+            <p class="hc-split__lead" data-sticky-lead>Luty – sierpień 2024 · projektowanie równolegle z developmentem</p>
+            <ul class="hc-list" data-sticky-list>
+              <li class="hc-item">
+                <h3 class="hc-item__title">Cykl warsztatów z LUX MED</h3>
+                <p class="hc-item__desc">Razem ze strateżką prowadziłam warsztaty z działem marketingu klienta: problemy poprzedniej wersji, cele kampanii na 2024 rok, a potem zasady grywalizacji.</p>
               </li>
-              <li class="result">
-                <span class="result__value">2,5×</span>
-                <p class="result__desc"><strong>Więcej pracowników LUX MED</strong> w wyzwaniu: 1 819 wobec 740</p>
+              <li class="hc-item">
+                <h3 class="hc-item__title">Benchmark i głos uczestników</h3>
+                <p class="hc-item__desc">Przygotowałam benchmark aplikacji konkurencyjnych. Razem ze zgłoszeniami uczestników poprzednich edycji pomógł ułożyć priorytety.</p>
               </li>
-              <li class="result">
-                <span class="result__value">111 firm</span>
-                <p class="result__desc"><strong>I 66 miast</strong> w rywalizacji, o 23% więcej firm niż w 2023</p>
+              <li class="hc-item">
+                <h3 class="hc-item__title">Projektowanie etapami</h3>
+                <p class="hc-item__desc">Design powstawał równolegle z developmentem, w kolejności: <strong>pomoc, dashboard, rankingi</strong>. Projekty i decyzje techniczne akceptowaliśmy w tym samym rytmie.</p>
               </li>
-              <li class="result">
-                <span class="result__value">41 ha</span>
-                <p class="result__desc"><strong>Odtworzonych torfowisk</strong> i 90 000 zł nagród na inicjatywy ekologiczne i społeczne</p>
-              </li>
-              <li class="result">
-                <span class="result__value">4 MLN</span>
-                <p class="result__desc"><strong>Osób w zasięgu</strong> 612 publikacji w mediach</p>
+              <li class="hc-item hc-item--note">
+                <p class="hc-item__desc"><strong>Moja rola:</strong> warsztaty (razem ze strateżką), benchmark i współtworzenie grywalizacji. Po stronie LUX MED pracowaliśmy głównie z działem marketingu, a dział UX udostępnił nam swój design system.</p>
               </li>
             </ul>
           </div>
         </div>
       </div>
     </section>
-    <!-- ============ REFLEKSJA (wspólny układ z 4F / CTRL+) ============ -->
-    <section class="case-reflection" id="refleksja" aria-labelledby="reflection-title">
+    <!-- ============ RESEARCH I STRATEGIA (3544:656) ============ -->
+    <section class="hc-strategy" id="strategia" aria-labelledby="strategy-title">
+      <div class="container hc-strategy__inner">
+        <div class="hc-strategy__top">
+          <div class="hc-strategy__heading">
+            <p class="hc-eyebrow">Research i strategia</p>
+            <h2 id="strategy-title" class="hc-strategy__title">Od problemów do doświadczeń</h2>
+          </div>
+          <p class="hc-strategy__lead">Cztery potrzeby z badań i warsztatów przełożyliśmy na cztery kierunki projektowe.</p>
+        </div>
+        <ol class="hc-tiles">
+          <li class="hc-tile">
+            <div class="hc-tile__head"><p class="hc-tile__label">01 · Potrzeba: prosta rejestracja</p><h3 class="hc-tile__title">Uproszczenie onboardingu</h3></div>
+            <p class="hc-tile__desc">Szybsza rejestracja i intuicyjna konfiguracja profilu.</p>
+          </li>
+          <li class="hc-tile">
+            <div class="hc-tile__head"><p class="hc-tile__label">02 · Potrzeba: elastyczne grupy</p><h3 class="hc-tile__title">Elastyczność uczestnictwa</h3></div>
+            <p class="hc-tile__desc">Możliwość dołączenia do dwóch grup jednocześnie.</p>
+          </li>
+          <li class="hc-tile">
+            <div class="hc-tile__head"><p class="hc-tile__label">03 · Potrzeba: wiarygodne dane</p><h3 class="hc-tile__title">Wiarygodność danych</h3></div>
+            <p class="hc-tile__desc">Integracje z urządzeniami i aplikacjami monitorującymi aktywność.</p>
+          </li>
+          <li class="hc-tile">
+            <div class="hc-tile__head"><p class="hc-tile__label">04 · Cel: zaangażowanie</p><h3 class="hc-tile__title">Długofalowe zaangażowanie</h3></div>
+            <p class="hc-tile__desc">Grywalizacja, rankingi i funkcje społecznościowe.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+    <!-- ============ PROJEKT – DECYZJE PROJEKTOWE (3544:687) – zdjęcie stoi, opis z gradientem stoi, lista przewija się pod nim ============ -->
+    <section class="hc-split hc-split--project" id="projekt" aria-labelledby="project-title">
+      <div class="container hc-split__inner">
+        <div class="hc-split__head">
+          <p class="hc-eyebrow">Projekt</p>
+          <h2 id="project-title" class="hc-title">Decyzje projektowe</h2>
+        </div>
+        <div class="hc-split__body" data-sticky-scroll>
+          <div class="hc-split__media" data-sticky-media>
+            <img src="../assets/images/projekty/hc-decyzje.jpg" alt="Aplikacja Healthy Cities z kalendarzem aktywności na ekranie telefonu" width="516" height="408" loading="lazy">
+          </div>
+          <div class="hc-split__content">
+            <p class="hc-split__lead" data-sticky-lead>Zaprojektowałam aplikację, która zamienia codzienną aktywność w angażujące wyzwanie</p>
+            <ul class="hc-list" data-sticky-list>
+              <li class="hc-item"><h3 class="hc-item__title">Elastyczne logowanie</h3><p class="hc-item__desc">Tradycyjna rejestracja, telefon z kodem SMS i social login. Automatyczne łączenie kont zapewniało ciągłość danych użytkownika.</p></li>
+              <li class="hc-item"><h3 class="hc-item__title">Aktywność</h3><p class="hc-item__desc">Czytelny monitoring kroków i postępów</p></li>
+              <li class="hc-item"><h3 class="hc-item__title">Mechanika grywalizacji</h3><p class="hc-item__desc">Cele, odznaki, rankingi i wyzwania</p></li>
+              <li class="hc-item"><h3 class="hc-item__title">Społeczność</h3><p class="hc-item__desc">Dwie grupy jednocześnie (miasto i firma), osobna grupa LUX MED, rywalizacja i wspólne osiągnięcia.</p></li>
+              <li class="hc-item"><h3 class="hc-item__title">Wsparcie</h3><p class="hc-item__desc">Edukacja, samouczki i pomoc w integracji urządzeń.</p></li>
+              <li class="hc-item hc-item--action">
+                <a class="btn btn--cta btn--lg" href="https://www.youtube.com/watch?v=TnO3SoFOaCU" target="_blank" rel="noopener">Samouczek na YT <svg class="btn__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.05011 16.9498L16.9496 7.05027M11.2927 7.05027H16.9496V12.7071" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ============ GRYWALIZACJA – POZIOMY (3544:759) – lewa kolumna stoi, opinia klienta z gradientem stoi, poziomy przewijają się pod nią ============ -->
+    <section class="hc-split hc-split--levels" id="grywalizacja" aria-labelledby="levels-title">
+      <div class="container hc-split__inner">
+        <div class="hc-split__body" data-sticky-scroll>
+          <div class="hc-split__media" data-sticky-media>
+            <div class="hc-levels__head">
+              <p class="hc-eyebrow">Grywalizacja</p>
+              <h2 id="levels-title" class="hc-title">Awans tylko za systematyczność</h2>
+              <p class="hc-lead">Grywalizacja zamieniła licznik kroków w rywalizację: rankingi, odznaki i mini-wyzwania. Poziom rośnie tylko z liczbą dni z rzędu z celem 6 000 kroków, więc jeden rekordowy dzień nie wystarczy.</p>
+            </div>
+            <img class="hc-symbol" src="../assets/icons/ctrl/ograniczenia.svg" alt="" width="260" height="260" loading="lazy">
+          </div>
+          <div class="hc-split__content">
+            <figure class="hc-quote hc-split__lead" data-sticky-lead>
+              <figcaption class="hc-quote__source">Feedback LUX MED po 3. warsztacie. Progi dni poprawiliśmy razem z klientem</figcaption>
+              <blockquote class="hc-quote__text">„Nazwy super. Zrobimy drobne zmiany w liczbie dni.”</blockquote>
+            </figure>
+            <ol class="hc-list" data-sticky-list>
+              <li class="hc-item"><h3 class="hc-item__title">Pieszy odkrywca</h3><p class="hc-item__desc">1–3 dni z rzędu po 6 000 kroków · waga 1</p></li>
+              <li class="hc-item"><h3 class="hc-item__title">Wprawny spacerowicz</h3><p class="hc-item__desc">4–6 dni z rzędu · waga 2</p></li>
+              <li class="hc-item"><h3 class="hc-item__title">Tropiciel ścieżek</h3><p class="hc-item__desc">7–13 dni z rzędu · waga 3</p></li>
+              <li class="hc-item"><h3 class="hc-item__title">Wędrujący mistrz</h3><p class="hc-item__desc">14–20 dni z rzędu · waga 4</p></li>
+              <li class="hc-item"><h3 class="hc-item__title">Kroczący guru</h3><p class="hc-item__desc">21 dni i więcej · waga 5</p></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ============ LOGIKA NAGRÓD (3544:794) – symbol jak w CTRL+ obraca się w pętli ============ -->
+    <section class="hc-rewards" id="logika-nagrod" aria-labelledby="rewards-title">
+      <div class="container hc-rewards__inner">
+        <div class="hc-rewards__head">
+          <p class="hc-eyebrow">Logika nagród</p>
+          <h2 id="rewards-title" class="hc-title">Wygrywa grupa, która chodzi regularnie, a nie ta, która jest największa</h2>
+          <p class="hc-rewards__lead">Każdy składnik liczymy w przeliczeniu na członka grupy, więc mała firma ma takie same szanse jak duże miasto. Przy remisie decyduje średnia liczba kroków na osobę. LUX MED zaakceptował tę logikę i wykorzystał ją w regulaminie wyzwania.</p>
+        </div>
+        <ul class="hc-rewards__tiles">
+          <li class="hc-reward hc-reward--symbol">
+            <svg class="hc-reward__symbol spin-symbol" width="43" height="43" viewBox="0 0 43 43" fill="none" aria-hidden="true"><g stroke="#146EF5" stroke-width="2.75" stroke-linecap="square"><path d="M21.37 21.37V1.37M21.37 21.37L29.02 2.93M21.37 21.37L35.54 7.21M21.37 21.37L39.82 13.73M21.37 21.37H41.37M21.37 21.37L39.82 29.02M21.37 21.37L35.54 35.54M21.37 21.37L29.02 39.82M21.37 21.37V41.37M21.37 21.37L13.73 39.82M21.37 21.37L7.21 35.54M21.37 21.37L2.93 29.02M21.37 21.37H1.37M21.37 21.37L2.93 13.73M21.37 21.37L7.21 7.21M21.37 21.37L13.73 2.93"/></g></svg>
+            <h3 class="hc-reward__title">Codzienny cel</h3>
+            <p class="hc-reward__desc">Ile razy, średnio na osobę, grupa osiągnęła 6000 kroków dziennie</p>
+          </li>
+          <li class="hc-reward">
+            <span class="hc-reward__num">02</span>
+            <h3 class="hc-reward__title">Konsekwencja</h3>
+            <p class="hc-reward__desc">Średnia waga poziomów członków grupy na koniec wyzwania (od 1 do 5)</p>
+          </li>
+          <li class="hc-reward">
+            <span class="hc-reward__num">03</span>
+            <h3 class="hc-reward__title">Aktywność w aplikacji</h3>
+            <p class="hc-reward__desc">Średnia liczba odznak zdobytych przez członka grupy</p>
+          </li>
+        </ul>
+        <p class="hc-rewards__note"><strong>Komunikat w aplikacji:</strong> „Skoro jesteś z nami, już jesteś wygrany!” Każdy uczestnik dostaje drzewo posadzone w jego imieniu, a o nagrodę dla grupy walczy się regularnością.</p>
+      </div>
+    </section>
+    <!-- ============ DANE (3544:860) – układ Decyzji I; grafika do uzupełnienia ============ -->
+    <section class="case-decision hc-data" id="dane" aria-labelledby="data-title">
+      <div class="container case-decision__inner">
+        <div class="case-decision__top">
+          <div class="case-decision__text">
+            <p class="case-decision__eyebrow">Dane</p>
+            <h2 id="data-title" class="case-decision__title">Kroki, którym można ufać</h2>
+            <p class="case-decision__lead">Użytkownik sam wybiera źródło danych: Apple Health, Health Connect, Garmin Connect albo telefon. Liczenie kroków działa też w samej aplikacji, więc nie zależy od zewnętrznych serwisów.</p>
+          </div>
+          <!-- DO UZUPEŁNIENIA (Ola): ekran „Podłącz aplikację” – 516 × 478, mobile 343 × 318 -->
+          <div class="case-decision__media">
+            <div class="hc-placeholder"><p>Ekran „Podłącz aplikację” z wyborem źródła danych</p><p>516 × 478 · mobile 343 × 318</p></div>
+          </div>
+        </div>
+        <hr class="case-decision__divider">
+        <ul class="benefits">
+          <li class="benefit">
+            <img class="benefit__icon" src="../assets/icons/hc/zrodlo.svg" alt="" width="24" height="24">
+            <div class="benefit__text"><h3 class="benefit__title">Wybór źródła danych</h3><p class="benefit__desc">Integracje z aplikacjami zdrowotnymi i urządzeniami, których ludzie już używają.</p></div>
+          </li>
+          <li class="benefit">
+            <img class="benefit__icon" src="../assets/icons/hc/tlo.svg" alt="" width="24" height="24">
+            <div class="benefit__text"><h3 class="benefit__title">Liczenie w tle</h3><p class="benefit__desc">Kroki zliczają się także wtedy, gdy aplikacja jest zamknięta.</p></div>
+          </li>
+          <li class="benefit">
+            <img class="benefit__icon" src="../assets/icons/hc/bateria.svg" alt="" width="24" height="24">
+            <div class="benefit__text"><h3 class="benefit__title">Podpowiedzi ustawień</h3><p class="benefit__desc">Instrukcja, jak ustawić oszczędzanie baterii, żeby telefon nie „gubił” kroków.</p></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <!-- ============ RETRO (3544:891) ============ -->
+    <section class="hc-retro" id="retro" aria-labelledby="retro-title">
+      <div class="container hc-retro__inner">
+        <h2 id="retro-title" class="hc-title">Czego nauczyła nas pierwsza edycja</h2>
+        <div class="hc-retro__tiles">
+          <div class="hc-retro__tile hc-retro__tile--main">
+            <div class="hc-retro__head"><p class="hc-retro__label hc-retro__label--accent">Retro</p><img src="../assets/icons/4f/box.svg" alt="" width="24" height="24"></div>
+            <p class="hc-retro__text">Pierwsza edycja kosztowała nas więcej, niż zakładała wycena. Zakres rósł w trakcie prac, synchronizacja danych sprawiała więcej problemów, niż przewidywaliśmy, a w czasie wyzwania na bieżąco obsługiwaliśmy błędy zgłaszane przez użytkowników.</p>
+          </div>
+          <div class="hc-retro__tile hc-retro__tile--side">
+            <div class="hc-retro__head"><p class="hc-retro__label">Co zmieniliśmy</p><img src="../assets/icons/4f/zarowka.svg" alt="" width="24" height="24"></div>
+            <p class="hc-retro__note">Zaraz po wyzwaniu zorganizowaliśmy spotkania z klientem i zakres kolejnej edycji ustalaliśmy z dużym wyprzedzeniem, a nie na ostatnią chwilę. Druga edycja była już dla nas rentowna.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ============ WYNIKI EDYCJI 2024 (3544:910) – zdjęcie stoi, opis z gradientem stoi, wyniki przewijają się pod nim ============ -->
+    <section class="hc-split hc-split--results" id="wyniki" aria-labelledby="results-title">
+      <div class="container hc-split__inner">
+        <div class="hc-split__head">
+          <h2 id="results-title" class="hc-title">Wyniki edycji 2024</h2>
+        </div>
+        <div class="hc-split__body" data-sticky-scroll>
+          <div class="hc-split__media" data-sticky-media>
+            <img src="../assets/images/projekty/hc-wyniki.jpg" alt="Uczestnicy sadzą las w Nadleśnictwie Wyszków – podsumowanie wyzwania Healthy Cities" width="516" height="478" loading="lazy">
+          </div>
+          <div class="hc-split__content">
+            <p class="hc-split__lead" data-sticky-lead>KPI 15 000 uczestników osiągnięty. Dane w porównaniu z edycją 2023. Aplikacja zdobyła Mobile Trends Awards 2024 w kategorii Social Initiatives / CSR in Mobile.</p>
+            <ul class="hc-list" data-sticky-list>
+              <li class="hc-item"><span class="hc-item__value" data-count>+45%</span><p class="hc-item__desc"><strong>Uczestników</strong> niż rok wcześniej: 15 286 wobec 10 500</p></li>
+              <li class="hc-item"><span class="hc-item__value" data-count>2,5×</span><p class="hc-item__desc"><strong>Więcej pracowników LUX MED</strong> w wyzwaniu: 1 819 wobec 740</p></li>
+              <li class="hc-item"><span class="hc-item__value" data-count>111 firm</span><p class="hc-item__desc"><strong>66 miast</strong> w rywalizacji, o 23% więcej firm niż w 2023</p></li>
+              <li class="hc-item"><span class="hc-item__value" data-count>41 ha</span><p class="hc-item__desc"><strong>Odtworzonych torfowisk</strong> i 90 000 zł nagród na inicjatywy ekologiczne i społeczne</p></li>
+              <li class="hc-item"><span class="hc-item__value" data-count>4 MLN</span><p class="hc-item__desc"><strong>Osób w zasięgu</strong> 612 publikacji w mediach</p></li>
+              <li class="hc-item hc-item--action">
+                <a class="btn btn--cta btn--lg" href="https://serwisy.gazetaprawna.pl/ekologia/artykuly/9650027,rekordowa-liczba-uczestnikow-tegorocznej-edycji-healthy-cities.html" target="_blank" rel="noopener">Artykuł o wyzwaniu <svg class="btn__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.05011 16.9498L16.9496 7.05027M11.2927 7.05027H16.9496V12.7071" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ============ REFLEKSJA (3544:931) ============ -->
+    <section class="case-reflection case-reflection--hc" id="refleksja" aria-labelledby="reflection-title">
       <div class="container case-reflection__inner">
         <img class="case-reflection__photo" src="../assets/images/aleksandra-kuta.jpg?v=3" alt="Aleksandra Kuta" width="120" height="120" loading="lazy">
         <div class="case-reflection__text">
           <h2 id="reflection-title" class="case-reflection__eyebrow">Refleksja</h2>
-          <!-- DO UZUPEŁNIENIA: Twój cytat – po potwierdzeniu usunąć klasę todo-text i atrybut data-todo -->
-          <blockquote class="case-reflection__quote todo-text" data-todo="Refleksja – do potwierdzenia"><span class="case-reflection__muted">“Grywalizacja działa, gdy </span>nagradza nawyk, a nie jednorazowy zryw.<span class="case-reflection__muted"> Ale żadna mechanika nie obroni się, jeśli użytkownik nie ufa danym.”</span></blockquote>
+          <blockquote class="case-reflection__quote"><span class="case-reflection__muted">“Nawet najlepszy proces discovery</span> nie wyeliminuje ryzyk technicznych. <span class="case-reflection__muted">Dobry UX </span>to nie tylko przemyślane ekrany<span class="case-reflection__muted">, ale też </span>umiejętność reagowania na realne problemy użytkowników.”</blockquote>
         </div>
       </div>
     </section>
-    <!-- ============ ODKRYJ WIĘCEJ – 3 pozostałe projekty ============ -->
+    <!-- ============ PRZETESTUJ ROZWIĄZANIE (3544:936) – kompozycja z okręgami jak 4F; oceny ze sklepów 03.12.2026 ============ -->
+    <section class="case-footer case-footer--4f" id="linki" aria-labelledby="footer-title">
+      <div class="container case-footer__inner">
+        <div class="case-footer__heading">
+          <p class="case-footer__eyebrow">Pobierz aplikację</p>
+          <h2 id="footer-title" class="case-footer__title">Przetestuj rozwiązanie</h2>
+        </div>
+        <div class="case-footer__stage">
+          <svg class="case-footer__rings" width="630" height="480" viewBox="0 0 630 480" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="ring-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.48"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+            </defs>
+            <circle cx="315" cy="240" r="239.78" stroke="url(#ring-fade)" stroke-width="0.444"/>
+            <circle cx="315" cy="240" r="161.78" stroke="url(#ring-fade)" stroke-width="0.45"/>
+          </svg>
+          <ul class="ratings">
+            <li class="ratings__item ratings__item--google">
+              <a class="rating" href="https://play.google.com/store/apps/details?id=com.goodylabs.healthycities" target="_blank" rel="noopener">
+                <span class="rating__outline" aria-hidden="true"><i class="rating__line rating__line--top"></i><i class="rating__line rating__line--right"></i><i class="rating__line rating__line--left"></i><i class="rating__line rating__line--bottom"></i></span>
+                <span class="rating__icon"><img src="../assets/icons/4f/google-play.svg" alt="" width="24" height="24"></span>
+                <span class="rating__data">
+                  <span class="rating__value">4,4</span>
+                  <span class="rating__label">Ocena w Google Play (513 ocen)</span>
+                </span>
+              </a>
+            </li>
+            <li class="ratings__item ratings__item--apple">
+              <a class="rating" href="https://apps.apple.com/pl/app/healthy-cities-polska/id6505000501" target="_blank" rel="noopener">
+                <span class="rating__outline" aria-hidden="true"><i class="rating__line rating__line--top"></i><i class="rating__line rating__line--right"></i><i class="rating__line rating__line--left"></i><i class="rating__line rating__line--bottom"></i></span>
+                <span class="rating__icon"><img src="../assets/icons/4f/app-store.svg" alt="" width="24" height="22"></span>
+                <span class="rating__data">
+                  <span class="rating__value">4,5</span>
+                  <span class="rating__label">Ocena w App Store (77 ocen)</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <!-- ============ ODKRYJ WIĘCEJ (3548:12651) + przycisk „do góry” (3548:12719: web biały, mobile niebieski) ============ -->
     <section class="case-more" id="odkryj-wiecej" aria-labelledby="more-title">
       <a href="#top" class="up-btn" data-scroll-top aria-label="Przewiń na górę strony">
         <svg class="up-btn__arrow" width="42" height="42" viewBox="0 0 42 42" fill="none" aria-hidden="true"><path d="M20.8635 8.69336V33.0343M10.4316 19.1252L20.8635 8.69336L31.2953 19.1252" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -583,16 +462,6 @@
       <div class="container case-more__inner">
         <h2 id="more-title" class="case-more__title">Odkryj więcej</h2>
         <ul class="more-list">
-          <li class="more">
-            <a class="more__link" href="4f.html">
-              <div class="more__media"><picture>
-                  <source media="(max-width: 720px)" srcset="../assets/images/projekty/4f-header-mobile.jpg?v=6">
-                  <img src="../assets/images/projekty/4f-header.jpg?v=4" alt="Aplikacja mobilna 4F na ekranie telefonu" loading="lazy">
-                </picture><span class="more__time">5 min. czytania</span></div>
-              <ul class="more__tags" aria-label="Zakres"><li>Redesign</li><li>Decyzje</li><li>Wyniki</li><li>Refleksja</li></ul>
-              <h3 class="more__title">Aplikacja mobilna 4F. Ewolucja z kanału sprzedaży w ekosystem lojalnościowy</h3>
-            </a>
-          </li>
           <li class="more">
             <a class="more__link" href="ctrl.html">
               <div class="more__media"><img src="../assets/images/projekty/odkryj-ctrl.jpg" alt="Złote kapsułki suplementu ułożone rzędami na żółtym tle" width="373" height="329" loading="lazy"><span class="more__time more__time--dark">5 min. czytania</span></div>
@@ -607,9 +476,59 @@
               <h3 class="more__title">Pięć godzin, które zmieniły wizję w zakres MVP</h3>
             </a>
           </li>
+          <li class="more">
+            <a class="more__link" href="4f.html">
+              <div class="more__media"><picture>
+                  <source media="(max-width: 720px)" srcset="../assets/images/projekty/4f-header-mobile.jpg?v=6">
+                  <img src="../assets/images/projekty/4f-header.jpg?v=4" alt="Aplikacja mobilna 4F na ekranie telefonu" loading="lazy">
+                </picture><span class="more__time">5 min. czytania</span></div>
+              <ul class="more__tags" aria-label="Zakres"><li>Redesign</li><li>Decyzje</li><li>Wyniki</li><li>Refleksja</li></ul>
+              <h3 class="more__title">Aplikacja mobilna 4F. Ewolucja z kanału sprzedaży w ekosystem lojalnościowy</h3>
+            </a>
+          </li>
         </ul>
       </div>
     </section>
+    <!-- ============ DRAWER „Case Study w pigułce” (03.12: styl jak 4F / CTRL+) – tylko web; na mobile osobna strona healthy-cities-w-pigulce.html.
+         Ta sama treść: index.html (#pigulka-hc) i healthy-cities-w-pigulce.html – przy zmianach aktualizować wszystkie trzy miejsca. ============ -->
+    <div class="drawer" id="pigulka" role="dialog" aria-modal="true" aria-labelledby="pill-title" hidden>
+      <div class="drawer__mask" data-drawer-close></div>
+      <div class="drawer__panel pill">
+        <div class="pill__scroll">
+          <div class="pill__head">
+            <div class="pill__heading">
+              <span class="pill__time">5 min. czytania</span>
+              <p class="pill__meta">UX/UI Designer · Research · Grywalizacja · CSR</p>
+              <h2 id="pill-title" class="pill__title">Healthy Cities | Grywalizacja, która zamieniła kroki w 15 tys. drzew</h2>
+            </div>
+            <button type="button" class="pill__close" data-drawer-close aria-label="Zamknij i wróć do case study"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M30 10L10 30M10 10L30 30" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+          <section class="pill__block" aria-labelledby="pill-challenge">
+            <h3 id="pill-challenge" class="pill__subtitle">Wyzwanie biznesowe</h3>
+            <p class="pill__text">LUX MED potrzebował nowej aplikacji do miesięcznego wyzwania 6 000 kroków dziennie. Poprzednia wersja nie liczyła kroków wiarygodnie, a celem kampanii było 15 000 uczestników.</p>
+          </section>
+          <section class="pill__tile" aria-labelledby="pill-findings">
+            <h3 id="pill-findings" class="pill__subtitle">3 kluczowe decyzje</h3>
+            <ol class="findings">
+              <li class="finding"><h4 class="finding__title">Awans tylko za systematyczność</h4><p class="finding__desc">5 poziomów za kolejne dni z rzędu z celem 6 000 kroków</p></li>
+              <li class="finding"><h4 class="finding__title">Wygrywa regularność, nie wielkość grupy</h4><p class="finding__desc">Logika nagród liczona na członka grupy – trafiła do regulaminu wyzwania</p></li>
+              <li class="finding"><h4 class="finding__title">Kroki, którym można ufać</h4><p class="finding__desc">Wybór źródła danych i liczenie kroków w tle</p></li>
+            </ol>
+          </section>
+          <section class="pill__effects" aria-labelledby="pill-effects">
+            <h3 id="pill-effects" class="pill__subtitle pill__subtitle--decision">Efekty biznesowe</h3>
+            <ul class="effects">
+              <li class="effect"><span class="effect__value">+45%</span><span class="effect__label">Uczestników r/r (15 286 osób)</span></li>
+              <li class="effect"><span class="effect__value">2,5×</span><span class="effect__label">Więcej pracowników LUX MED w wyzwaniu</span></li>
+              <li class="effect"><span class="effect__value">15 286</span><span class="effect__label">Posadzonych drzew</span></li>
+            </ul>
+          </section>
+        </div>
+        <div class="pill__bar">
+          <button type="button" class="btn btn--cta pill__cta" data-drawer-close>Przeczytaj pełne Case Study (5 min. czytania) <svg class="btn__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.05011 16.9498L16.9496 7.05027M11.2927 7.05027H16.9496V12.7071" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+    </div>
   </main>
 
   <!-- Zmiana języka (30.11, Figma 3483:9389 „zmień język”): web – modal na masce jak certyfikat Girls Code Fun,
@@ -631,6 +550,6 @@
     </form>
   </dialog>
 
-  <script src="../js/main.js?v=119"></script>
+  <script src="../js/main.js?v=123"></script>
 </body>
 </html>

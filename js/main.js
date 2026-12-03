@@ -397,6 +397,21 @@ if (document.body.hasAttribute('data-reveal-page') && document.documentElement.c
     ...(IS_MOBILE
       ? ['.intro-facts', '.idea-steps', '.verdict-list', '.more-list']
       : ['.intro-fact', '.idea-step', '.verdict-tile', '.more']),
+  ] : document.body.classList.contains('page-hc') ? [
+    /* 03.12: case study Healthy Cities – jak 4F / CTRL+ (elementy przyklejane pojawiają się jako całość) */
+    '.case-hero__heading', '.case-info', '.case-hero__media',
+    '.case-intro__title', '.case-intro__media', '.case-intro__action',
+    '.case-decision__text', '.case-decision__media', '.case-decision__divider',
+    '.hc-split__head', '.hc-split__media', '.hc-split__lead', '.hc-item',
+    '.hc-strategy__top',
+    '.hc-rewards__head', '.hc-rewards__note',
+    '.hc-retro .hc-title', '.hc-retro__tile',
+    '.case-reflection__photo', '.case-reflection__text',
+    '.case-footer__heading', '.case-footer__stage',
+    '.case-more__title',
+    ...(IS_MOBILE
+      ? ['.intro-facts', '.benefits', '.hc-tiles', '.hc-rewards__tiles', '.more-list']
+      : ['.intro-fact', '.benefit', '.hc-tile', '.hc-reward', '.more']),
   ] : document.body.classList.contains('page-4f') ? [
     '.case-hero__heading', '.case-info', '.case-hero__media',
     '.case-intro__title', '.case-intro__media', '.case-intro__action',
@@ -529,7 +544,7 @@ const stickyScroll = (body, media, lead, list) => {
       return;
     }
     const release = leadTop + lead.offsetHeight + last.offsetHeight; // dół listy w chwili puszczenia (od góry ekranu)
-    const extra = (mediaTop + media.offsetHeight) - release;
+    const extra = getComputedStyle(media).position === 'sticky' ? (mediaTop + media.offsetHeight) - release : 0; // HC: lewa kolumna nie stoi
     const full = body.offsetHeight;
     list.style.marginBottom = `${-last.offsetHeight}px`;
     body.style.minHeight = `${full + Math.max(0, extra)}px`;
@@ -565,7 +580,7 @@ document.querySelectorAll('.page-ctrl .quote-card').forEach((card) => {
 
 // 30.11 22:31 (prośba Oli) – 4F „Przetestuj rozwiązanie”: przycisk ze strzałką pojawia się w miejscu kursora i płynnie
 // za nim podąża (wygładzanie w rAF); obrys kafla – czasy odcinków proporcjonalne do długości boków (--ol-h / --ol-v).
-document.querySelectorAll('.page-4f .case-footer__stage .rating').forEach((card) => {
+document.querySelectorAll(':is(.page-4f, .page-hc) .case-footer__stage .rating').forEach((card) => {
   const pointer = window.matchMedia('(hover: hover) and (min-width: 721px)');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   const OUTLINE = 0.8; // s – cała droga każdej linii

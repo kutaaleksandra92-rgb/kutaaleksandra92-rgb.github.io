@@ -164,3 +164,11 @@ html.fx-reset [data-fx], html.fx-reset [data-fx] > * { transition: none !importa
   text-transform: uppercase;
   color: var(--todo);
 }
+
+/* 03.12: na Healthy Cities akcent jest niebieski (#146ef5) – oznaczenia robocze bursztynowe, żeby się nie myliły (jak w Figmie) */
+.page-hc {
+  --todo: #ffb547;
+  --todo-bg: rgba(255, 181, 71, 0.06);
+  --todo-line: rgba(255, 181, 71, 0.55);
+}
+.page-hc .todo-media { background: repeating-linear-gradient(135deg, transparent 0 14px, rgba(255, 181, 71, 0.045) 14px 15px), var(--todo-bg); }

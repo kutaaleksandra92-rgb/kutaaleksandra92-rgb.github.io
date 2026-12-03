@@ -3556,11 +3556,11 @@ html.has-drawer .sg-banner, html.has-nav-open .sg-banner { visibility: hidden; }
 /* ==========================================================================
    CASE STUDY 4F – nowy design (30.11; Figma „Redesign”, strona 🛍️ 4F, sekcja „Case Study 4F”:
    web 3449:10674, mobile 3449:11456, drawer web 3449:12104 / mobile 3449:12060).
-   Wszystko zawężone do .page-4f (4f.html i 4f-w-pigulce.html); od 01.12 część reguł wspólna z CTRL+ (:is(.page-4f, .page-ctrl)) – HC i Warsztat bez zmian.
+   Wszystko zawężone do .page-4f (4f.html i 4f-w-pigulce.html); od 01.12 część reguł wspólna z CTRL+ (:is(.page-4f, .page-ctrl, .page-hc)) – HC i Warsztat bez zmian.
    Efekty strony (slider Decyzji II, lista Decyzji III, nawigacja sekcji, drawer, przycisk „do góry”) – bez zmian.
    Fonty: Figma „Aspekta 400/500/600/700” = --font-body z tą samą wagą (bez przesunięcia wag z --font-heading).
    ========================================================================== */
-:is(.page-4f, .page-ctrl) {
+:is(.page-4f, .page-ctrl, .page-hc) {
   --font-heading: var(--font-body);
   --color-bg-accent: #146ef5;            /* Figma color/background/accent (na tej stronie niebieski) */
   --color-cta-bg: #146ef5;               /* Figma color/button/cta/bg */
@@ -3569,10 +3569,10 @@ html.has-drawer .sg-banner, html.has-nav-open .sg-banner { visibility: hidden; }
   --color-surface-2: #121212;            /* Figma color/background/secondary-bg */
   --color-line-10: rgba(255, 255, 255, 0.1); /* Figma white/10 */
 }
-:is(.page-4f, .page-ctrl) :is(h1, h2, h3) { letter-spacing: -0.02em; }
+:is(.page-4f, .page-ctrl, .page-hc) :is(h1, h2, h3) { letter-spacing: -0.02em; }
 
 /* Przycisk CTA (komponent „przycisk / CTA / medium”) */
-:is(.page-4f, .page-ctrl) .btn--cta {
+:is(.page-4f, .page-ctrl, .page-hc) .btn--cta {
   gap: 10px;
   padding: var(--spacing-8) var(--spacing-12);
   border-radius: var(--radius-4);
@@ -3582,34 +3582,34 @@ html.has-drawer .sg-banner, html.has-nav-open .sg-banner { visibility: hidden; }
   font-size: var(--font-size-sm);
   line-height: 22px;
 }
-:is(.page-4f, .page-ctrl) .btn--cta .btn__icon { width: 24px; height: 24px; }
+:is(.page-4f, .page-ctrl, .page-hc) .btn--cta .btn__icon { width: 24px; height: 24px; }
 
 /* ---------- Header (3449:10678 / mobile 3449:11469) ---------- */
-:is(.page-4f, .page-ctrl) .case-hero__title {
+:is(.page-4f, .page-ctrl, .page-hc) .case-hero__title {
   font-weight: 500;
   background-image: linear-gradient(105.58deg, #f7f7f7 0.64%, #838383 92.03%);
 }
-:is(.page-4f, .page-ctrl) .case-info dt { font-family: var(--font-body); font-weight: 400; } /* w Figmie Poppins – pozostałość */
-:is(.page-4f, .page-ctrl) .case-info dd { font-weight: 500; }
-:is(.page-4f, .page-ctrl) .case-hero__media img { border-radius: 0; }
+:is(.page-4f, .page-ctrl, .page-hc) .case-info dt { font-family: var(--font-body); font-weight: 400; } /* w Figmie Poppins – pozostałość */
+:is(.page-4f, .page-ctrl, .page-hc) .case-info dd { font-weight: 500; }
+:is(.page-4f, .page-ctrl, .page-hc) .case-hero__media img { border-radius: 0; }
 
 /* ---------- Nawigacja sekcji (sticky nav / web, mobile: tło surface) ---------- */
-:is(.page-4f, .page-ctrl) .case-nav { background: var(--color-bg-primary); box-shadow: inset 0 -1px 0 var(--color-line-10); }
-:is(.page-4f, .page-ctrl) .case-nav__link { font-weight: 400; }
-:is(.page-4f, .page-ctrl) .case-nav__link.is-active { font-weight: 500; }
+:is(.page-4f, .page-ctrl, .page-hc) .case-nav { background: var(--color-bg-primary); box-shadow: inset 0 -1px 0 var(--color-line-10); }
+:is(.page-4f, .page-ctrl, .page-hc) .case-nav__link { font-weight: 400; }
+:is(.page-4f, .page-ctrl, .page-hc) .case-nav__link.is-active { font-weight: 500; }
 
 /* ---------- Wprowadzenie / Dane (3449:10715) ---------- */
-:is(.page-4f, .page-ctrl) .case-intro__title { font-weight: 500; }
-:is(.page-4f, .page-ctrl) .case-intro__media img { border-radius: 0; }
-:is(.page-4f, .page-ctrl) .intro-facts { gap: 0; }
-:is(.page-4f, .page-ctrl) .intro-fact {
+:is(.page-4f, .page-ctrl, .page-hc) .case-intro__title { font-weight: 500; }
+:is(.page-4f, .page-ctrl, .page-hc) .case-intro__media img { border-radius: 0; }
+:is(.page-4f, .page-ctrl, .page-hc) .intro-facts { gap: 0; }
+:is(.page-4f, .page-ctrl, .page-hc) .intro-fact {
   gap: var(--spacing-8);
   padding: var(--spacing-24);
   border-left: 0;
   border-top: 1px solid var(--color-border-subtle);
 }
-:is(.page-4f, .page-ctrl) .intro-fact__value { font-weight: 600; }
-:is(.page-4f, .page-ctrl) .intro-fact__label { color: var(--color-text-tertiary); }
+:is(.page-4f, .page-ctrl, .page-hc) .intro-fact__value { font-weight: 600; }
+:is(.page-4f, .page-ctrl, .page-hc) .intro-fact__label { color: var(--color-text-tertiary); }
 .page-4f .case-intro__action { padding-left: var(--spacing-24); }
 @media (min-width: 901px) {
   .page-4f .case-intro__inner { align-items: flex-end; gap: var(--spacing-48); }
@@ -3634,13 +3634,13 @@ html.has-drawer .sg-banner, html.has-nav-open .sg-banner { visibility: hidden; }
 .page-4f .decision__title { font-weight: 500; }
 
 /* ---------- Decyzja I (3449:10791) ---------- */
-.page-4f .case-decision__eyebrow { font-weight: 500; letter-spacing: -0.02em; }
-.page-4f .case-decision__title { font-weight: 500; }
-.page-4f .case-decision__media { border-radius: 0; }
-.page-4f .case-decision__divider { background: var(--color-border-subtle); }
-.page-4f .benefit__title { font-weight: 600; }
+:is(.page-4f, .page-hc) .case-decision__eyebrow { font-weight: 500; letter-spacing: -0.02em; }
+:is(.page-4f, .page-hc) .case-decision__title { font-weight: 500; }
+:is(.page-4f, .page-hc) .case-decision__media { border-radius: 0; }
+:is(.page-4f, .page-hc) .case-decision__divider { background: var(--color-border-subtle); }
+:is(.page-4f, .page-hc) .benefit__title { font-weight: 600; }
 @media (min-width: 901px) {
-  .page-4f .case-decision__top { gap: var(--spacing-80); }
+  :is(.page-4f, .page-hc) .case-decision__top { gap: var(--spacing-80); }
 }
 @media (min-width: 721px) {
   .page-4f .benefit__icon { display: none; } /* web bez ikon (Figma); mobile z ikonami */
@@ -3698,20 +3698,20 @@ html.has-drawer .sg-banner, html.has-nav-open .sg-banner { visibility: hidden; }
 }
 
 /* ---------- Refleksja (3449:10911) ---------- */
-:is(.page-4f, .page-ctrl) .case-reflection { background: var(--color-bg-primary); }
-:is(.page-4f, .page-ctrl) .case-reflection__photo { border-radius: 0; }
-:is(.page-4f, .page-ctrl) .case-reflection__eyebrow { font-weight: 500; letter-spacing: -0.02em; }
-:is(.page-4f, .page-ctrl) .case-reflection__quote { font-weight: 500; }
+:is(.page-4f, .page-ctrl, .page-hc) .case-reflection { background: var(--color-bg-primary); }
+:is(.page-4f, .page-ctrl, .page-hc) .case-reflection__photo { border-radius: 0; }
+:is(.page-4f, .page-ctrl, .page-hc) .case-reflection__eyebrow { font-weight: 500; letter-spacing: -0.02em; }
+:is(.page-4f, .page-ctrl, .page-hc) .case-reflection__quote { font-weight: 500; }
 
 /* ---------- Przetestuj rozwiązanie (3449:15099) – nagłówek na środku, dwa okręgi, oceny na dole kompozycji ---------- */
-.page-4f .case-footer--4f { background: var(--color-bg-primary); overflow: hidden; }
-.page-4f .case-footer--4f .case-footer__inner {
+:is(.page-4f, .page-hc) .case-footer--4f { background: var(--color-bg-primary); overflow: hidden; }
+:is(.page-4f, .page-hc) .case-footer--4f .case-footer__inner {
   flex-direction: column;
   align-items: center;
   gap: var(--spacing-24);
   padding-block: var(--spacing-40);
 }
-.page-4f .case-footer--4f .case-footer__heading {
+:is(.page-4f, .page-hc) .case-footer--4f .case-footer__heading {
   flex: none;
   width: 100%;
   max-width: 662px;
@@ -3719,49 +3719,49 @@ html.has-drawer .sg-banner, html.has-nav-open .sg-banner { visibility: hidden; }
   gap: var(--spacing-24);
   text-align: center;
 }
-.page-4f .case-footer--4f .case-footer__eyebrow {
+:is(.page-4f, .page-hc) .case-footer--4f .case-footer__eyebrow {
   font-family: var(--font-body);
   font-weight: 400;
   font-size: var(--font-size-md);
   line-height: 28px;
 }
-.page-4f .case-footer--4f .case-footer__title {
+:is(.page-4f, .page-hc) .case-footer--4f .case-footer__title {
   font-weight: 500;
   background-image: linear-gradient(95.91deg, #f7f7f7 0.64%, #838383 92.03%);
 }
-.page-4f .case-footer__stage { position: relative; width: 630px; max-width: 100%; height: 350px; }
-.page-4f .case-footer__rings { position: absolute; top: 0; left: 50%; width: 630px; height: 480px; max-width: none; transform: translateX(-50%); overflow: visible; pointer-events: none; }
-.page-4f .case-footer__stage .ratings { position: absolute; inset: 0; display: block; }
-.page-4f .ratings__item { position: absolute; bottom: 0; }
-.page-4f .ratings__item--google { left: 0; }
-.page-4f .ratings__item--apple { left: 362px; }
-.page-4f .case-footer__stage .rating {
+:is(.page-4f, .page-hc) .case-footer__stage { position: relative; width: 630px; max-width: 100%; height: 350px; }
+:is(.page-4f, .page-hc) .case-footer__rings { position: absolute; top: 0; left: 50%; width: 630px; height: 480px; max-width: none; transform: translateX(-50%); overflow: visible; pointer-events: none; }
+:is(.page-4f, .page-hc) .case-footer__stage .ratings { position: absolute; inset: 0; display: block; }
+:is(.page-4f, .page-hc) .ratings__item { position: absolute; bottom: 0; }
+:is(.page-4f, .page-hc) .ratings__item--google { left: 0; }
+:is(.page-4f, .page-hc) .ratings__item--apple { left: 362px; }
+:is(.page-4f, .page-hc) .case-footer__stage .rating {
   width: auto;
   gap: var(--spacing-16);
   padding: var(--spacing-24);
   border-radius: 0;
   background: var(--color-bg-primary);
 }
-.page-4f .case-footer__stage .rating__icon { width: 40px; height: 40px; border-radius: 50%; background: var(--color-surface-2); }
-.page-4f .case-footer__stage .rating__icon img { width: 16px; height: 16px; }
-.page-4f .case-footer__stage .rating__data { gap: var(--spacing-8); }
-.page-4f .case-footer__stage .rating__value {
+:is(.page-4f, .page-hc) .case-footer__stage .rating__icon { width: 40px; height: 40px; border-radius: 50%; background: var(--color-surface-2); }
+:is(.page-4f, .page-hc) .case-footer__stage .rating__icon img { width: 16px; height: 16px; }
+:is(.page-4f, .page-hc) .case-footer__stage .rating__data { gap: var(--spacing-8); }
+:is(.page-4f, .page-hc) .case-footer__stage .rating__value {
   font-weight: 500;
   font-size: 20px;
   line-height: 1.5;
   color: rgba(255, 255, 255, 0.8); /* Figma text/secondary (stara wartość 80%) */
 }
-.page-4f .case-footer__stage .rating__label { max-width: none; color: var(--color-text-secondary); white-space: nowrap; }
+:is(.page-4f, .page-hc) .case-footer__stage .rating__label { max-width: none; color: var(--color-text-secondary); white-space: nowrap; }
 
 /* ---------- Odkryj więcej (3449:10939) + przycisk „do góry” (3449:10957) ---------- */
-:is(.page-4f, .page-ctrl) .case-more__title { font-weight: 500; }
-:is(.page-4f, .page-ctrl) .more__title { font-weight: 600; }
-.page-4f .up-btn { top: -11px; background: var(--color-text-primary); color: var(--color-bg-primary); transform: none; } /* web: biały, 11 px nad sekcją jak w Figmie */
+:is(.page-4f, .page-ctrl, .page-hc) .case-more__title { font-weight: 500; }
+:is(.page-4f, .page-ctrl, .page-hc) .more__title { font-weight: 600; }
+:is(.page-4f, .page-hc) .up-btn { top: -11px; background: var(--color-text-primary); color: var(--color-bg-primary); transform: none; } /* web: biały, 11 px nad sekcją jak w Figmie */
 
 /* ---------- Drawer / strona „Case Study w pigułce” (web 3449:12104, mobile 3449:12060) ---------- */
-:is(.page-4f, .page-ctrl) .pill__scroll { gap: 37px; } /* w Figmie bloki co 33 / 37 / 37 px (pozycje absolutne) */
-:is(.page-4f, .page-ctrl) .pill__head + * { margin-top: -4px; }
-:is(.page-4f, .page-ctrl) .pill__time {
+:is(.page-4f, .page-ctrl, .page-hc) .pill__scroll { gap: 37px; } /* w Figmie bloki co 33 / 37 / 37 px (pozycje absolutne) */
+:is(.page-4f, .page-ctrl, .page-hc) .pill__head + * { margin-top: -4px; }
+:is(.page-4f, .page-ctrl, .page-hc) .pill__time {
   align-self: flex-start;
   padding: var(--spacing-4) var(--spacing-8);
   border: 1px solid rgba(255, 255, 255, 0.6);
@@ -3772,15 +3772,15 @@ html.has-drawer .sg-banner, html.has-nav-open .sg-banner { visibility: hidden; }
   color: var(--color-text-primary);
   white-space: nowrap;
 }
-:is(.page-4f, .page-ctrl) .pill__title {
+:is(.page-4f, .page-ctrl, .page-hc) .pill__title {
   font-weight: 500;
   background-image: linear-gradient(99.67deg, #f7f7f7 0.64%, #838383 92.03%);
 }
-:is(.page-4f, .page-ctrl) .pill__subtitle { font-weight: 500; letter-spacing: -0.02em; }
-:is(.page-4f, .page-ctrl) .pill__tile { background: var(--color-surface-2); }
-.page-4f .effect__value { font-weight: 600; }
-:is(.page-4f, .page-ctrl) .pill__bar { padding-block: 23px var(--spacing-24); border-top-color: var(--color-line-10); }
-:is(.page-4f, .page-ctrl) .pill__cta { gap: 10px; padding: var(--spacing-8) var(--spacing-24); }
+:is(.page-4f, .page-ctrl, .page-hc) .pill__subtitle { font-weight: 500; letter-spacing: -0.02em; }
+:is(.page-4f, .page-ctrl, .page-hc) .pill__tile { background: var(--color-surface-2); }
+:is(.page-4f, .page-hc) .effect__value { font-weight: 600; }
+:is(.page-4f, .page-ctrl, .page-hc) .pill__bar { padding-block: 23px var(--spacing-24); border-top-color: var(--color-line-10); }
+:is(.page-4f, .page-ctrl, .page-hc) .pill__cta { gap: 10px; padding: var(--spacing-8) var(--spacing-24); }
 
 /* ---------- 721–1200 (bez makiety) ---------- */
 @media (max-width: 900px) {
@@ -3791,15 +3791,15 @@ html.has-drawer .sg-banner, html.has-nav-open .sg-banner { visibility: hidden; }
 /* ---------- Mobile 375 (3449:11456) ---------- */
 @media (max-width: 720px) {
   /* Header */
-  :is(.page-4f, .page-ctrl) .case-hero__title { background-image: linear-gradient(106.44deg, #f7f7f7 0.64%, #838383 92.03%); }
-  :is(.page-4f, .page-ctrl) .case-nav { background: var(--color-bg-surface); }
+  :is(.page-4f, .page-ctrl, .page-hc) .case-hero__title { background-image: linear-gradient(106.44deg, #f7f7f7 0.64%, #838383 92.03%); }
+  :is(.page-4f, .page-ctrl, .page-hc) .case-nav { background: var(--color-bg-surface); }
 
   /* Dane */
-  :is(.page-4f, .page-ctrl) .intro-facts { gap: var(--spacing-24); }
-  :is(.page-4f, .page-ctrl) .intro-fact { gap: var(--spacing-12); padding: var(--spacing-24) 0 0; border-top-color: var(--color-line-10); }
-  :is(.page-4f, .page-ctrl) .intro-fact__label { font-size: var(--font-size-md); line-height: 28px; }
-  :is(.page-4f, .page-ctrl) .case-intro__action { padding-left: 0; }
-  :is(.page-4f, .page-ctrl) .case-intro__btn { padding: var(--spacing-8) var(--spacing-12); }
+  :is(.page-4f, .page-ctrl, .page-hc) .intro-facts { gap: var(--spacing-24); }
+  :is(.page-4f, .page-ctrl, .page-hc) .intro-fact { gap: var(--spacing-12); padding: var(--spacing-24) 0 0; border-top-color: var(--color-line-10); }
+  :is(.page-4f, .page-ctrl, .page-hc) .intro-fact__label { font-size: var(--font-size-md); line-height: 28px; }
+  :is(.page-4f, .page-ctrl, .page-hc) .case-intro__action { padding-left: 0; }
+  :is(.page-4f, .page-ctrl, .page-hc) .case-intro__btn { padding: var(--spacing-8) var(--spacing-12); }
 
   /* Kontekst – tło secondary, kafle bez obrysu r8 */
   .page-4f .case-context { background: var(--color-surface-2); }
@@ -3812,11 +3812,11 @@ html.has-drawer .sg-banner, html.has-nav-open .sg-banner { visibility: hidden; }
   .page-4f .decision { box-shadow: none; background: var(--color-surface-2); }
 
   /* Decyzja I */
-  .page-4f .case-decision__eyebrow { font-size: 18px; }
-  .page-4f .case-decision__title { font-weight: 600; }
-  .page-4f .case-decision__lead { margin-top: var(--spacing-16); }
-  .page-4f .case-decision__divider { background: var(--color-line-10); }
-  .page-4f .benefit__desc { color: var(--color-text-secondary); }
+  :is(.page-4f, .page-hc) .case-decision__eyebrow { font-size: 18px; }
+  :is(.page-4f, .page-hc) .case-decision__title { font-weight: 600; }
+  :is(.page-4f, .page-hc) .case-decision__lead { margin-top: var(--spacing-16); }
+  :is(.page-4f, .page-hc) .case-decision__divider { background: var(--color-line-10); }
+  :is(.page-4f, .page-hc) .benefit__desc { color: var(--color-text-secondary); }
 
   /* Decyzja II */
   .page-4f .ba__arrow { background: var(--color-surface-2); }
@@ -3843,39 +3843,39 @@ html.has-drawer .sg-banner, html.has-nav-open .sg-banner { visibility: hidden; }
   .page-4f .case-results__body { flex-direction: column-reverse; }
 
   /* Refleksja – tło secondary */
-  :is(.page-4f, .page-ctrl) .case-reflection { background: var(--color-surface-2); }
+  :is(.page-4f, .page-ctrl, .page-hc) .case-reflection { background: var(--color-surface-2); }
 
   /* Przetestuj rozwiązanie – tło secondary, nagłówek z lewej, kafle 320 przewijane w bok (App Store, Google Play) */
-  .page-4f .case-footer--4f { background: var(--color-surface-2); }
-  .page-4f .case-footer--4f .case-footer__inner.container { align-items: stretch; gap: var(--spacing-24); padding: var(--spacing-32) var(--spacing-16); }
-  .page-4f .case-footer--4f .case-footer__heading { max-width: none; align-items: flex-start; gap: var(--spacing-8); text-align: left; }
-  .page-4f .case-footer--4f .case-footer__eyebrow { font-weight: 500; font-size: 18px; line-height: normal; letter-spacing: -0.02em; }
-  .page-4f .case-footer--4f .case-footer__title { font-size: var(--font-size-lg); background-image: linear-gradient(95.62deg, #f7f7f7 0.64%, #838383 92.03%); }
-  .page-4f .case-footer__stage { width: auto; max-width: none; height: auto; }
-  .page-4f .case-footer__rings { display: none; }
-  .page-4f .case-footer__stage .ratings { position: static; display: flex; }
-  .page-4f .ratings__item { position: static; }
-  .page-4f .case-footer__stage .rating {
+  :is(.page-4f, .page-hc) .case-footer--4f { background: var(--color-surface-2); }
+  :is(.page-4f, .page-hc) .case-footer--4f .case-footer__inner.container { align-items: stretch; gap: var(--spacing-24); padding: var(--spacing-32) var(--spacing-16); }
+  :is(.page-4f, .page-hc) .case-footer--4f .case-footer__heading { max-width: none; align-items: flex-start; gap: var(--spacing-8); text-align: left; }
+  :is(.page-4f, .page-hc) .case-footer--4f .case-footer__eyebrow { font-weight: 500; font-size: 18px; line-height: normal; letter-spacing: -0.02em; }
+  :is(.page-4f, .page-hc) .case-footer--4f .case-footer__title { font-size: var(--font-size-lg); background-image: linear-gradient(95.62deg, #f7f7f7 0.64%, #838383 92.03%); }
+  :is(.page-4f, .page-hc) .case-footer__stage { width: auto; max-width: none; height: auto; }
+  :is(.page-4f, .page-hc) .case-footer__rings { display: none; }
+  :is(.page-4f, .page-hc) .case-footer__stage .ratings { position: static; display: flex; }
+  :is(.page-4f, .page-hc) .ratings__item { position: static; }
+  :is(.page-4f, .page-hc) .case-footer__stage .rating {
     width: 320px;
     gap: var(--spacing-12);
     padding: var(--spacing-40) var(--spacing-32);
     border-radius: var(--radius-24);
   }
-  .page-4f .case-footer__stage .rating__icon { width: 64px; height: 64px; border-radius: var(--radius-16); background: var(--color-button-secondary-bg); }
-  .page-4f .case-footer__stage .rating__icon img { width: 24px; height: 24px; }
-  .page-4f .case-footer__stage .rating__data { gap: var(--spacing-16); }
-  .page-4f .case-footer__stage .rating__value { font-weight: 600; font-size: var(--font-size-2xl); line-height: normal; color: var(--color-text-secondary); }
-  .page-4f .case-footer__stage .rating__label { max-width: 208px; color: var(--color-text-tertiary); white-space: normal; }
+  :is(.page-4f, .page-hc) .case-footer__stage .rating__icon { width: 64px; height: 64px; border-radius: var(--radius-16); background: var(--color-button-secondary-bg); }
+  :is(.page-4f, .page-hc) .case-footer__stage .rating__icon img { width: 24px; height: 24px; }
+  :is(.page-4f, .page-hc) .case-footer__stage .rating__data { gap: var(--spacing-16); }
+  :is(.page-4f, .page-hc) .case-footer__stage .rating__value { font-weight: 600; font-size: var(--font-size-2xl); line-height: normal; color: var(--color-text-secondary); }
+  :is(.page-4f, .page-hc) .case-footer__stage .rating__label { max-width: 208px; color: var(--color-text-tertiary); white-space: normal; }
 
   /* Odkryj więcej */
-  :is(.page-4f, .page-ctrl) .up-btn { top: 0; background: var(--color-bg-accent); color: var(--color-bg-primary); transform: translateY(-50%); } /* mobile: niebieski (3449:12054), położenie jak dotąd */
+  :is(.page-4f, .page-ctrl, .page-hc) .up-btn { top: 0; background: var(--color-bg-accent); color: var(--color-bg-primary); transform: translateY(-50%); } /* mobile: niebieski (3449:12054), położenie jak dotąd */
 
   /* Drawer / strona w pigułce (3449:12060) */
-  :is(.page-4f, .page-ctrl) .pill__scroll { gap: var(--spacing-24); }
-  :is(.page-4f, .page-ctrl) .pill__head + * { margin-top: 0; }
-  :is(.page-4f, .page-ctrl) .pill__title { background-image: linear-gradient(99.92deg, #f7f7f7 0.64%, #838383 92.03%); }
-  :is(.page-4f, .page-ctrl) .pill__bar { padding: 23px var(--spacing-16) var(--spacing-24); }
-  :is(.page-4f, .page-ctrl) .pill__cta { width: auto; padding: var(--spacing-8) var(--spacing-24); font-size: var(--font-size-xs); line-height: 20px; }
+  :is(.page-4f, .page-ctrl, .page-hc) .pill__scroll { gap: var(--spacing-24); }
+  :is(.page-4f, .page-ctrl, .page-hc) .pill__head + * { margin-top: 0; }
+  :is(.page-4f, .page-ctrl, .page-hc) .pill__title { background-image: linear-gradient(99.92deg, #f7f7f7 0.64%, #838383 92.03%); }
+  :is(.page-4f, .page-ctrl, .page-hc) .pill__bar { padding: 23px var(--spacing-16) var(--spacing-24); }
+  :is(.page-4f, .page-ctrl, .page-hc) .pill__cta { width: auto; padding: var(--spacing-8) var(--spacing-24); font-size: var(--font-size-xs); line-height: 20px; }
 }
 
 /* ==========================================================================
@@ -4230,7 +4230,7 @@ html.has-modal { overflow: hidden; }
    ========================================================================== */
 @media (hover: hover) and (min-width: 721px) {
   /* wspólny przycisk – pojawia się z lekkim powiększeniem */
-  .page-4f .case-footer__stage .rating::after {
+  :is(.page-4f, .page-hc) .case-footer__stage .rating::after {
     content: "";
     position: absolute;
     top: 0;
@@ -4247,31 +4247,31 @@ html.has-modal { overflow: hidden; }
     transition: opacity 0.3s ease, scale 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     pointer-events: none;
   }
-  .page-4f .case-footer__stage .rating:hover::after { opacity: 1; scale: 1; }
+  :is(.page-4f, .page-hc) .case-footer__stage .rating:hover::after { opacity: 1; scale: 1; }
 
   /* 1. Przetestuj rozwiązanie (4F): przycisk w miejscu z Figmy (175 / 19 od lewego górnego rogu kafla)
         + obrys rysowany dwiema liniami naraz – z lewego górnego rogu: górą i prawą krawędzią oraz lewą i dolną, spotykają się w prawym dolnym */
-  .page-4f .case-footer__stage .rating { position: relative; }
-  .page-4f .rating__outline { position: absolute; inset: 0; pointer-events: none; }
+  :is(.page-4f, .page-hc) .case-footer__stage .rating { position: relative; }
+  :is(.page-4f, .page-hc) .rating__outline { position: absolute; inset: 0; pointer-events: none; }
   /* linia 1: góra → prawa krawędź; linia 2: lewa krawędź → dół; obie ruszają z lewego górnego rogu naraz.
      30.11 22:31: obrys jak dividery (1 px, white/12); płynnie – czasy odcinków proporcjonalne do długości
      (--ol-h / --ol-v z js/main.js, razem 0,8 s), pierwszy odcinek ease-in (sine), drugi ease-out (sine) –
      prędkość na rogu się nie zmienia; przy zjechaniu kursora linie cofają się tą samą drogą. */
-  .page-4f .rating__line {
+  :is(.page-4f, .page-hc) .rating__line {
     position: absolute;
     background: var(--color-border-subtle);
     --ease-in: cubic-bezier(0.12, 0, 0.39, 0);
     --ease-out: cubic-bezier(0.61, 1, 0.88, 1);
   }
-  .page-4f .rating__line--top { top: 0; left: 0; width: 100%; height: 1px; transform: scaleX(0); transform-origin: left; transition: transform var(--ol-h, 0.5s) var(--ease-out) var(--ol-v, 0.3s); }
-  .page-4f .rating__line--left { top: 0; left: 0; width: 1px; height: 100%; transform: scaleY(0); transform-origin: top; transition: transform var(--ol-v, 0.3s) var(--ease-out) var(--ol-h, 0.5s); }
-  .page-4f .rating__line--right { top: 0; right: 0; width: 1px; height: 100%; transform: scaleY(0); transform-origin: top; transition: transform var(--ol-v, 0.3s) var(--ease-in) 0s; }
-  .page-4f .rating__line--bottom { bottom: 0; left: 0; width: 100%; height: 1px; transform: scaleX(0); transform-origin: left; transition: transform var(--ol-h, 0.5s) var(--ease-in) 0s; }
-  .page-4f .case-footer__stage .rating:hover .rating__line { transform: none; }
-  .page-4f .case-footer__stage .rating:hover .rating__line--top { transition: transform var(--ol-h, 0.5s) var(--ease-in) 0s; }
-  .page-4f .case-footer__stage .rating:hover .rating__line--left { transition: transform var(--ol-v, 0.3s) var(--ease-in) 0s; }
-  .page-4f .case-footer__stage .rating:hover .rating__line--right { transition: transform var(--ol-v, 0.3s) var(--ease-out) var(--ol-h, 0.5s); }
-  .page-4f .case-footer__stage .rating:hover .rating__line--bottom { transition: transform var(--ol-h, 0.5s) var(--ease-out) var(--ol-v, 0.3s); }
+  :is(.page-4f, .page-hc) .rating__line--top { top: 0; left: 0; width: 100%; height: 1px; transform: scaleX(0); transform-origin: left; transition: transform var(--ol-h, 0.5s) var(--ease-out) var(--ol-v, 0.3s); }
+  :is(.page-4f, .page-hc) .rating__line--left { top: 0; left: 0; width: 1px; height: 100%; transform: scaleY(0); transform-origin: top; transition: transform var(--ol-v, 0.3s) var(--ease-out) var(--ol-h, 0.5s); }
+  :is(.page-4f, .page-hc) .rating__line--right { top: 0; right: 0; width: 1px; height: 100%; transform: scaleY(0); transform-origin: top; transition: transform var(--ol-v, 0.3s) var(--ease-in) 0s; }
+  :is(.page-4f, .page-hc) .rating__line--bottom { bottom: 0; left: 0; width: 100%; height: 1px; transform: scaleX(0); transform-origin: left; transition: transform var(--ol-h, 0.5s) var(--ease-in) 0s; }
+  :is(.page-4f, .page-hc) .case-footer__stage .rating:hover .rating__line { transform: none; }
+  :is(.page-4f, .page-hc) .case-footer__stage .rating:hover .rating__line--top { transition: transform var(--ol-h, 0.5s) var(--ease-in) 0s; }
+  :is(.page-4f, .page-hc) .case-footer__stage .rating:hover .rating__line--left { transition: transform var(--ol-v, 0.3s) var(--ease-in) 0s; }
+  :is(.page-4f, .page-hc) .case-footer__stage .rating:hover .rating__line--right { transition: transform var(--ol-v, 0.3s) var(--ease-out) var(--ol-h, 0.5s); }
+  :is(.page-4f, .page-hc) .case-footer__stage .rating:hover .rating__line--bottom { transition: transform var(--ol-h, 0.5s) var(--ease-out) var(--ol-v, 0.3s); }
 
   /* 3. Kafle projektów (SG) i karty „Odkryj więcej”: łagodny zoom zdjęcia (30.11 22:26 – Ola: bez przycisku) */
   .project__media > picture img,
@@ -4283,10 +4283,10 @@ html.has-modal { overflow: hidden; }
   .more__link .more__media { overflow: hidden; }
 }
 .rating__outline { display: none; }
-@media (hover: hover) and (min-width: 721px) { .page-4f .rating__outline { display: block; } }
+@media (hover: hover) and (min-width: 721px) { :is(.page-4f, .page-hc) .rating__outline { display: block; } }
 @media (prefers-reduced-motion: reduce) {
-  .page-4f .case-footer__stage .rating::after,
-  .page-4f .rating__line, .project__media img, .more__media img { transition: none !important; }
+  :is(.page-4f, .page-hc) .case-footer__stage .rating::after,
+  :is(.page-4f, .page-hc) .rating__line, .project__media img, .more__media img { transition: none !important; }
 }
 
 /* ==========================================================================
@@ -4317,12 +4317,12 @@ html.has-modal { overflow: hidden; }
    • obrysowe tertiary („Certyfikat” w Rozwoju): obrys biały + tło white/6, strzałka przesuwa się o 4 px w prawo
    ========================================================================== */
 @media (hover: hover) {
-  .page-4f .btn--cta, .page-ctrl .btn--cta, .page-rozwoj .btn--cta,
+  .page-4f .btn--cta, .page-ctrl .btn--cta, .page-hc .btn--cta, .page-rozwoj .btn--cta,
   .home-footer__cta, .sg-banner__btn, .page-rozwoj .course__btn {
     transition: background-color 0.2s ease, border-color 0.2s ease;
   }
-  .page-4f .btn--cta:hover, .page-ctrl .btn--cta:hover, .page-rozwoj .btn--cta:hover { background-color: #3584f7; }
-  .page-4f .btn--cta:hover .btn__icon, .page-ctrl .btn--cta:hover .btn__icon,
+  .page-4f .btn--cta:hover, .page-ctrl .btn--cta:hover, .page-hc .btn--cta:hover, .page-rozwoj .btn--cta:hover { background-color: #3584f7; }
+  .page-4f .btn--cta:hover .btn__icon, .page-ctrl .btn--cta:hover .btn__icon, .page-hc .btn--cta:hover .btn__icon,
   .page-rozwoj .btn--cta:hover > img:last-child,
   :is(.page-home, .page-rozwoj, .page-dos) .home-footer__cta:hover > img:last-child,
   .sg-banner__btn:hover > img:last-child { /* 02.12: baner „Portfolio w skrócie” jak przycisk LinkedIn */
@@ -4334,9 +4334,9 @@ html.has-modal { overflow: hidden; }
   .page-rozwoj .course__btn:hover img { animation: btn-icon-right 0.45s cubic-bezier(0.22, 1, 0.36, 1); } /* 01.12: spójnie z innymi przyciskami */
 }
 @media (prefers-reduced-motion: reduce) {
-  .page-4f .btn--cta, .page-ctrl .btn--cta, .page-rozwoj .btn--cta, .home-footer__cta, .sg-banner__btn, .page-rozwoj .course__btn,
+  .page-4f .btn--cta, .page-ctrl .btn--cta, .page-hc .btn--cta, .page-rozwoj .btn--cta, .home-footer__cta, .sg-banner__btn, .page-rozwoj .course__btn,
   .page-rozwoj .course__btn img { transition: none; }
-  .page-4f .btn--cta:hover .btn__icon, .page-ctrl .btn--cta:hover .btn__icon, .page-rozwoj .btn--cta:hover > img:last-child,
+  .page-4f .btn--cta:hover .btn__icon, .page-ctrl .btn--cta:hover .btn__icon, .page-hc .btn--cta:hover .btn__icon, .page-rozwoj .btn--cta:hover > img:last-child,
   .home-footer__cta:hover > img:last-child, .sg-banner__btn:hover > img:last-child { animation: none !important; }
   .page-rozwoj .course__btn:hover img { animation: none; }
 }
@@ -4356,7 +4356,7 @@ html.has-modal { overflow: hidden; }
 /* ==========================================================================
    CASE STUDY CTRL+ – nowy design (01.12; Figma „Redesign”, strona 💊 CTRL+: pełna ramka web 3472:7343,
    drawer web 3485:1887 / mobile 3485:1854). Wspólne z 4F: tokeny, nagłówek, nawigacja sekcji, liczby we Wprowadzeniu,
-   Refleksja, Odkryj więcej, drawer (:is(.page-4f, .page-ctrl) w bloku 4F). Tu – tylko .page-ctrl.
+   Refleksja, Odkryj więcej, drawer (:is(.page-4f, .page-ctrl, .page-hc) w bloku 4F). Tu – tylko .page-ctrl.
    Mobile: brak makiety – układ wyprowadzony z webu (wzór: 4F mobile i dotychczasowy CTRL+ mobile).
    Wszystkie sekcje tło #000; obrazy bez zaokrągleń.
    ========================================================================== */
@@ -4543,15 +4543,16 @@ html.has-modal { overflow: hidden; }
 .page-ctrl .pill__title { background-image: linear-gradient(103.1deg, #f7f7f7 0.64%, #838383 92.03%); }
 .page-ctrl .pill__decision-text { color: var(--color-text-secondary); }
 .page-ctrl .pill__tile { border-radius: 0; } /* Figma 3485:1903 – bez zaokrągleń */
-.page-4f .pill__tile { border-radius: 0; } /* 02.12: drawer 4F, Figma 3449:12135 „number tile” – bez zaokrągleń */
+:is(.page-4f, .page-hc) .pill__tile { border-radius: 0; } /* 02.12: drawer 4F, Figma 3449:12135 „number tile” – bez zaokrągleń */
 
 /* ---------- Efekt „przyklejonego” nagłówka (Etapy prac, Rynek – jak Wyniki 4F; web ≥901 px) ----------
    [data-sticky-lead] – nagłówek listy z gradientem (pełne tło → 0) stoi pod paskiem sekcji, elementy [data-sticky-list]
    przewijają się pod nim; [data-sticky-media] (zdjęcie / lewa kolumna) stoi obok. Oba puszczają naraz, gdy ostatni
    element listy jest w całości pod nagłówkiem (js/main.js – ujemny margines listy i wydłużony wiersz). */
 @media (min-width: 901px) {
-  .page-ctrl [data-sticky-scroll] [data-sticky-media] { position: sticky; top: 102px; }
-  .page-ctrl [data-sticky-scroll] [data-sticky-lead] {
+  :is(.page-ctrl, .page-hc) [data-sticky-scroll] [data-sticky-media] { position: sticky; top: 102px; }
+  .page-hc [data-sticky-scroll] [data-sticky-media] { position: static; } /* 03.12 decyzja Oli: w HC lewa kolumna przewija się normalnie, stoi tylko nagłówek listy */
+  :is(.page-ctrl, .page-hc) [data-sticky-scroll] [data-sticky-lead] {
     position: sticky;
     top: 70px;
     z-index: 1;
@@ -4560,6 +4561,7 @@ html.has-modal { overflow: hidden; }
     background: linear-gradient(to bottom, var(--color-bg-primary) 0, var(--color-bg-primary) calc(100% - var(--spacing-88)), rgba(0, 0, 0, 0) 100%);
   }
   .page-ctrl .case-stages__content, .page-ctrl .case-market__features { gap: 0; }
+  .page-hc .hc-split__content, .page-hc .hc-split--results .hc-split__content { gap: 0; }
   .page-ctrl .case-market__inner { align-items: flex-start; }
   .page-ctrl .case-market__side { align-self: stretch; }
 }
@@ -4920,30 +4922,248 @@ html.has-modal { overflow: hidden; }
   pointer-events: none;
 }
 
-/* ---------- Healthy Cities 03.12: Proces, Decyzje I–III, Trade-off, Wyniki (brak makiety – wersja robocza na komponentach 4F/warsztatu) ---------- */
-.case-stages--hc, .case-tradeoff--hc, .case-limits--hc { background: var(--color-bg-secondary); }
-/* Poziomy (.case-limits--hc) – lewa kolumna: nagłówek + lead + feedback klienta */
-.case-limits--hc .case-limits__side { align-items: stretch; gap: var(--spacing-64); }
-.case-limits--hc .limit__title { font-size: var(--font-size-lg); }
-.case-limits__lead { margin: 0; line-height: 28px; color: var(--color-text-secondary); }
-.hc-feedback { margin: 0; display: flex; flex-direction: column; gap: var(--spacing-12); padding-left: var(--spacing-24); border-left: 2px solid var(--color-bg-accent); }
-.hc-feedback__quote { margin: 0; font-family: var(--font-heading); font-size: var(--font-size-lg); line-height: normal; letter-spacing: -0.02em; }
-.hc-feedback__source { font-size: var(--font-size-sm); line-height: 22px; color: var(--color-text-tertiary); }
-/* Logika nagród (.case-verdict--hc) – numery kafli + komunikat pod kaflami */
-.verdict-tile__num { font-size: var(--font-size-sm); line-height: 22px; color: var(--color-text-tertiary); }
-.verdict-tile--accent .verdict-tile__num { color: rgba(0, 0, 0, 0.7); }
-.hc-note { margin: 0; max-width: 760px; line-height: 28px; color: var(--color-text-secondary); }
-.hc-note strong { color: var(--color-text-primary, #fff); font-weight: 500; }
-.case-decision--hcd .case-decision__inner { padding-bottom: var(--spacing-80); }
-.case-stages__role { grid-column: 2; margin: var(--spacing-64) 0 0; line-height: 28px; color: var(--color-text-secondary); }
-@media (max-width: 900px) {
-  .case-stages__role { grid-column: auto; margin-top: var(--spacing-40); }
+
+/* ==========================================================================
+   CASE STUDY HEALTHY CITIES – nowy design (03.12; Figma „Redesign”, strona 🌳 Healthy Cities,
+   ramka „Healthy Cities – wersja skrócona” 3544:453). Body .page-hc – reguły wspólne z 4F / CTRL+ przez
+   :is(.page-4f, .page-ctrl, .page-hc) (tokeny, header, nawigacja sekcji, Wprowadzenie, Kontekst, Refleksja,
+   Przetestuj rozwiązanie z obrysem, Odkryj więcej + przycisk do góry, drawer, hover CTA, przyklejany nagłówek).
+   Poniżej tylko sekcje HC. Mobile – brak makiety (układ wg wzorców 4F / CTRL+ mobile).
+   ========================================================================== */
+.page-hc main > section { background: var(--color-bg-primary); }
+
+/* Przycisk CTA „large” z Figmy (16/28, p 12/16) – Case Study w pigułce, Samouczek na YT, Artykuł o wyzwaniu */
+.page-hc .btn--lg { padding: var(--spacing-12) var(--spacing-16); font-weight: 400; font-size: var(--font-size-md); line-height: 28px; }
+
+/* ---------- Wprowadzenie (3544:494): obiekt 3D unosi się w pętli (prośba Oli) ---------- */
+.page-hc .case-intro__inner { padding-block: var(--spacing-120); }
+.page-hc .case-intro__action { padding-left: var(--spacing-24); }
+.page-hc .case-intro__media, .page-4f .case-intro__media { overflow: visible; } /* 03.12 – unoszenie także buta w 4F (decyzja Oli) */
+.hc-float { animation: hc-float 6s ease-in-out infinite; will-change: transform; }
+@keyframes hc-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-16px) rotate(-2deg); }
 }
+
+/* ---------- Kontekst (3544:523) – układ Decyzji I 4F; web bez ikon ---------- */
+@media (min-width: 721px) {
+  .page-hc #kontekst .benefit__icon { display: none; }
+  .page-hc #kontekst .benefit { gap: 0; }
+}
+.page-hc .benefit__text { gap: var(--spacing-12); }
+
+/* ---------- Układ dwukolumnowy z przyklejanym nagłówkiem: Proces, Projekt, Grywalizacja, Wyniki ---------- */
+.hc-split__inner { display: flex; flex-direction: column; gap: var(--spacing-64); padding-block: var(--spacing-120); }
+.hc-split--levels .hc-split__inner, .hc-split--results .hc-split__inner { padding-block: var(--spacing-80); }
+.hc-split--results .hc-split__inner { gap: var(--spacing-80); }
+.hc-split__head, .hc-levels__head { display: flex; flex-direction: column; gap: var(--spacing-24); }
+.hc-eyebrow { margin: 0; font-family: var(--font-body); font-weight: 500; font-size: 18px; line-height: normal; letter-spacing: -0.02em; color: var(--color-text-secondary); }
+.hc-title { margin: 0; font-family: var(--font-body); font-weight: 500; font-size: var(--font-size-3xl); line-height: normal; letter-spacing: -0.02em; }
+.hc-split--project .hc-split__head .hc-title { font-weight: 600; }
+.hc-split__body { display: flex; align-items: flex-start; gap: 104px; }
+.hc-split--results .hc-split__body { gap: var(--spacing-120); }
+.hc-split__media { flex: 0 1 43%; min-width: 0; } /* 516 / 1200 */
+.hc-split__media img { display: block; width: 100%; height: auto; }
+.hc-split--levels .hc-split__media { flex-basis: 44.667%; display: flex; flex-direction: column; gap: var(--spacing-64); } /* 536 / 1200 */
+.hc-split__content { flex: 0 1 48.333%; min-width: 0; margin-left: auto; display: flex; flex-direction: column; gap: var(--spacing-88); } /* 580 / 1200 */
+.hc-split--levels .hc-split__content { flex-basis: 46.667%; } /* 560 */
+.hc-split--results .hc-split__content { flex-basis: 47%; gap: var(--spacing-40); } /* 564 */
+.hc-split__lead { margin: 0; font-family: var(--font-body); font-weight: 500; font-size: var(--font-size-lg); line-height: normal; letter-spacing: -0.02em; color: var(--color-text-secondary); }
+.hc-lead { margin: 0; line-height: 28px; color: var(--color-text-secondary); }
+.hc-split__media .hc-symbol { display: block; width: 260px; height: 260px; }
+
+/* opinia klienta nad listą poziomów (nagłówek listy) */
+.hc-quote { margin: 0; display: flex; flex-direction: column; gap: var(--spacing-4); }
+.hc-quote__source { margin: 0; font-size: var(--font-size-sm); line-height: 22px; color: var(--color-text-tertiary); }
+.hc-quote__text { margin: 0; font-family: var(--font-body); font-weight: 500; font-size: var(--font-size-lg); line-height: normal; letter-spacing: -0.02em; color: var(--color-text-primary); }
+
+/* lista (komponent faq z Figmy): linia u góry, padding 24 */
+.hc-list { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.hc-item { display: flex; flex-direction: column; gap: var(--spacing-8); padding: var(--spacing-24); border-top: 1px solid var(--color-border-subtle); }
+.hc-item__title { margin: 0; font-family: var(--font-body); font-weight: 500; font-size: var(--font-size-2xl); line-height: normal; letter-spacing: -0.02em; }
+:is(.hc-split--project, .hc-split--levels) .hc-item__title { font-weight: 600; }
+.hc-item__value { font-family: var(--font-body); font-weight: 600; font-size: var(--font-size-3xl); line-height: normal; letter-spacing: -0.02em; }
+.hc-item__desc { margin: 0; line-height: 28px; color: var(--color-text-secondary); }
+.hc-item__desc strong { font-weight: 400; color: var(--color-text-primary); }
+.hc-item--note { padding: var(--spacing-64) 0 0; border-top: 0; }
+.hc-item--action { padding: 0 0 0 var(--spacing-24); border-top: 0; }
+.hc-item--action .btn { align-self: flex-start; }
+
+/* ---------- Oś czasu w Procesie (Figma „Oś czasu – luty–sierpień” 516×408; pionowa – miesiące w wierszach) ---------- */
+.hc-timeline {
+  --half: 28.5px;                  /* pół miesiąca */
+  position: relative;
+  width: 100%;
+  max-width: 516px;
+  margin: 0;
+  padding: 7px 32px 0;
+}
+.hc-timeline__grid {
+  display: grid;
+  grid-template-columns: 45px repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(14, var(--half));
+  column-gap: var(--spacing-8);
+}
+.hc-timeline__month {
+  grid-column: 1 / -1;
+  padding-top: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05); /* Figma white/5 */
+  font-size: var(--font-size-sm);
+  line-height: 22px;
+  color: var(--color-text-tertiary);
+}
+.hc-timeline__month:last-of-type { border-bottom: 0; }
+.hc-timeline__bar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  margin-block: 0 1px;
+  padding: var(--spacing-12) var(--spacing-8) var(--spacing-12) var(--spacing-12);
+  background: #0a0a0a;             /* Figma color/background/secondary-bg */
+  font-size: var(--font-size-xs);
+  line-height: 20px;
+  color: var(--color-text-secondary);
+}
+.hc-timeline__bar strong { font-weight: 500; color: var(--color-text-primary); }
+.hc-timeline__bar--accent { padding-right: var(--spacing-12); background: var(--color-bg-accent); color: rgba(255, 255, 255, 0.8); }
+.hc-timeline__bar--short { align-self: start; }
+
+/* ---------- Research i strategia (3544:656) ---------- */
+.hc-strategy__inner { display: flex; flex-direction: column; gap: var(--spacing-80); padding-block: var(--spacing-80); }
+.hc-strategy__top { display: flex; align-items: flex-end; gap: var(--spacing-80); }
+.hc-strategy__heading { flex: 0 1 560px; display: flex; flex-direction: column; gap: var(--spacing-24); }
+.hc-strategy__title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: var(--font-size-4xl);
+  line-height: normal;
+  letter-spacing: -0.02em;
+  background-image: linear-gradient(101deg, #f7f7f7 0.64%, #838383 92.03%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hc-strategy__lead { flex: 0 1 560px; margin: 0 0 0 auto; line-height: 28px; color: var(--color-text-secondary); }
+.hc-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--spacing-40); margin: 0; padding: 0; list-style: none; }
+.hc-tile { display: flex; flex-direction: column; gap: var(--spacing-32); padding: var(--spacing-40); box-shadow: inset 0 0 0 1px var(--color-border-subtle); }
+.hc-tile__head { display: flex; flex-direction: column; gap: var(--spacing-8); }
+.hc-tile__label, .hc-tile__desc { margin: 0; font-size: var(--font-size-sm); line-height: 22px; color: var(--color-text-tertiary); }
+.hc-tile__title { margin: 0; font-family: var(--font-body); font-weight: 500; font-size: var(--font-size-lg); line-height: normal; letter-spacing: -0.02em; }
+@media (min-width: 1201px) { .hc-tile__label { white-space: nowrap; } } /* Figma: etykieta w jednej linii (nieco szersza niż treść kafla) */
+
+/* ---------- Logika nagród (3544:794) ---------- */
+.hc-rewards__inner { display: flex; flex-direction: column; gap: var(--spacing-64); padding-block: var(--spacing-80); }
+.hc-rewards__head { display: flex; flex-direction: column; gap: var(--spacing-24); }
+.hc-rewards__lead { margin: 0; line-height: 28px; }
+.hc-rewards__tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-40); margin: 0; padding: 0; list-style: none; }
+.hc-reward { display: flex; flex-direction: column; gap: var(--spacing-32); padding: var(--spacing-40); box-shadow: inset 0 0 0 1px var(--color-border-subtle); }
+.hc-reward__symbol { display: block; width: 43px; height: 43px; }
+.hc-reward__num { font-size: var(--font-size-sm); line-height: 22px; color: var(--color-text-tertiary); }
+.hc-reward__title { margin: 0; font-family: var(--font-body); font-weight: 600; font-size: var(--font-size-lg); line-height: normal; letter-spacing: -0.02em; }
+.hc-reward__desc { margin: 0; max-width: 220px; font-size: var(--font-size-sm); line-height: 22px; color: var(--color-text-tertiary); }
+.hc-reward--symbol .hc-reward__desc { color: var(--color-text-secondary); }
+.hc-rewards__note { max-width: 760px; margin: 0; line-height: 28px; color: var(--color-text-secondary); }
+.hc-rewards__note strong { font-weight: 400; color: var(--color-text-primary); }
+
+/* ---------- Dane (3544:860) – układ Decyzji I, ikony widoczne; miejsce na grafikę ---------- */
+.page-hc .hc-data .case-decision__inner { padding-bottom: var(--spacing-80); }
+.page-hc .hc-data .case-decision__top { gap: var(--spacing-80); }
+.page-hc .hc-data .benefit { gap: var(--spacing-16); }
+.hc-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-8);
+  height: 100%;
+  padding: 0 var(--spacing-24);
+  background: var(--color-bg-surface);
+  text-align: center;
+}
+.hc-placeholder p { margin: 0; font-size: var(--font-size-sm); line-height: 22px; color: var(--color-text-secondary); }
+.hc-placeholder p + p { color: var(--color-text-tertiary); }
+
+/* ---------- Retro (3544:891) ---------- */
+.hc-retro__inner { display: flex; flex-direction: column; gap: var(--spacing-64); padding-block: var(--spacing-80); }
+.hc-retro__tiles { display: flex; align-items: stretch; gap: var(--spacing-32); }
+.hc-retro__tile { display: flex; flex-direction: column; gap: var(--spacing-32); padding: var(--spacing-40); box-shadow: inset 0 0 0 1px var(--color-border-subtle); }
+.hc-retro__tile--main { flex: 1 1 0; min-width: 0; }
+.hc-retro__tile--side { flex: 0 0 383px; }
+.hc-retro__head { display: flex; align-items: center; justify-content: space-between; }
+.hc-retro__label { margin: 0; font-weight: 500; line-height: 28px; color: var(--color-text-secondary); }
+.hc-retro__label--accent { color: var(--color-bg-accent); }
+.hc-retro__head img { width: 24px; height: 24px; }
+.hc-retro__text { margin: 0; font-family: var(--font-body); font-weight: 500; font-size: var(--font-size-2xl); line-height: normal; letter-spacing: -0.02em; }
+.hc-retro__note { margin: 0; line-height: 28px; color: var(--color-text-secondary); }
+
+/* ---------- Refleksja – cytat 48 jak 4F ---------- */
+.case-reflection--hc .case-reflection__quote { font-size: var(--font-size-3xl); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hc-float { animation: none; }
+}
+
+/* ---------- 721–1200 i ≤900 (bez makiety) ---------- */
+@media (max-width: 1200px) {
+  .hc-split__body { gap: var(--spacing-64); }
+  .hc-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .hc-split__body { flex-direction: column; gap: var(--spacing-40); }
+  .hc-split__media, .hc-split--levels .hc-split__media { flex: none; width: 100%; max-width: 560px; }
+  .hc-split__content, .hc-split--levels .hc-split__content, .hc-split--results .hc-split__content { flex: none; width: 100%; margin-left: 0; gap: var(--spacing-40); }
+  .hc-strategy__top { flex-direction: column; align-items: stretch; gap: var(--spacing-24); }
+  .hc-strategy__heading, .hc-strategy__lead { flex: none; margin: 0; }
+  .hc-rewards__tiles { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-16); }
+  .hc-retro__tiles { flex-direction: column; }
+  .hc-retro__tile--side { flex: none; }
+}
+
+/* ---------- Mobile 375 (brak makiety – wzorce 4F / CTRL+ mobile) ---------- */
 @media (max-width: 720px) {
-  .case-decision--hcd .case-decision__inner.container { padding-bottom: var(--spacing-32); }
-  .case-stages__role { order: 3; margin-top: var(--spacing-24); font-size: var(--font-size-sm); line-height: 22px; }
-  .case-limits--hc .case-limits__side { gap: var(--spacing-24); }
-  .case-limits--hc .limit__title { font-size: 16px; line-height: 22px; }
-  .case-limits__lead, .hc-note { font-size: var(--font-size-sm); line-height: 22px; }
-  .hc-feedback__quote { font-size: 18px; }
+  .page-hc .case-intro__inner { padding-block: var(--spacing-32); }
+  .page-hc .case-intro__action { padding-left: 0; }
+  .page-hc .btn--lg { padding: var(--spacing-8) var(--spacing-12); font-size: var(--font-size-sm); line-height: 22px; }
+  .page-hc .case-intro__media img { width: 100%; max-width: 343px; margin: 0 auto; }
+
+  .hc-split__inner.container, .hc-strategy__inner.container, .hc-rewards__inner.container, .hc-retro__inner.container { gap: var(--spacing-24); padding: var(--spacing-32) var(--spacing-16); }
+  .hc-split__head, .hc-levels__head, .hc-rewards__head, .hc-strategy__heading { gap: var(--spacing-8); }
+  .hc-title { font-size: var(--font-size-lg); font-weight: 600; }
+  .hc-eyebrow { font-size: var(--font-size-md); }
+  .hc-split__body, .hc-split--results .hc-split__body { gap: var(--spacing-24); }
+  .hc-split__content, .hc-split--levels .hc-split__content, .hc-split--results .hc-split__content { gap: var(--spacing-24); }
+  .hc-split__lead { font-size: 18px; }
+  .hc-lead, .hc-rewards__lead, .hc-rewards__note, .hc-strategy__lead { font-size: var(--font-size-sm); line-height: 22px; }
+  .hc-split--levels .hc-split__media { gap: var(--spacing-24); }
+  .hc-split__media .hc-symbol { width: 160px; height: 160px; margin: 0 auto; }
+  .hc-quote__text { font-size: 18px; }
+
+  .hc-list { gap: var(--spacing-24); }
+  .hc-item { gap: var(--spacing-12); padding: var(--spacing-24) 0 0; border-top-color: var(--color-line-10); }
+  .hc-item__title { font-size: 20px; }
+  .hc-item__value { font-size: var(--font-size-2xl); }
+  .hc-item__desc { font-size: var(--font-size-sm); line-height: 22px; }
+  .hc-item--note { padding-top: var(--spacing-8); border-top: 0; }
+  .hc-item--action { padding: 0; border-top: 0; }
+
+  /* oś czasu – ta sama, pionowa; węższa kolumna miesięcy i wyższe wiersze, bez przewijania */
+  .hc-timeline { --half: 32px; max-width: none; padding: 0; }
+  .hc-timeline__grid { grid-template-columns: 34px repeat(3, minmax(0, 1fr)); column-gap: 6px; }
+  .hc-timeline__bar { padding: var(--spacing-8); }
+
+  .hc-strategy__title { font-size: var(--font-size-lg); font-weight: 600; background-image: linear-gradient(105deg, #f7f7f7 0.64%, #838383 92.03%); }
+  .hc-tiles { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-16); }
+  .hc-tile, .hc-reward, .hc-retro__tile { gap: var(--spacing-24); padding: var(--spacing-32) var(--spacing-24); }
+  .hc-reward__desc { max-width: none; }
+  .hc-retro__text { font-size: var(--font-size-lg); }
+  .hc-retro__note { font-size: var(--font-size-sm); line-height: 22px; }
+
+  .page-hc .hc-data .case-decision__inner.container { padding-bottom: var(--spacing-32); }
+  .page-hc .hc-data .case-decision__title { font-size: var(--font-size-lg); }
+  .hc-placeholder { aspect-ratio: 343 / 318; height: auto; }
+
+  .case-reflection--hc .case-reflection__quote { font-size: var(--font-size-lg); }
 }
