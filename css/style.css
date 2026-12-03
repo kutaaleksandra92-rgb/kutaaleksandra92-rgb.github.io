@@ -4919,3 +4919,31 @@ html.has-modal { overflow: hidden; }
   color: var(--color-text-primary);
   pointer-events: none;
 }
+
+/* ---------- Healthy Cities 03.12: Proces, Decyzje I–III, Trade-off, Wyniki (brak makiety – wersja robocza na komponentach 4F/warsztatu) ---------- */
+.case-stages--hc, .case-tradeoff--hc, .case-limits--hc { background: var(--color-bg-secondary); }
+/* Poziomy (.case-limits--hc) – lewa kolumna: nagłówek + lead + feedback klienta */
+.case-limits--hc .case-limits__side { align-items: stretch; gap: var(--spacing-64); }
+.case-limits--hc .limit__title { font-size: var(--font-size-lg); }
+.case-limits__lead { margin: 0; line-height: 28px; color: var(--color-text-secondary); }
+.hc-feedback { margin: 0; display: flex; flex-direction: column; gap: var(--spacing-12); padding-left: var(--spacing-24); border-left: 2px solid var(--color-bg-accent); }
+.hc-feedback__quote { margin: 0; font-family: var(--font-heading); font-size: var(--font-size-lg); line-height: normal; letter-spacing: -0.02em; }
+.hc-feedback__source { font-size: var(--font-size-sm); line-height: 22px; color: var(--color-text-tertiary); }
+/* Logika nagród (.case-verdict--hc) – numery kafli + komunikat pod kaflami */
+.verdict-tile__num { font-size: var(--font-size-sm); line-height: 22px; color: var(--color-text-tertiary); }
+.verdict-tile--accent .verdict-tile__num { color: rgba(0, 0, 0, 0.7); }
+.hc-note { margin: 0; max-width: 760px; line-height: 28px; color: var(--color-text-secondary); }
+.hc-note strong { color: var(--color-text-primary, #fff); font-weight: 500; }
+.case-decision--hcd .case-decision__inner { padding-bottom: var(--spacing-80); }
+.case-stages__role { grid-column: 2; margin: var(--spacing-64) 0 0; line-height: 28px; color: var(--color-text-secondary); }
+@media (max-width: 900px) {
+  .case-stages__role { grid-column: auto; margin-top: var(--spacing-40); }
+}
+@media (max-width: 720px) {
+  .case-decision--hcd .case-decision__inner.container { padding-bottom: var(--spacing-32); }
+  .case-stages__role { order: 3; margin-top: var(--spacing-24); font-size: var(--font-size-sm); line-height: 22px; }
+  .case-limits--hc .case-limits__side { gap: var(--spacing-24); }
+  .case-limits--hc .limit__title { font-size: 16px; line-height: 22px; }
+  .case-limits__lead, .hc-note { font-size: var(--font-size-sm); line-height: 22px; }
+  .hc-feedback__quote { font-size: 18px; }
+}
