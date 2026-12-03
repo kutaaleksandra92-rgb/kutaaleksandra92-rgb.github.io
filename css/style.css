@@ -5179,3 +5179,18 @@ html.has-modal { overflow: hidden; }
   /* CTRL+: po Refleksji od razu „Odkryj więcej” – połowa przycisku „do góry” (40 px) wchodziła na cytat */
   .page-ctrl .case-reflection__inner.container { padding-bottom: calc(var(--spacing-32) + 40px); }
 }
+
+/* 03.12 23:35 (prośba Oli) – na mobile obowiązuje kolorystyka z weba (4F, CTRL+, HC): czarne tło sekcji zamiast secondary,
+   nawigacja case study czarna, przycisk „do góry” biały, kafle z obrysem jak na webie. Nadpisuje starsze reguły z makiet mobile. */
+@media (max-width: 720px) {
+  :is(.page-4f, .page-ctrl, .page-hc) .case-nav { background: var(--color-bg-primary); }
+  :is(.page-4f, .page-ctrl, .page-hc) .case-reflection { background: var(--color-bg-primary); }
+  :is(.page-4f, .page-ctrl, .page-hc) .up-btn { background: var(--color-text-primary); color: var(--color-bg-primary); }
+  :is(.page-4f, .page-hc) .case-footer--4f { background: var(--color-bg-primary); }
+  :is(.page-4f, .page-hc) .case-footer__stage .rating { box-shadow: inset 0 0 0 1px var(--color-border-subtle); }
+  .page-4f .case-context { background: var(--color-bg-primary); }
+  .page-4f .challenge { box-shadow: inset 0 0 0 1px var(--color-border-subtle); }
+  .page-4f .decision { background: var(--color-bg-primary); box-shadow: inset 0 0 0 1px var(--color-border-subtle); }
+  .page-4f .ba__arrow { background: var(--color-button-secondary-bg); }
+  .page-4f .ba__arrow--prev { color: var(--color-text-tertiary); }
+}
