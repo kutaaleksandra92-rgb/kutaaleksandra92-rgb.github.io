@@ -5167,3 +5167,15 @@ html.has-modal { overflow: hidden; }
 
   .case-reflection--hc .case-reflection__quote { font-size: var(--font-size-lg); }
 }
+
+/* 03.12 23:30 (prośba Oli) – Refleksja na mobile w nowym stylu, spójnie z webem (4F, CTRL+, HC): tło primary, układ do lewej,
+   zdjęcie nad tekstem, eyebrow + cytat jak na webie (zastępuje starą makietę: wyśrodkowany cytat, zdjęcie pod nim, tło secondary). */
+@media (max-width: 720px) {
+  :is(.page-4f, .page-ctrl, .page-hc) .case-reflection { background: var(--color-bg-primary); }
+  :is(.page-4f, .page-ctrl, .page-hc) .case-reflection__inner.container { flex-direction: column; align-items: flex-start; gap: var(--spacing-24); padding: var(--spacing-32) var(--spacing-16); }
+  :is(.page-4f, .page-ctrl, .page-hc) .case-reflection__photo { width: 80px; height: 80px; }
+  :is(.page-4f, .page-ctrl, .page-hc) .case-reflection__text { text-align: left; gap: var(--spacing-8); }
+  :is(.page-4f, .page-ctrl, .page-hc) .case-reflection__eyebrow { font-size: var(--font-size-md); }
+  /* CTRL+: po Refleksji od razu „Odkryj więcej” – połowa przycisku „do góry” (40 px) wchodziła na cytat */
+  .page-ctrl .case-reflection__inner.container { padding-bottom: calc(var(--spacing-32) + 40px); }
+}
