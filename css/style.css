@@ -5286,6 +5286,14 @@ html.has-modal { overflow: hidden; }
 .ws-artifact__title { margin: 0; font-family: var(--font-body); font-weight: 600; font-size: var(--font-size-lg); line-height: normal; letter-spacing: -0.02em; }
 .ws-artifact__desc { margin: 0; line-height: 28px; color: var(--color-text-tertiary); }
 
+/* 06.12 (prośba Oli) – grafiki na mobile: osobne wersje SVG z większymi napisami (diagram pętli 343 × 343, artefakty 280 × 210) */
+.ws-svg--mobile { display: none; }
+.ws-artifact__media svg.ws-svg--mobile { display: none; }
+@media (max-width: 720px) {
+  .ws-svg--web, .ws-artifact__media svg.ws-svg--web { display: none; }
+  .ws-svg--mobile, .ws-artifact__media svg.ws-svg--mobile { display: block; width: 100%; height: auto; }
+}
+
 /* Refleksja – cytat 32 (Figma 3526:8329) */
 .case-reflection--ws .case-reflection__quote { font-size: var(--font-size-2xl); }
 
