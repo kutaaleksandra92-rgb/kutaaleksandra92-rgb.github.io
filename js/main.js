@@ -397,6 +397,20 @@ if (document.body.hasAttribute('data-reveal-page') && document.documentElement.c
     ...(IS_MOBILE
       ? ['.intro-facts', '.idea-steps', '.verdict-list', '.more-list']
       : ['.intro-fact', '.idea-step', '.verdict-tile', '.more']),
+  ] : document.body.classList.contains('page-ws') ? [
+    /* 06.12: case study Warsztat strategiczny – jak 4F / CTRL+ / HC (elementy przyklejane pojawiają się jako całość) */
+    '.case-hero__heading', '.case-info', '.case-hero__media',
+    '.case-intro__title', '.case-intro__media', '.case-intro__action',
+    '.case-business__media', '.case-business__text', '.case-business__subtitle',
+    '.hc-rewards__head', '.case-directions__top',
+    '.hc-split__head', '.hc-split__media', '.hc-split__lead', '.hc-item',
+    '.hc-retro__tile',
+    '.case-limits__heading', '.case-limits .limit',
+    '.case-reflection__photo', '.case-reflection__text',
+    '.case-more__title',
+    ...(IS_MOBILE
+      ? ['.intro-facts', '.idea-steps', '.hc-rewards__tiles', '.directions', '.ws-artifacts', '.more-list']
+      : ['.intro-fact', '.idea-step', '.hc-reward', '.direction', '.ws-artifact', '.more']),
   ] : document.body.classList.contains('page-hc') ? [
     /* 03.12: case study Healthy Cities – jak 4F / CTRL+ (elementy przyklejane pojawiają się jako całość) */
     '.case-hero__heading', '.case-info', '.case-hero__media',

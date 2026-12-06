@@ -11,11 +11,16 @@
   <link rel="preload" href="../assets/fonts/Aspekta-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/Aspekta-500.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="../css/style.css?v=125">
-  <!-- ROBOCZE (24.11): oznaczenia miejsc do uzupełnienia + podgląd efektów ładowania. Przed publikacją usunąć ten plik i robocze.js -->
-  <link rel="stylesheet" href="../css/robocze.css?v=2">
+  <link rel="stylesheet" href="../css/style.css?v=127">
+  <!-- Efekt pojawiania się treści jak w 4F / CTRL+ / HC – klasa przed pierwszym malowaniem. Gdy main.js się nie wczyta, po 3 s treść pokazuje się bez efektu. -->
+  <script>
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+      document.documentElement.classList.add('reveal');
+      setTimeout(function () { if (!window.__revealReady) document.documentElement.classList.remove('reveal'); }, 3000);
+    }
+  </script>
 </head>
-<body>
+<body class="page-ws" data-reveal-page>
 
   <!-- ============ NAWIGACJA (30.11 – nowa nawigacja główna jak na SG: komponent „nav bar” 3443:7218 + wersja językowa) ============ -->
   <header class="site-header">
@@ -51,7 +56,7 @@
   </header>
 
   <main>
-    <!-- ============ HEADER (24.11 – brak makiety; układ jak CTRL+ – bez logo, case study anonimowe) ============ -->
+    <!-- ============ HEADER (06.12: Figma „Warsztat strategiczny / web” 3526:8058 – zdjęcie tablicy z warsztatu; bez logo – case study anonimowe) ============ -->
     <section class="case-hero case-hero--ws" aria-labelledby="case-title">
       <div class="case-hero__content container">
         <div class="case-hero__heading">
@@ -59,7 +64,6 @@
             Pięć godzin, które zamieniły wizję w zakres MVP
           </h1>
         </div>
-
         <dl class="case-info">
           <div class="case-info__item">
             <dt>Moja rola</dt>
@@ -75,18 +79,14 @@
           </div>
         </dl>
       </div>
-
       <div class="case-hero__media container">
-        <!-- DO UZUPEŁNIENIA: zdjęcie headera – podmienić blok na <picture> jak w ctrl.html (ws-header.jpg 2400×1088 / ws-header-mobile.jpg 1029×744) -->
-        <div class="todo-media todo-media--hero" data-todo="Zdjęcie headera">
-          <p class="todo-media__label">Do uzupełnienia · zdjęcie headera</p>
-          <p class="todo-media__desc">Zdjęcie z warsztatu (ludzie przy tablicy) albo kolaż: fragment blueprintu, karteczki, 2–3 slajdy. Logo i nazwa klienta zasłonięte.</p>
-          <p class="todo-media__size">web 1200 × 544 (eksport 2400 × 1088) · mobile 343 × 248 (1029 × 744)</p>
-        </div>
+        <picture>
+          <source media="(max-width: 720px)" srcset="../assets/images/projekty/ws-header-mobile.jpg">
+          <img src="../assets/images/projekty/ws-header.jpg" alt="Tablica z warsztatu: karteczki z sortowania kart pogrupowane w sekcje portalu, z boku warstwy Service Blueprintu" width="1200" height="544">
+        </picture>
       </div>
     </section>
-
-    <!-- ============ NAWIGACJA CASE STUDY (sticky; logika w js/main.js) ============ -->
+    <!-- ============ NAWIGACJA CASE STUDY (sticky; logika w js/main.js) – linki wg Figmy 3526:8094 ============ -->
     <nav class="case-nav" aria-label="Sekcje case study">
       <div class="case-nav__bar">
         <ul class="case-nav__list">
@@ -101,43 +101,35 @@
         </ul>
       </div>
     </nav>
-
-    <!-- ============ WPROWADZENIE – układ .case-intro jak CTRL+ ============ -->
-    <section class="case-intro" id="wprowadzenie" aria-labelledby="intro-title">
+    <!-- ============ WPROWADZENIE (3526:8095) – układ CTRL+; kostka unosi się w pętli jak but 4F / obiekt HC ============ -->
+    <section class="case-intro case-intro--ctrl" id="wprowadzenie" aria-labelledby="intro-title">
       <div class="container case-intro__inner">
         <div class="case-intro__main">
           <h2 id="intro-title" class="case-intro__title"><span class="case-intro__muted">Klient miał badania, brand i wizję, ale </span>nie miał zakresu<span class="case-intro__muted">, więc nie było wyceny ani startu prac</span></h2>
-          <!-- DO UZUPEŁNIENIA: grafika 319 × 201 (jak kapsuła w CTRL+) -->
-          <div class="case-intro__media todo-media" style="--todo-ar: 319 / 201" data-todo="Grafika we wprowadzeniu">
-            <p class="todo-media__label">Do uzupełnienia</p>
-            <p class="todo-media__desc">Grafika / obiekt jak kapsuła w CTRL+</p>
-            <p class="todo-media__size">319 × 201 · mobile 343 × 343</p>
-          </div>
+          <picture class="case-intro__media">
+            <img class="hc-float" src="../assets/images/projekty/ws-wprowadzenie.jpg" alt="Ciemna kostka – obiekt 3D" width="440" height="440" loading="lazy">
+          </picture>
         </div>
         <div class="case-intro__side">
           <ul class="intro-facts">
-            <li class="intro-fact"><span class="intro-fact__value">5 h</span><span class="intro-fact__label">Warsztatu discovery &amp; define</span></li>
-            <li class="intro-fact"><span class="intro-fact__value">11</span><span class="intro-fact__label">Osób z dwóch firm przy jednym stole</span></li>
-            <li class="intro-fact"><span class="intro-fact__value">135</span><span class="intro-fact__label">Wymagań w specyfikacji z ustaleń warsztatu</span></li>
-            <li class="intro-fact"><span class="intro-fact__value">&lt; 11 tyg.</span><span class="intro-fact__label">Do pierwszej działającej wersji serwisu</span></li>
+            <li class="intro-fact"><span class="intro-fact__value" data-count>5 h</span><span class="intro-fact__label">Warsztatu discovery &amp; define</span></li>
+            <li class="intro-fact"><span class="intro-fact__value" data-count>11</span><span class="intro-fact__label">Osób z dwóch firm przy jednym stole</span></li>
+            <li class="intro-fact"><span class="intro-fact__value" data-count>135</span><span class="intro-fact__label">Wymagań w specyfikacji z ustaleń warsztatu</span></li>
+            <li class="intro-fact"><span class="intro-fact__value" data-count>&lt; 11 tyg.</span><span class="intro-fact__label">Do pierwszej działającej wersji serwisu</span></li>
           </ul>
           <div class="case-intro__action">
             <!-- web: otwiera drawer (js/main.js [data-drawer-open]); mobile: osobna strona -->
-            <a href="warsztat-mvp-w-pigulce.html" class="btn btn--cta case-intro__btn" data-drawer-open="pigulka" aria-haspopup="dialog">Case Study w pigułce <svg class="btn__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.05011 16.9498L16.9496 7.05027M11.2927 7.05027H16.9496V12.7071" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a href="warsztat-mvp-w-pigulce.html" class="btn btn--cta btn--lg case-intro__btn" data-drawer-open="pigulka" aria-haspopup="dialog">Case Study w pigułce <svg class="btn__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.05011 16.9498L16.9496 7.05027M11.2927 7.05027H16.9496V12.7071" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
         </div>
       </div>
     </section>
-
-    <!-- ============ KONTEKST – układ .case-business jak CTRL+ ============ -->
+    <!-- ============ KONTEKST (3526:8122) – układ Kontekstu biznesowego CTRL+ ============ -->
     <section class="case-business" id="kontekst" aria-labelledby="business-title">
       <div class="container case-business__inner">
         <div class="case-business__top">
-          <!-- DO UZUPEŁNIENIA: zdjęcie 516 × 478 -->
-          <div class="case-business__media todo-media" data-todo="Zdjęcie w Kontekście">
-            <p class="todo-media__label">Do uzupełnienia</p>
-            <p class="todo-media__desc">Zdjęcie / ilustracja: dom jednorodzinny, kotłownia, modernizacja (bez marki klienta)</p>
-            <p class="todo-media__size">516 × 478 · mobile 343 × 318</p>
+          <div class="case-business__media">
+            <img src="../assets/images/projekty/ws-kontekst.jpg" alt="Stary, zardzewiały kocioł obok nowoczesnej pompy ciepła z ikonami ekologii, ogrzewania i sygnału" width="1302" height="1206" loading="lazy">
           </div>
           <div class="case-business__text">
             <div class="case-business__heading">
@@ -160,33 +152,33 @@
         </div>
       </div>
     </section>
-
-    <!-- ============ BADANIA – układ .case-verdict jak CTRL+ (kafle bez ikon, liczba jako tytuł) ============ -->
-    <section class="case-verdict case-verdict--ws" id="badania" aria-labelledby="research-title">
-      <div class="container case-verdict__inner">
-        <div class="case-verdict__heading">
-          <p class="case-verdict__eyebrow">Badania klienta</p>
-          <h2 id="research-title" class="case-verdict__title">Badania mówiły co innego niż lista ambicji</h2>
-          <p class="case-verdict__lead">Klienci nie szukali technologii, tylko sposobu, żeby nie popełnić błędu</p>
+    <!-- ============ BADANIA KLIENTA (3526:8171) – kafle jak Logika nagród HC (pierwszy z kręcącym się symbolem) ============ -->
+    <section class="hc-rewards ws-research" id="badania" aria-labelledby="research-title">
+      <div class="container hc-rewards__inner">
+        <div class="hc-rewards__head">
+          <p class="hc-eyebrow">Badania klienta</p>
+          <h2 id="research-title" class="hc-title ws-gradient">Badania mówiły co innego niż lista ambicji</h2>
         </div>
-        <ul class="verdict-list">
-          <li class="verdict-tile verdict-tile--accent">
-            <h3 class="verdict-tile__title verdict-tile__title--stat">52,9%</h3>
-            <p class="verdict-tile__desc">klientów najbardziej obawiało się złej decyzji</p>
+        <ul class="hc-rewards__tiles">
+          <li class="hc-reward hc-reward--symbol">
+            <svg class="hc-reward__symbol spin-symbol" width="43" height="43" viewBox="0 0 43 43" fill="none" aria-hidden="true"><g stroke="#146EF5" stroke-width="2.75" stroke-linecap="square"><path d="M21.37 21.37V1.37M21.37 21.37L29.02 2.93M21.37 21.37L35.54 7.21M21.37 21.37L39.82 13.73M21.37 21.37H41.37M21.37 21.37L39.82 29.02M21.37 21.37L35.54 35.54M21.37 21.37L29.02 39.82M21.37 21.37V41.37M21.37 21.37L13.73 39.82M21.37 21.37L7.21 35.54M21.37 21.37L2.93 29.02M21.37 21.37H1.37M21.37 21.37L2.93 13.73M21.37 21.37L7.21 7.21M21.37 21.37L13.73 2.93"/></g></svg>
+            <h3 class="hc-reward__title" data-count>52,9%</h3>
+            <p class="hc-reward__desc">Klientów obawiało się złej decyzji</p>
           </li>
-          <li class="verdict-tile">
-            <h3 class="verdict-tile__title verdict-tile__title--stat">64,7%</h3>
-            <p class="verdict-tile__desc">rezygnowało po poznaniu końcowej ceny</p>
+          <li class="hc-reward">
+            <span class="hc-reward__num">02</span>
+            <h3 class="hc-reward__title" data-count>64,7%</h3>
+            <p class="hc-reward__desc">Rezygnowało po poznaniu końcowej ceny</p>
           </li>
-          <li class="verdict-tile">
-            <h3 class="verdict-tile__title">Instalatorzy</h3>
-            <p class="verdict-tile__desc">nie chcieli więcej leadów, tylko mniej przypadkowych rozmów</p>
+          <li class="hc-reward">
+            <span class="hc-reward__num">03</span>
+            <h3 class="hc-reward__title">Instalatorzy</h3>
+            <p class="hc-reward__desc">Nie chcieli więcej leadów, tylko mniej przypadkowych rozmów</p>
           </li>
         </ul>
       </div>
     </section>
-
-    <!-- ============ PODEJŚCIE – układ .case-directions jak Strategia HC (3 kolumny zamiast 4) ============ -->
+    <!-- ============ PODEJŚCIE (3526:8188) – kolumny jak Strategia (case-directions), bez ikon ============ -->
     <section class="case-directions case-directions--ws" id="podejscie" aria-labelledby="approach-title">
       <div class="container case-directions__inner">
         <div class="case-directions__top">
@@ -198,30 +190,21 @@
         </div>
         <ol class="directions">
           <li class="direction">
-            <div class="direction__head">
-              <span class="direction__num">01</span>
-              <span class="direction__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg></span>
-            </div>
+            <div class="direction__head"><span class="direction__num">01</span></div>
             <div class="direction__text">
               <h3 class="direction__title">Benchmarki przypięte do lęków, nie do estetyki</h3>
               <p class="direction__desc">Każdy przykład z rynku pokazywałyśmy przez insight z badań, np. „klient boi się, że portal wciśnie mu najdroższe rozwiązanie”. Rozmawialiśmy o zaufaniu, nie o gustach.</p>
             </div>
           </li>
           <li class="direction">
-            <div class="direction__head">
-              <span class="direction__num">02</span>
-              <span class="direction__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 15h18M9 4v16M15 4v16"/></svg></span>
-            </div>
+            <div class="direction__head"><span class="direction__num">02</span></div>
             <div class="direction__text">
               <h3 class="direction__title">Service Blueprint zamiast listy funkcji</h3>
               <p class="direction__desc">Ten produkt to usługa z ekspertem, CRM i instalatorem w tle. Pytanie „kto to obsłuży?” najszybciej oddzielało MVP od życzeń.</p>
             </div>
           </li>
           <li class="direction">
-            <div class="direction__head">
-              <span class="direction__num">03</span>
-              <span class="direction__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/></svg></span>
-            </div>
+            <div class="direction__head"><span class="direction__num">03</span></div>
             <div class="direction__text">
               <h3 class="direction__title">Wykonawcy przy stole</h3>
               <p class="direction__desc">Backend, frontend i QA uczestniczyli w strategii, więc wykonalność sprawdzaliśmy w trakcie podejmowania decyzji, a nie tydzień później, przy wycenie.</p>
@@ -230,63 +213,49 @@
         </ol>
       </div>
     </section>
-
-    <!-- ============ PRZEBIEG – układ .case-stages jak Etapy prac CTRL+ ============ -->
-    <section class="case-stages" id="przebieg" aria-labelledby="stages-title">
-      <div class="container case-stages__inner">
-        <h2 id="stages-title" class="case-stages__title">Dwie pętle, jeden rytm</h2>
-        <p class="case-stages__sub">Inspiracja → mapowanie → decyzja</p>
-        <!-- DO UZUPEŁNIENIA: diagram agendy lub zdjęcie tablicy z sortowania kart -->
-        <div class="case-stages__media todo-media" data-todo="Diagram agendy / tablica sortowania kart">
-          <p class="todo-media__label">Do uzupełnienia</p>
-          <p class="todo-media__desc">Diagram agendy (dwie pętle, trzy decyzje) przerysowany w stylu strony albo zdjęcie tablicy z sortowania kart</p>
-          <p class="todo-media__size">516 × 478 · mobile kwadrat 343</p>
+    <!-- ============ PRZEBIEG (3526:8214) – diagram stoi, nagłówek listy z gradientem stoi, pętle przewijają się pod nim ============ -->
+    <section class="hc-split hc-split--loops" id="przebieg" aria-labelledby="stages-title">
+      <div class="container hc-split__inner">
+        <div class="hc-split__head">
+          <h2 id="stages-title" class="hc-title">Dwie pętle, jeden rytm</h2>
         </div>
-        <ol class="stage-list">
-          <li class="stage">
-            <h3 class="stage__title">Pętla 1: konfigurator</h3>
-            <p class="stage__desc">Serce produktu. Benchmarki przypięte do lęków z badań, mapowanie ścieżki na Service Blueprincie i decyzja, co konfigurator robi w pierwszej wersji.</p>
-          </li>
-          <li class="stage">
-            <h3 class="stage__title">Pętla 2: portal</h3>
-            <p class="stage__desc">Wszystko, co otacza konfigurator. Ten sam rytm, a w części mapowania <strong class="stage__strong">sortowanie kart</strong>, z którego powstała architektura portalu.</p>
-          </li>
-          <li class="stage">
-            <h3 class="stage__title">Kto, co i na kiedy? <span class="stage__accent">Żadne ustalenie bez właściciela</span></h3>
-            <p class="stage__desc">Ostatnie 20 minut: każda decyzja dostała osobę odpowiedzialną i termin, zanim wyszła z sali.</p>
-          </li>
-        </ol>
+        <div class="hc-split__body" data-sticky-scroll>
+          <div class="hc-split__media" data-sticky-media>
+            <svg class="ws-loops" viewBox="0 0 516 478" role="img" aria-labelledby="loops-title" xmlns="http://www.w3.org/2000/svg"><title id="loops-title">Dwie pętle warsztatu: konfigurator i portal, w każdej inspiracja, mapowanie i decyzja; na końcu podział odpowiedzialności</title><rect width="516" height="478" fill="#0A0A0A"/><circle cx="153" cy="205" r="100" fill="none" stroke="#146EF5" stroke-width="1.5"/><circle cx="363" cy="205" r="100" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.5"/><path d="M88.65 135L80.17 136.41L81.58 127.93M83 269.35L84.41 277.83L75.93 276.42" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#146EF5"/><path d="M434.42 127.93L435.83 136.41L427.35 135M440.08 276.42L431.59 277.83L433 269.35" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#fff" stroke-opacity=".6"/><path d="M153 319V352C153 360 157 364 165 364H246C254 364 258 368 258 376V388" fill="none" stroke-width="1.5" stroke="#146EF5"/><path d="M363 319V352C363 360 359 364 351 364H270C262 364 258 368 258 376V388" fill="none" stroke-width="1.5" stroke="#fff" stroke-opacity=".4"/><circle cx="153" cy="105" r="14" fill="#0A0A0A" stroke="#146EF5" stroke-width="1.5"/><circle cx="53" cy="205" r="14" fill="#0A0A0A" stroke="#146EF5" stroke-width="1.5"/><circle cx="153" cy="305" r="14" fill="#0A0A0A" stroke="#146EF5" stroke-width="1.5"/><circle cx="363" cy="105" r="14" fill="#0A0A0A" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/><circle cx="463" cy="205" r="14" fill="#0A0A0A" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/><circle cx="363" cy="305" r="14" fill="#0A0A0A" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/><g text-anchor="middle" font-size="12"><text x="153" y="109.2" fill="#146EF5" font-weight="500">1</text><text x="53" y="209.2" fill="#146EF5" font-weight="500">2</text><text x="153" y="309.2" fill="#146EF5" font-weight="500">3</text><text x="363" y="109.2" fill="#fff" fill-opacity=".8" font-weight="500">1</text><text x="463" y="209.2" fill="#fff" fill-opacity=".8" font-weight="500">2</text><text x="363" y="309.2" fill="#fff" fill-opacity=".8" font-weight="500">3</text><text x="258" y="53.2" fill="#737373" xml:space="preserve">1  Inspiracja    2  Mapowanie    3  Decyzja</text><text x="153" y="192.2" fill="#737373">Pętla 1</text><text x="363" y="192.2" fill="#737373">Pętla 2</text><text x="153" y="219.2" fill="#fff" font-size="20" font-weight="600">Konfigurator</text><text x="363" y="219.2" fill="#fff" font-size="20" font-weight="600">Portal</text><text x="363" y="240.2" fill="#737373">+ sortowanie kart</text><text x="258" y="412.4" fill="#fff" font-size="14" font-weight="500">Podział odpowiedzialności</text><text x="258" y="435.2" fill="#737373">ostatnie 20 minut</text></g></svg>
+          </div>
+          <div class="hc-split__content">
+            <p class="hc-split__lead" data-sticky-lead>Inspiracja → mapowanie → decyzja</p>
+            <ul class="hc-list" data-sticky-list>
+              <li class="hc-item"><h3 class="hc-item__title">Pętla 1: konfigurator</h3><p class="hc-item__desc">Serce produktu. Benchmarki przypięte do lęków z badań, mapowanie ścieżki na Service Blueprincie i decyzja, co konfigurator robi w pierwszej wersji.</p></li>
+              <li class="hc-item"><h3 class="hc-item__title">Pętla 2: portal</h3><p class="hc-item__desc">Wszystko, co otacza konfigurator. Ten sam rytm, a w części mapowania sortowanie kart, z którego powstała architektura portalu.</p></li>
+              <li class="hc-item"><h3 class="hc-item__title">Kto, co i na kiedy? Żadne ustalenie bez właściciela</h3><p class="hc-item__desc">Ostatnie 20 minut: każda decyzja dostała osobę odpowiedzialną i termin, zanim wyszła z sali.</p></li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
-
-    <!-- ============ NAJTRUDNIEJSZY MOMENT – układ .case-outcome jak Wynik CTRL+ ============ -->
-    <section class="case-outcome case-outcome--ws" id="spor" aria-labelledby="conflict-title">
-      <div class="container case-outcome__inner">
-        <div class="case-outcome__heading">
-          <p class="case-outcome__eyebrow">Najtrudniejszy moment: cena</p>
-          <h2 id="conflict-title" class="case-outcome__title">Transparentność, ale bez ujawniania składowych ceny</h2>
+    <!-- ============ NAJTRUDNIEJSZY MOMENT (3564:2640) – kafle jak Retro HC ============ -->
+    <section class="hc-retro hc-retro--ws" id="spor" aria-labelledby="conflict-title">
+      <div class="container hc-retro__inner">
+        <div class="hc-retro__tiles">
+          <div class="hc-retro__tile hc-retro__tile--main">
+            <div class="hc-retro__head"><p class="hc-retro__label hc-retro__label--accent">Najtrudniejszy moment: cena</p><img src="../assets/icons/4f/box.svg" alt="" width="24" height="24"></div>
+            <h2 id="conflict-title" class="hc-retro__text ws-gradient">Transparentność, ale bez ujawniania składowych ceny</h2>
+          </div>
+          <div class="hc-retro__tile hc-retro__tile--side">
+            <div class="hc-retro__head"><p class="hc-retro__label">Kompromis</p><img src="../assets/icons/4f/zarowka.svg" alt="" width="24" height="24"></div>
+            <p class="hc-retro__note">Właściciele chcieli być transparentni, ale nie chcieli ujawniać składowych ceny instalacji. Zamiast wybierać między tymi wartościami, wynegocjowaliśmy kompromis: strona pokazuje cenę urządzenia razem z montażem, a o cenę samego urządzenia można zapytać telefonicznie. Klient dostaje uczciwą informację, a firma chroni swoją politykę cenową.</p>
+          </div>
         </div>
-        <p class="case-outcome__text">Właściciele chcieli być transparentni, ale nie chcieli ujawniać składowych ceny instalacji. Zamiast wybierać między tymi wartościami, wynegocjowaliśmy kompromis: strona pokazuje cenę urządzenia razem z montażem, a o cenę samego urządzenia można zapytać telefonicznie. Klient dostaje uczciwą informację, a firma chroni swoją politykę cenową.</p>
       </div>
     </section>
-
-    <!-- ============ KLUCZOWE DECYZJE – układ .case-limits jak Ograniczenia CTRL+ (+ „było” przekreślone, pasek „Po MVP”) ============ -->
+    <!-- ============ KLUCZOWE DECYZJE (3526:8241) – lista „Było → jest” ============ -->
     <section class="case-limits case-limits--ws" id="decyzje" aria-labelledby="decisions-title">
       <div class="container case-limits__inner">
         <div class="case-limits__side">
           <div class="case-limits__heading">
             <p class="case-limits__eyebrow">Kluczowe decyzje</p>
             <h2 id="decisions-title" class="case-limits__title">Od ambicji do zakresu</h2>
-          </div>
-          <div class="post-mvp">
-            <h3 class="post-mvp__title">Świadomie po MVP</h3>
-            <ul class="post-mvp__list">
-              <li class="post-mvp__item">Wyszukiwarka dotacji</li>
-              <li class="post-mvp__item">Asystent AI</li>
-              <li class="post-mvp__item">Kody QR na urządzeniach</li>
-              <li class="post-mvp__item">Mapy ciepła</li>
-            </ul>
-            <p class="post-mvp__note">„Jeszcze nie” było równie ważnym wynikiem jak lista funkcji.</p>
           </div>
         </div>
         <ol class="limits">
@@ -319,7 +288,7 @@
             <div class="limit__text">
               <p class="limit__was"><span class="limit__was-label">Było:</span> <s>Formularz na starcie</s></p>
               <h3 class="limit__title">Wynik bez e-maila, dane dopiero przy prośbie o rozmowę</h3>
-              <p class="limit__desc">Za wczesny formularz obniża zaufanie.</p>
+              <p class="limit__desc">Formularz bez wyniku obniża zaufanie.</p>
             </div>
           </li>
           <li class="limit">
@@ -333,86 +302,79 @@
         </ol>
       </div>
     </section>
-
-    <!-- ============ WYNIK – układ .case-verdict jak Decyzja CTRL+ + rząd 3 artefaktów ============ -->
-    <section class="case-verdict case-verdict--ws case-verdict--ws-result" id="wynik" aria-labelledby="result-title">
-      <div class="container case-verdict__inner">
-        <div class="case-verdict__heading">
-          <p class="case-verdict__eyebrow">Wynik</p>
-          <h2 id="result-title" class="case-verdict__title">Zakres, który dało się wycenić i zbudować</h2>
-          <p class="case-verdict__lead">Z warsztatu wyszliśmy z jedną definicją produktu i trzema artefaktami</p>
+    <!-- ============ WYNIK (3526:8290) – 3 artefakty (symbole jako SVG w kodzie) + kafle jak Logika nagród HC ============ -->
+    <section class="hc-rewards ws-result" id="wynik" aria-labelledby="result-title">
+      <div class="container hc-rewards__inner">
+        <div class="hc-rewards__head">
+          <p class="hc-eyebrow">Wynik</p>
+          <h2 id="result-title" class="hc-title ws-gradient">Zakres, który dało się wycenić i zbudować</h2>
         </div>
-        <ul class="artifacts">
-          <li class="artifact">
-            <!-- DO UZUPEŁNIENIA: uproszczony Service Blueprint -->
-            <div class="artifact__media todo-media" data-todo="Artefakt: Service Blueprint">
-              <p class="todo-media__label">Do uzupełnienia</p>
-              <p class="todo-media__desc">Uproszczony schemat: 7 faz × 4 warstwy, decyzje w akcencie</p>
-            </div>
-            <h3 class="artifact__title">Service Blueprint w 7 fazach</h3>
-            <p class="artifact__desc">Od typu budynku po serwis, z rozpisanym zapleczem</p>
+        <ul class="ws-artifacts">
+          <li class="ws-artifact">
+            <div class="ws-artifact__media"><svg viewBox="0 0 387 290" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="387" height="290" fill="#121212"/><path d="M164 40H363" stroke="#fff" stroke-opacity=".12"/><circle cx="164" cy="40" r="3" fill="#fff" fill-opacity=".3"/><circle cx="213.75" cy="40" r="3" fill="#fff" fill-opacity=".3"/><circle cx="313.25" cy="40" r="3" fill="#fff" fill-opacity=".3"/><circle cx="363" cy="40" r="3" fill="#fff" fill-opacity=".3"/><text x="24" y="43.35" fill="#fff" fill-opacity=".5" font-size="11">Kroki</text><path d="M164 75H363" stroke="#fff" stroke-opacity=".12"/><circle cx="164" cy="75" r="3" fill="#fff" fill-opacity=".3"/><circle cx="213.75" cy="75" r="3" fill="#fff" fill-opacity=".3"/><circle cx="313.25" cy="75" r="3" fill="#fff" fill-opacity=".3"/><circle cx="363" cy="75" r="3" fill="#fff" fill-opacity=".3"/><text x="24" y="78.35" fill="#fff" fill-opacity=".5" font-size="11">Punkty bólu</text><path d="M164 110H363" stroke="#fff" stroke-opacity=".12"/><circle cx="164" cy="110" r="3" fill="#fff" fill-opacity=".3"/><circle cx="213.75" cy="110" r="3" fill="#fff" fill-opacity=".3"/><circle cx="313.25" cy="110" r="3" fill="#fff" fill-opacity=".3"/><circle cx="363" cy="110" r="3" fill="#fff" fill-opacity=".3"/><text x="24" y="113.35" fill="#fff" fill-opacity=".5" font-size="11">Frontstage</text><path d="M164 145H363" stroke="#fff" stroke-opacity=".12"/><circle cx="164" cy="145" r="3" fill="#fff" fill-opacity=".3"/><circle cx="213.75" cy="145" r="3" fill="#fff" fill-opacity=".3"/><circle cx="313.25" cy="145" r="3" fill="#fff" fill-opacity=".3"/><circle cx="363" cy="145" r="3" fill="#fff" fill-opacity=".3"/><text x="24" y="148.35" fill="#fff" fill-opacity=".5" font-size="11">Backstage</text><path d="M164 180H363" stroke="#fff" stroke-opacity=".12"/><circle cx="164" cy="180" r="3" fill="#fff" fill-opacity=".3"/><circle cx="213.75" cy="180" r="3" fill="#fff" fill-opacity=".3"/><circle cx="313.25" cy="180" r="3" fill="#fff" fill-opacity=".3"/><circle cx="363" cy="180" r="3" fill="#fff" fill-opacity=".3"/><text x="24" y="183.35" fill="#fff" fill-opacity=".5" font-size="11">Systemy</text><path d="M164 215H363" stroke="#fff" stroke-opacity=".12"/><circle cx="164" cy="215" r="3" fill="#fff" fill-opacity=".3"/><circle cx="213.75" cy="215" r="3" fill="#fff" fill-opacity=".3"/><circle cx="313.25" cy="215" r="3" fill="#fff" fill-opacity=".3"/><circle cx="363" cy="215" r="3" fill="#fff" fill-opacity=".3"/><text x="24" y="218.35" fill="#fff" fill-opacity=".5" font-size="11">Wsad merytoryczny</text><path d="M164 250H363" stroke="#fff" stroke-opacity=".12"/><circle cx="164" cy="250" r="3" fill="#fff" fill-opacity=".3"/><circle cx="213.75" cy="250" r="3" fill="#fff" fill-opacity=".3"/><circle cx="313.25" cy="250" r="3" fill="#fff" fill-opacity=".3"/><circle cx="363" cy="250" r="3" fill="#fff" fill-opacity=".3"/><text x="24" y="253.35" fill="#fff" fill-opacity=".5" font-size="11">Odpowiedzialność</text><path d="M263.5 40V250" stroke="#146EF5" stroke-width="1.5"/><circle cx="263.5" cy="40" r="6" fill="#146EF5"/><circle cx="263.5" cy="75" r="6" fill="#146EF5"/><circle cx="263.5" cy="110" r="6" fill="#146EF5"/><circle cx="263.5" cy="145" r="6" fill="#146EF5"/><circle cx="263.5" cy="180" r="6" fill="#146EF5"/><circle cx="263.5" cy="215" r="6" fill="#146EF5"/><circle cx="263.5" cy="250" r="6" fill="#146EF5"/></svg></div>
+            <h3 class="ws-artifact__title">Service Blueprint w 7 fazach</h3>
+            <p class="ws-artifact__desc">Od typu budynku po serwis, z rozpisanym zapleczem</p>
           </li>
-          <li class="artifact">
-            <div class="artifact__media todo-media" data-todo="Artefakt: architektura portalu">
-              <p class="todo-media__label">Do uzupełnienia</p>
-              <p class="todo-media__desc">Mapa 7 filarów jako drzewo nawigacji</p>
-            </div>
-            <h3 class="artifact__title">Architektura portalu w 7 filarach</h3>
-            <p class="artifact__desc">Wynik sortowania kart w drugiej pętli</p>
+          <li class="ws-artifact">
+            <div class="ws-artifact__media"><svg viewBox="0 0 387 290" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="387" height="290" fill="#121212"/><rect x="171.5" y="72" width="44" height="44" fill="#146EF5"/><path d="M193.5 116V146M40 146H347" stroke="#fff" stroke-opacity=".3"/><path d="M40.00 146V170" stroke="#fff" stroke-opacity=".3"/><rect x="28.00" y="170" width="24" height="24" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"/><text x="40.00" y="218.35" text-anchor="middle" fill="#fff" fill-opacity=".5" font-size="11">1</text><path d="M91.17 146V170" stroke="#fff" stroke-opacity=".3"/><rect x="79.17" y="170" width="24" height="24" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"/><text x="91.17" y="218.35" text-anchor="middle" fill="#fff" fill-opacity=".5" font-size="11">2</text><path d="M142.33 146V170" stroke="#fff" stroke-opacity=".3"/><rect x="130.33" y="170" width="24" height="24" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"/><text x="142.33" y="218.35" text-anchor="middle" fill="#fff" fill-opacity=".5" font-size="11">3</text><path d="M193.50 146V170" stroke="#fff" stroke-opacity=".3"/><rect x="181.50" y="170" width="24" height="24" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"/><text x="193.50" y="218.35" text-anchor="middle" fill="#fff" fill-opacity=".5" font-size="11">4</text><path d="M244.67 146V170" stroke="#fff" stroke-opacity=".3"/><rect x="232.67" y="170" width="24" height="24" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"/><text x="244.67" y="218.35" text-anchor="middle" fill="#fff" fill-opacity=".5" font-size="11">5</text><path d="M295.83 146V170" stroke="#fff" stroke-opacity=".3"/><rect x="283.83" y="170" width="24" height="24" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"/><text x="295.83" y="218.35" text-anchor="middle" fill="#fff" fill-opacity=".5" font-size="11">6</text><path d="M347.00 146V170" stroke="#fff" stroke-opacity=".3"/><rect x="335.00" y="170" width="24" height="24" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"/><text x="347.00" y="218.35" text-anchor="middle" fill="#fff" fill-opacity=".5" font-size="11">7</text></svg></div>
+            <h3 class="ws-artifact__title">Architektura portalu w 7 filarach</h3>
+            <p class="ws-artifact__desc">Wynik sortowania kart w drugiej pętli</p>
           </li>
-          <li class="artifact">
-            <div class="artifact__media todo-media" data-todo="Artefakt: macierz odpowiedzialności">
-              <p class="todo-media__label">Do uzupełnienia</p>
-              <p class="todo-media__desc">Macierz / okładka specyfikacji z rozmytym tekstem</p>
-            </div>
-            <h3 class="artifact__title">Macierz odpowiedzialności</h3>
-            <p class="artifact__desc">Kto, co i na kiedy, z terminami</p>
+          <li class="ws-artifact">
+            <div class="ws-artifact__media"><svg viewBox="0 0 387 290" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="387" height="290" fill="#121212"/><circle cx="180" cy="44" r="12" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.5"/><circle cx="224" cy="44" r="12" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.5"/><circle cx="268" cy="44" r="12" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.5"/><path d="M307 34H329V54H307Z M307 40H329" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.5"/><path d="M40 78H347" stroke="#fff" stroke-opacity=".12"/><rect x="40" y="97" width="96" height="6" fill="#fff" fill-opacity=".24"/><circle cx="180" cy="100" r="7" fill="#146EF5"/><path d="M312 100L317 105L325 95" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 122H347" stroke="#fff" stroke-opacity=".12"/><rect x="40" y="141" width="72" height="6" fill="#fff" fill-opacity=".24"/><circle cx="268" cy="144" r="7" fill="#146EF5"/><path d="M312 144L317 149L325 139" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 166H347" stroke="#fff" stroke-opacity=".12"/><rect x="40" y="185" width="110" height="6" fill="#fff" fill-opacity=".24"/><circle cx="224" cy="188" r="7" fill="#146EF5"/><path d="M312 188L317 193L325 183" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 210H347" stroke="#fff" stroke-opacity=".12"/><rect x="40" y="229" width="84" height="6" fill="#fff" fill-opacity=".24"/><circle cx="180" cy="232" r="7" fill="#146EF5"/><path d="M312 232L317 237L325 227" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 254H347" stroke="#fff" stroke-opacity=".12"/></svg></div>
+            <h3 class="ws-artifact__title">Macierz odpowiedzialności</h3>
+            <p class="ws-artifact__desc">Kto, co i na kiedy, z terminami</p>
           </li>
         </ul>
-        <ul class="verdict-list">
-          <li class="verdict-tile verdict-tile--accent">
-            <h3 class="verdict-tile__title">Specyfikacja z warsztatu, nie z briefu</h3>
-            <p class="verdict-tile__desc">Dokument ze 135 wymaganiami formalizuje ustalenia z warsztatu. Otwarte zostały tylko kwestie, których warsztat nie rozstrzygnął.</p>
+        <ul class="hc-rewards__tiles">
+          <li class="hc-reward hc-reward--symbol">
+            <svg class="hc-reward__symbol spin-symbol" width="43" height="43" viewBox="0 0 43 43" fill="none" aria-hidden="true"><g stroke="#146EF5" stroke-width="2.75" stroke-linecap="square"><path d="M21.37 21.37V1.37M21.37 21.37L29.02 2.93M21.37 21.37L35.54 7.21M21.37 21.37L39.82 13.73M21.37 21.37H41.37M21.37 21.37L39.82 29.02M21.37 21.37L35.54 35.54M21.37 21.37L29.02 39.82M21.37 21.37V41.37M21.37 21.37L13.73 39.82M21.37 21.37L7.21 35.54M21.37 21.37L2.93 29.02M21.37 21.37H1.37M21.37 21.37L2.93 13.73M21.37 21.37L7.21 7.21M21.37 21.37L13.73 2.93"/></g></svg>
+            <h3 class="hc-reward__title">Specyfikacja z warsztatu, nie z briefu</h3>
+            <p class="hc-reward__desc">Dokument ze 135 wymaganiami formalizuje ustalenia z warsztatu. Otwarte zostały tylko kwestie, których warsztat nie rozstrzygnął.</p>
           </li>
-          <li class="verdict-tile">
-            <h3 class="verdict-tile__title">Szybki start</h3>
-            <p class="verdict-tile__desc">Niespełna 11 tygodni później zespół przeglądał pierwszą działającą wersję serwisu. Projekt jest wciąż w realizacji.</p>
+          <li class="hc-reward">
+            <span class="hc-reward__num">02</span>
+            <h3 class="hc-reward__title">Szybki start</h3>
+            <p class="hc-reward__desc">Niespełna 11 tygodni później zespół przeglądał pierwszą działającą wersję serwisu. Projekt jest wciąż w realizacji.</p>
           </li>
-          <li class="verdict-tile">
-            <h3 class="verdict-tile__title">Wspólny język</h3>
-            <p class="verdict-tile__desc">Nazwy z warsztatu, np. „konfiguracja odwrócona”, trafiły do specyfikacji i na ekrany.</p>
+          <li class="hc-reward">
+            <span class="hc-reward__num">03</span>
+            <h3 class="hc-reward__title">Wspólny język</h3>
+            <p class="hc-reward__desc">Nazwy z warsztatu, np. „konfiguracja odwrócona”, trafiły do specyfikacji i na ekrany.</p>
           </li>
         </ul>
       </div>
     </section>
-
-    <!-- ============ REFLEKSJA – wspólny układ z 4F / CTRL+ ============ -->
-    <section class="case-reflection case-reflection--ctrl" id="refleksja" aria-labelledby="reflection-title">
+    <!-- ============ REFLEKSJA (3526:8329) ============ -->
+    <section class="case-reflection case-reflection--ws" id="refleksja" aria-labelledby="reflection-title">
       <div class="container case-reflection__inner">
         <img class="case-reflection__photo" src="../assets/images/aleksandra-kuta.jpg?v=3" alt="Aleksandra Kuta" width="120" height="120" loading="lazy">
         <div class="case-reflection__text">
           <h2 id="reflection-title" class="case-reflection__eyebrow">Refleksja</h2>
-          <blockquote class="case-reflection__quote"><span class="case-reflection__muted">“Klient, który wie, czego chce, zwykle wie, czego chce docelowo. </span>Rolą projektantki jest pomóc wybrać, co sprawdzamy najpierw”</blockquote>
-          <!-- DO UZUPEŁNIENIA: potwierdzić „co zrobiłabym inaczej” – po potwierdzeniu usunąć klasę todo-text i atrybut data-todo -->
-          <p class="case-reflection__note todo-text" data-todo="Refleksja – do potwierdzenia">Blueprint przesunął rozmowę z „jakie funkcje chcemy” na „kto to obsłuży” i był najskuteczniejszym filtrem całego dnia. Dziś od razu zaplanowałabym osobny, krótszy warsztat o logice doboru urządzeń i ustaliłabym bazowe wartości KPI jeszcze podczas warsztatu.</p>
+          <blockquote class="case-reflection__quote"><span class="case-reflection__muted">„Klient zna swój biznes, ja znam produkty cyfrowe. </span>Warsztat działa dopiero wtedy, gdy obie strony rozumieją się bez słownika.”</blockquote>
         </div>
       </div>
     </section>
-
-    <!-- ============ ODKRYJ WIĘCEJ – wspólny układ z 4F / CTRL+ ============ -->
+    <!-- ============ ODKRYJ WIĘCEJ (3564:2885) + przycisk „do góry” – biały jak w pozostałych case study ============ -->
     <section class="case-more" id="odkryj-wiecej" aria-labelledby="more-title">
       <a href="#top" class="up-btn" data-scroll-top aria-label="Przewiń na górę strony">
-        <svg class="up-btn__arrow" width="42" height="42" viewBox="0 0 42 42" fill="none" aria-hidden="true"><path d="M20.8635 8.69336V33.0343M10.4316 19.1252L20.8635 8.69336L31.2953 19.1252" stroke="currentColor" stroke-width="3.47727" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="up-btn__arrow" width="42" height="42" viewBox="0 0 42 42" fill="none" aria-hidden="true"><path d="M20.8635 8.69336V33.0343M10.4316 19.1252L20.8635 8.69336L31.2953 19.1252" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
       <div class="container case-more__inner">
         <h2 id="more-title" class="case-more__title">Odkryj więcej</h2>
-        <!-- 30.11: karty wg Figmy 3449:10939 – czas czytania na zdjęciu, tagi; każda strona pokazuje 3 pozostałe projekty -->
         <ul class="more-list">
           <li class="more">
             <a class="more__link" href="ctrl.html">
               <div class="more__media"><img src="../assets/images/projekty/odkryj-ctrl.jpg" alt="Złote kapsułki suplementu ułożone rzędami na żółtym tle" width="373" height="329" loading="lazy"><span class="more__time more__time--dark">5 min. czytania</span></div>
               <ul class="more__tags" aria-label="Zakres"><li>Product Discovery</li><li>IDI</li><li>Wyniki</li><li>Refleksja</li></ul>
               <h3 class="more__title">Od pomysłu do...rezygnacji, jak podjąć trudną decyzję na podstawie danych</h3>
+            </a>
+          </li>
+          <li class="more">
+            <a class="more__link" href="healthy-cities.html">
+              <div class="more__media"><img src="../assets/images/projekty/odkryj-csr.jpg" alt="Aplikacja Healthy Cities z licznikiem kroków na ekranie telefonu" loading="lazy"><span class="more__time">5 min. czytania</span></div>
+              <ul class="more__tags" aria-label="Zakres"><li>CSR</li><li>Grywalizacja</li><li>Warsztaty</li><li>Refleksja</li></ul>
+              <h3 class="more__title">Strategiczne wykorzystanie grywalizacji w budowaniu zaangażowania użytkowników</h3>
             </a>
           </li>
           <li class="more">
@@ -425,24 +387,18 @@
               <h3 class="more__title">Aplikacja mobilna 4F. Ewolucja z kanału sprzedaży w ekosystem lojalnościowy</h3>
             </a>
           </li>
-          <li class="more">
-            <a class="more__link" href="healthy-cities.html">
-              <div class="more__media"><img src="../assets/images/projekty/odkryj-csr.jpg" alt="Aplikacja Healthy Cities z licznikiem kroków na ekranie telefonu" loading="lazy"><span class="more__time">5 min. czytania</span></div>
-              <ul class="more__tags" aria-label="Zakres"><li>CSR</li><li>Grywalizacja</li><li>Warsztaty</li><li>Refleksja</li></ul>
-              <h3 class="more__title">Strategiczne wykorzystanie grywalizacji w budowaniu zaangażowania użytkowników</h3>
-            </a>
-          </li>
         </ul>
       </div>
     </section>
-
-    <!-- ============ DRAWER „Case Study w pigułce” – tylko web; na mobile osobna strona warsztat-mvp-w-pigulce.html ============ -->
+    <!-- ============ DRAWER „Case Study w pigułce” (06.12: styl jak 4F / CTRL+ / HC) – tylko web; na mobile osobna strona warsztat-mvp-w-pigulce.html.
+         Ta sama treść: index.html (#pigulka-ws) i warsztat-mvp-w-pigulce.html – przy zmianach aktualizować wszystkie trzy miejsca. ============ -->
     <div class="drawer" id="pigulka" role="dialog" aria-modal="true" aria-labelledby="pill-title" hidden>
       <div class="drawer__mask" data-drawer-close></div>
       <div class="drawer__panel pill">
         <div class="pill__scroll">
           <div class="pill__head">
             <div class="pill__heading">
+              <span class="pill__time">4 min. czytania</span>
               <p class="pill__meta">Facylitacja · Discovery &amp; Define · 5 h · 11 osób</p>
               <h2 id="pill-title" class="pill__title">Warsztat strategiczny | Od wizji do zakresu MVP</h2>
             </div>
@@ -470,7 +426,7 @@
           </section>
         </div>
         <div class="pill__bar">
-          <button type="button" class="btn btn--cta pill__cta" data-drawer-close>Przeczytaj pełne Case Study (ok. 4 min.) <svg class="btn__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.05011 16.9498L16.9496 7.05027M11.2927 7.05027H16.9496V12.7071" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" class="btn btn--cta pill__cta" data-drawer-close>Przeczytaj pełne Case Study (4 min. czytania) <svg class="btn__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.05011 16.9498L16.9496 7.05027M11.2927 7.05027H16.9496V12.7071" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
       </div>
     </div>
@@ -495,8 +451,6 @@
     </form>
   </dialog>
 
-  <script src="../js/main.js?v=125"></script>
-  <!-- ROBOCZE: podgląd efektów ładowania + lista miejsc do uzupełnienia -->
-  <script src="../js/robocze.js?v=1"></script>
+  <script src="../js/main.js?v=126"></script>
 </body>
 </html>

@@ -12,7 +12,7 @@
   <link rel="preload" href="assets/fonts/Aspekta-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/Aspekta-500.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="css/style.css?v=125">
+  <link rel="stylesheet" href="css/style.css?v=127">
   <!-- Efekt pojawiania się treści (wariant C, 24.11): klasa przed pierwszym malowaniem – bez mignięcia. Gdy main.js się nie wczyta, po 3 s treść pokazuje się bez efektu. -->
   <script>
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
@@ -330,13 +330,14 @@
         </div>
       </div>
     </div>
-    <!-- ============ DRAWER Warsztat – kopia z projekty/warsztat-mvp.html (przy zmianach treści aktualizować oba miejsca + warsztat-mvp-w-pigulce.html) ============ -->
-    <div class="drawer" id="pigulka-ws" role="dialog" aria-modal="true" aria-labelledby="pill-title-ws" hidden>
+    <!-- ============ DRAWER Warsztat – kopia z projekty/warsztat-mvp.html (06.12: styl jak 4F / CTRL+ / HC – klasa page-ws na drawerze; przy zmianach treści aktualizować oba miejsca + warsztat-mvp-w-pigulce.html) ============ -->
+    <div class="drawer page-ws" id="pigulka-ws" role="dialog" aria-modal="true" aria-labelledby="pill-title-ws" hidden>
       <div class="drawer__mask" data-drawer-close></div>
       <div class="drawer__panel pill">
         <div class="pill__scroll">
           <div class="pill__head">
             <div class="pill__heading">
+              <span class="pill__time">4 min. czytania</span>
               <p class="pill__meta">Facylitacja · Discovery &amp; Define · 5 h · 11 osób</p>
               <h2 id="pill-title-ws" class="pill__title">Warsztat strategiczny | Od wizji do zakresu MVP</h2>
             </div>
@@ -364,7 +365,7 @@
           </section>
         </div>
         <div class="pill__bar">
-          <a href="projekty/warsztat-mvp.html" class="btn btn--cta pill__cta">Przeczytaj pełne Case Study (ok. 4 min.) <svg class="btn__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.05011 16.9498L16.9496 7.05027M11.2927 7.05027H16.9496V12.7071" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a href="projekty/warsztat-mvp.html" class="btn btn--cta pill__cta">Przeczytaj pełne Case Study (4 min. czytania) <svg class="btn__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.05011 16.9498L16.9496 7.05027M11.2927 7.05027H16.9496V12.7071" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </div>
     </div>
@@ -423,6 +424,6 @@
     </form>
   </dialog>
 
-  <script src="js/main.js?v=125"></script>
+  <script src="js/main.js?v=126"></script>
 </body>
 </html>
